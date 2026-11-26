@@ -1,0 +1,48 @@
+18:10:48 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+500/3820 tiles | 0.2 min
+1000/3820 tiles | 0.4 min
+1500/3820 tiles | 0.6 min
+2000/3820 tiles | 0.7 min
+2500/3820 tiles | 0.9 min
+3000/3820 tiles | 1.1 min
+3500/3820 tiles | 1.3 min
+[
+  {
+    "scope": "all",
+    "n_sites": 7,
+    "n_px": 7823360,
+    "hazard_share_pooled": 0.15351792580170157,
+    "hazard_share_site_mean": 0.124145683010964,
+    "auroc_site_mean": 0.7813323354489388,
+    "auroc_site_lo": 0.7126122390576971,
+    "auroc_site_hi": 0.847843401179714,
+    "auroc_pooled": 0.852982501827608,
+    "auroc_pooled_lo": 0.7566340189257562,
+    "auroc_pooled_hi": 0.9144763505719695,
+    "prauc_site_mean": 0.347073732812965,
+    "prauc_site_lo": 0.15652546848213322,
+    "prauc_site_hi": 0.5495763463920083,
+    "prauc_pooled": 0.5975190698672294,
+    "prauc_pooled_lo": 0.3176781364447165,
+    "prauc_pooled_hi": 0.7526257968140307
+  },
+  {
+    "scope": "without_misregistered",
+    "n_sites": 6,
+    "n_px": 6465536,
+    "hazard_share_pooled": 0.11709191627732024,
+    "hazard_share_site_mean": 0.09034208596754247,
+    "auroc_site_mean": 0.8075548905665834,
+    "auroc_site_lo": 0.7518622523546002,
+    "auroc_site_hi": 0.8674554557616767,
+    "auroc_pooled": 0.8883859145490981,
+    "auroc_pooled_lo": 0.8120950554908584,
+    "auroc_pooled_hi": 0.9250778909412285,
+    "prauc_site_mean": 0.33100462777460193,
+    "prauc_site_lo": 0.12040170521507544,
+    "prauc_site_hi": 0.5552365357550509,
+    "prauc_pooled": 0.6647600452950311,
+    "prauc_pooled_lo": 0.08783037824143795,
+    "prauc_pooled_hi": 0.781391982916099
+  }
+]

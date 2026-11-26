@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/x/LvX09IAyr1bUff/VZlg1YLito</id>
+  <title>arXiv Query: search_query=all:planetary AND all:rover AND all:traverse AND all:planning AND all:orbital AND all:terrain&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-10-30T09:21:29Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:planetary+AND+(all:rover+AND+(all:traverse+AND+(all:planning+AND+(all:orbital+AND+all:terrain))))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2405.12790v1</id>
+    <title>A Novel Methodology for Autonomous Planetary Exploration Using Multi-Robot Teams</title>
+    <updated>2024-05-21T13:40:54Z</updated>
+    <link href="https://arxiv.org/abs/2405.12790v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.12790v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>One of the fundamental limiting factors in planetary exploration is the autonomous capabilities of planetary exploration rovers. This study proposes a novel methodology for trustworthy autonomous multi-robot teams which incorporates data from multiple sources (HiRISE orbiter imaging, probability distribution maps, and on-board rover sensors) to find efficient exploration routes in Jezero crater. A map is generated, consisting of a 3D terrain model, traversability analysis, and probability distribution map of points of scientific interest. A three-stage mission planner generates an efficient route, which maximises the accumulated probability of identifying points of interest. A 4D RRT* algorithm is used to determine smooth, flat paths, and prioritised planning is used to coordinate a safe set of paths. The above methodology is shown to coordinate safe and efficient rover paths, which ensure the rovers remain within their nominal pitch and roll limits throughout operation.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-21T13:40:54Z</published>
+    <arxiv:comment>6 pages. 10 figures. This work has been submitted to the IEEE for possible publication</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Sarah Swinton</name>
+    </author>
+    <author>
+      <name>Jan-Hendrik Ewers</name>
+    </author>
+    <author>
+      <name>Euan McGookin</name>
+    </author>
+    <author>
+      <name>David Anderson</name>
+    </author>
+    <author>
+      <name>Douglas Thomson</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.28724v1</id>
+    <title>MANTLE: A Framework for Adaptive In-Situ Planetary Perception Using a Modular Uplink Principle</title>
+    <updated>2026-08-28T16:00:19Z</updated>
+    <link href="https://arxiv.org/abs/2608.28724v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.28724v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Planetary surface exploration missions rely increasingly on autonomous robotic platforms capable of interpreting complex terrain to ensure safe navigation, enable targeted science, and improve operational efficiency, as demonstrated across past Mars missions from Viking through Perseverance. Among the key perception capabilities, landform classification provides contextual information for landing site selection and scientific analysis, while boulder segmentation supports hazard assessment and path planning. This paper presents MANTLE, a multi-task adaptive network for terrain and landform extraction. The model uses a shared DINOv2 backbone for high-level feature extraction with task-specific heads: a classification head for large-scale landform classification, and a segmentation head for pixel-wise boulder localization, each trained on curated datasets built respectively from HiRISE orbital imagery and MSL surface-level imagery. The classification head achieved a test accuracy of 92.56% across seven Martian terrain classes, while the segmentation head achieved a validation IoU of 0.753 and showed strong cross-sol generalization on a held-out test set from previously unseen rover traverses. A key advantage of MANTLE is its modular, extensible design, formalized here as the Modular Uplink Principle: only a shared, frozen backbone needs to remain onboard, while subsequent perception capabilities are trained on Earth as lightweight task-specific heads and uplinked without retraining the full model. This work demonstrates two such high-impact capabilities, terrain classification and boulder segmentation, as an initial realization of a framework built to support many more over a mission's lifetime. With this foundation, future explorers need not arrive on Mars fully formed, but can continue to learn, adapt, and grow more capable with every uplink.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-28T16:00:19Z</published>
+    <arxiv:comment>10 pages</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Pranav Durai</name>
+    </author>
+    <author>
+      <name>Gary Doran</name>
+    </author>
+  </entry>
+</feed>

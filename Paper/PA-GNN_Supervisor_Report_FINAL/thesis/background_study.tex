@@ -1,0 +1,188 @@
+% !TEX root = main.tex
+\chapter{Background Study and Literature Review}
+\label{chap:background}
+
+\section{Overview}
+Long-range Mars rover planning from orbital imagery combines terrain
+perception, spatial abstraction, path search, and route-level evaluation. Each
+area has an established literature. Their combination raises one question that
+this thesis measures: when a route crosses terrain labelled hazardous, did the
+image-derived map miss the hazard, or did the planning abstraction leave out a
+safer alternative?
+
+\section{Rover Operations and Orbital Data}
+\label{sec:rover-literature}
+Mars rovers combine onboard local hazard avoidance with Earth-based planning of
+longer traverses. Pathfinder introduced Sojourner, and the Mars Exploration
+Rovers added greater mobility and onboard autonomous navigation
+\cite{Golombek1997,Maimone2006,Arvidson2011MER}. Perseverance planned most of its
+Rapid Traverse driving on board, along strategic routes chosen on the ground
+\cite{Rankin2023}. Machine-learning initiatives such as MAARS study how learned
+analysis can support rover operations \cite{Ono2020}, and SPOC and NOAH-H
+classify Martian terrain with deep learning
+\cite{Rothrock2016SPOC,Barrett2022NOAHH}. For Mars~2020, traversability maps took
+slope from a DEM and terrain type from images \cite{Ono2016Traversability}.
+
+HiRISE imagery and stereo-derived digital terrain models (DTMs) give
+complementary information for selected sites \cite{McEwen2007,Kirk2008}. Image
+detail shows terrain patterns, and stereo products support slope and roughness
+measurements. CTX imagery and MOLA topography give regional context
+\cite{Dickson2024CTX,Smith2001MOLA}. Their coverage and resolution differ, so
+high-resolution elevation cannot be assumed for every route.
+
+The benchmark in this thesis uses the image as model input and the paired DEM
+only to construct labels and score routes. This matches the case where a rover or
+a planner has an orbital image of a site but no elevation model.
+
+In this thesis, DEM-derived labels provide scalable supervision and the
+reference for route scoring, but they are not complete ground truth. Finite
+resolution can hide small obstacles and material properties; DTM artifacts,
+image--elevation misregistration, invalid-data boundaries, and threshold
+sensitivity can also affect labels. The label rule and data-quality controls
+are described in Chapter~\ref{chap:dataset}.
+
+\section{Traversability and Image-Based Learning}
+\label{sec:traversability-literature}
+Geometry-based methods estimate traversability from elevation or 3D sensing with
+measures such as slope and roughness. Appearance-based methods infer terrain
+properties from imagery when geometry is unavailable; a camera--LiDAR method for
+ground robots is one example \cite{Sock2016Traversability}, and URA* plans
+on traversability predicted from aerial images on Earth \cite{Moore2023URA}.
+
+For planetary imagery, Zhang et al. trained a planner on $128\times128$ HiRISE
+patches and reported the share of safe paths under their own labels
+\cite{Zhang2018DBCNNPlanetary}. Driver et al. predicted landing hazards on small
+bodies from single images and reported map scores without routes
+\cite{Driver2023}. Image brightness and texture are indirect evidence of
+traversability, because shadows and albedo can resemble or hide terrain changes.
+The CNN in this thesis therefore produces an estimate, which is scored both per
+pixel and through complete routes.
+
+Dense segmentation models provide pixel-level outputs. DeepLabV3+ combines
+multi-scale context with an encoder--decoder design, and MobileNetV3 is a
+lightweight image encoder; both are established components used in the
+current hazard estimator \cite{Chen2022DeepLabV3Plus,Howard2019MobileNetV3}.
+Self-supervised methods, including contrastive learning and masked autoencoders,
+use unlabeled imagery when labels are limited
+\cite{Chen2020SimCLR,He2022MAE,Manas2021SSL4EO}. MOMO is a foundation model
+pretrained on Mars orbital images \cite{Purohit2026MOMO}. Success at a
+pretraining objective does not guarantee better hazard ranking or safer routes,
+so this thesis compares a fine-tuned MOMO model on its own labels
+(Section~\ref{sec:res-momo}).
+
+Physics-informed and probabilistic studies include physical constraints,
+uncertainty, or rover slip in risk estimates
+\cite{Yang2024PIETRA,Endo2023Probabilistic,Endo2026}. Their sensing and
+supervision differ from inference on a single orbital image.
+
+\section{Superpixels, Graphs, and Planning}
+\label{sec:graph-literature}
+Superpixels group image pixels into compact regions, reducing the number of
+planning elements while retaining more local structure than a uniform coarse
+grid. SLIC is a widely used method for constructing such partitions
+\cite{Achanta2012SLIC}. A region-adjacency graph connects regions that touch,
+providing a compact representation for coarse route search. The abstraction
+also introduces a trade-off: a region can contain both safe and hazardous
+pixels, and thin hazards or narrow passages may be poorly represented.
+Superpixels have been used to map Martian landforms \cite{Zhao2024MarsMapNet},
+where semantic labels do not establish physical route safety. SuReNav plans on a
+SLIC superpixel graph with learned node costs in urban maps and refines the
+route on a grid \cite{Koh2026SuReNav}.
+
+Graph neural networks update node features by message passing
+\cite{Kipf2017GCN,Velickovic2018GAT,Han2022ViG}, and graphs of traversal risk have
+been used for ground robots \cite{Lee2025TRGPlanner}. The final pipeline of this
+thesis does not use a learned GNN. Its graph supports coarse routing and corridor
+selection only.
+
+Dijkstra's algorithm, A*, and D* Lite search weighted cost fields
+\cite{Dijkstra1959,Hart1968Astar,Koenig2002DStar}. Refining a coarse route inside a
+corridor is an established idea. HOPHY builds an off-road hierarchy of regions
+and runs A* inside a raster corridor; it reports speed-ups of $71\times$ to
+$249\times$ over pixel A* on kilometre-scale maps with a median cost deviation
+below 0.01\% \cite{Meshram2026HOPHY}. NNPP predicts a promising region with a
+CNN and masks A* with it on lunar elevation data, with speed-ups of
+$4.7\times$ to $5.3\times$ and 2.9\% higher cost \cite{Ji2025NNPP}. Hu and Zhang
+propose a hierarchical planner whose steps come from deep reinforcement learning
+on elevation models, tested on lunar terrain \cite{Hu2022}. These three start from
+known terrain. Our speed-up over A* on
+512-pixel tiles is smaller (1.58$\times$).
+
+Risk-aware planning can raise the cost of predicted hazards or of uncertain
+areas. Monte Carlo Dropout estimates predictive variation from stochastic
+passes, and evidential methods are an alternative
+\cite{Gal2016MCDropout,Sensoy2018EvidentialDL}. Lamarre and Kelly plan
+risk-averse traverses on graphs with stochastic, correlated edge costs built from
+orbital maps of Mars \cite{Lamarre2026}. Uncertainty terms
+cannot correct a systematic map error, so their value has to be measured with
+route safety and length.
+
+\section{Route-Level Evaluation and Research Gap}
+\label{sec:route-evaluation}
+Pixel metrics do not say whether a route is usable, because a missed hazard on a
+candidate route matters more than errors away from it. For autonomous
+driving, Philion et al.\ propose a metric that scores 3D object detectors by their
+effect on a planner \cite{Philion2020}. On Mars, MarsPlanBench
+compares planners on true HiRISE terrain maps, where Dijkstra and A* reach
+success rates up to 100\% \cite{Chancan2025MarsPlanBench}, and Mu\~noz et al. propose
+operational path metrics for rovers \cite{Munoz2023}.
+
+Two things were missing in the work we found. Planner studies use true or
+hand-labelled maps, so they do not show what happens when the map is a noisy
+prediction. Hazard-mapping studies stop at pixel scores. This thesis plans on the
+predicted map, scores on DEM truth, and separates the two sources of loss. The
+searches behind this statement (October--November 2026) used arXiv, OpenAlex,
+Crossref, and the open web with one reviewer. They were not systematic, and
+Scopus and IEEE Xplore were not searched, so no claim of being first is made.
+
+The thesis compares a true-map oracle, full-map pixel search on the predicted
+map, and corridor search on the same map, under common start--goal pairs. The
+oracle is a reference under the chosen cost. The questions are listed in
+Section~\ref{sec:research-questions}.
+
+\section{Comparison of Representative Work}
+Table~\ref{tab:literature-positioning} lists the closest work. The RQ labels show
+thematic relevance. No row shares our task, data, and metric, so no row supports
+a ``better than'' statement.
+
+\small
+\singlespacing
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{0.17\textwidth}|p{0.18\textwidth}|p{0.43\textwidth}|p{0.10\textwidth}|}
+\caption{Selected related work and its connection to this thesis.}
+\label{tab:literature-positioning}\\
+\hline
+Study & Focus & Relevance and distinction & Related RQ(s) \\ \hline
+\endfirsthead
+\multicolumn{4}{|c|}{\tablename\ \thetable{} -- continued}\\ \hline
+Study & Focus & Relevance and distinction & Related RQ(s) \\ \hline
+\endhead
+\multicolumn{4}{|r|}{Continued on next page}\\ \hline
+\endfoot
+\hline
+\endlastfoot
+Meshram et al. (2026) \cite{Meshram2026HOPHY} & Hierarchical off-road planning & Closest method: pixel A* inside a raster corridor, $71\times$--$249\times$ faster than pixel A* on much larger maps with known terrain costs. & RQ2, RQ3, RQ5 \\ \hline
+Ji et al. (2025) \cite{Ji2025NNPP} & Learned search region & Closest learned corridor: $4.7\times$--$5.3\times$ over A*, cost $+2.9$\%, on known lunar elevation. & RQ2, RQ5 \\ \hline
+Koh et al. (2026) \cite{Koh2026SuReNav} & Superpixel graph planning & Closest system: SLIC graph with learned costs, urban maps, Fr\'echet distance to human paths. & RQ4 \\ \hline
+Chanc\'an et al. (2025) \cite{Chancan2025MarsPlanBench} & Planner benchmark on Mars terrain & True terrain at about 10~m per cell; success means reaching the goal. & RQ6 \\ \hline
+Zhang et al. (2018) \cite{Zhang2018DBCNNPlanetary} & Learned planner from HiRISE patches & Safety defined on their own labels, small patches. & RQ1, RQ6 \\ \hline
+Purohit et al. (2026) \cite{Purohit2026MOMO} & Mars orbital foundation model & Compared on our labels and pixels (Section~\ref{sec:res-momo}). & RQ1 \\ \hline
+Driver et al. (2023) \cite{Driver2023} & Hazard maps from one image & Small-body landing; map scores without routes. & RQ1 \\ \hline
+Ono et al. (2016) \cite{Ono2016Traversability} & Mars 2020 traversability & Source of the $20^{\circ}$ limit; slope from a DEM. & RQ1 \\ \hline
+Moore et al. (2023) \cite{Moore2023URA} & Planning on predicted aerial maps & Same predict-then-plan pattern on Earth. & RQ6, RQ7 \\ \hline
+Philion et al. (2020) \cite{Philion2020} & Planner-centric metrics & Idea of scoring perception through a planner, in driving. & RQ6 \\ \hline
+Lamarre and Kelly (2026) \cite{Lamarre2026} & Risk-averse strategic planning & Stochastic edge costs on graphs built from orbital maps. & RQ7 \\ \hline
+Achanta et al. (2012) \cite{Achanta2012SLIC} & SLIC superpixels & Provides the partition method. & RQ4 \\ \hline
+Gal and Ghahramani (2016) \cite{Gal2016MCDropout} & Predictive uncertainty & Source of the \texttt{unc} setting. & RQ7 \\ \hline
+This thesis & Predicted orbital map, DEM truth, corridor planning & Oracle, full-map, corridor, A*, and uniform controls on shared routes, with timing. & RQ1--RQ7 \\
+\end{longtable}
+\normalsize
+\setlength{\tabcolsep}{6pt}
+\onehalfspacing
+
+
+\section{Chapter Summary}
+Coarse-to-fine corridors, superpixel graphs, and image-derived cost maps all
+exist. Published planners that use corridors start from known terrain, and
+published hazard maps stop at pixel scores. The following chapters evaluate a
+corridor planner on a predicted map with route-level DEM truth.

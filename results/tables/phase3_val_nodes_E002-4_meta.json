@@ -1,0 +1,28 @@
+{
+  "args": {
+    "graph_dir": "data/processed/graphs_physical_v3",
+    "split": "val",
+    "models": [
+      "gnn=checkpoints/gnn_noleak_s42.pt,checkpoints/gnn_noleak_s123.pt,checkpoints/gnn_noleak_s7.pt"
+    ],
+    "n_boot": 2000,
+    "boot_seed": 0,
+    "n_bins": 4096,
+    "out_prefix": "results/tables/phase3_val_nodes_E002-4",
+    "overwrite": false
+  },
+  "hazard_rule": "physical_v3",
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_nodes": 735447,
+  "prevalence": 0.2571878055114781,
+  "runtime_s": 51.9,
+  "code": "uncommitted working tree"
+}

@@ -1,0 +1,199 @@
+{
+  "median_s": {
+    "partition_s": 0.0862926999998308,
+    "coarse_graph_s": 0.02394454999921436,
+    "coarse_search_s": 9.589999899617396e-05,
+    "mask_s": 0.0002394499988440657,
+    "c_astar_full_s": 0.009989799998948001,
+    "c_astar_k1_s": 0.006020749999152031,
+    "c_dij_full_s": 0.020332500000222353,
+    "c_dij_k1_s": 0.006077349999031867,
+    "mcp_full_s": 0.03936289999910514,
+    "mcp_k1_s": 0.011871100001371815
+  },
+  "p90_s": {
+    "partition_s": 0.4000714999987397,
+    "coarse_graph_s": 0.028864220000468784,
+    "coarse_search_s": 0.00014558000148099382,
+    "mask_s": 0.0002749199979007244,
+    "c_astar_full_s": 0.022328269998615733,
+    "c_astar_k1_s": 0.009978420000334155,
+    "c_dij_full_s": 0.028878400000030523,
+    "c_dij_k1_s": 0.00899661999901582,
+    "mcp_full_s": 0.053465750000759725,
+    "mcp_k1_s": 0.01852128000027733
+  },
+  "env": {
+    "python": "3.12.13",
+    "numpy": "2.4.4",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "gcc": [
+      "gcc.EXE (Rev13, Built by MSYS2 project) 15.2.0"
+    ],
+    "gcc_flags": [
+      "-O2",
+      "-shared",
+      "-static-libgcc"
+    ],
+    "dll": "astar_c_79dd54e1af02.dll",
+    "src": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\src\\planning\\astar_c.c",
+    "n_tiles": 700,
+    "repeats": 3,
+    "selection": "corridor_p0.timing_stems (E033): default_rng(0), 50 per location, first pair of each tile",
+    "k1": "mask build (regions_on_points + corridor_mask) + crop + search",
+    "busy_check": {
+      "busy": false,
+      "reasons": [],
+      "gpu_python_others": [],
+      "python_job_others": [],
+      "gpu_compute_apps": [
+        {
+          "pid": 8316,
+          "name": "C:\\Windows\\System32\\ShellHost.exe"
+        },
+        {
+          "pid": 8512,
+          "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe"
+        },
+        {
+          "pid": 8148,
+          "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe"
+        },
+        {
+          "pid": 8232,
+          "name": "C:\\Windows\\explorer.exe"
+        },
+        {
+          "pid": 11144,
+          "name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe"
+        },
+        {
+          "pid": 11116,
+          "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe"
+        },
+        {
+          "pid": 12608,
+          "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.33\\msedgewebview2.exe"
+        },
+        {
+          "pid": 6644,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.QuickAccess.exe"
+        },
+        {
+          "pid": 17072,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.AdvancedPaste.exe"
+        },
+        {
+          "pid": 15632,
+          "name": "C:\\Program Files\\WindowsApps\\Microsoft.CommandPalette_0.13.13096.0_x64__8wekyb3d8bbwe\\Microsoft.CmdPal.UI.exe"
+        },
+        {
+          "pid": 17140,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.ColorPickerUI.exe"
+        },
+        {
+          "pid": 16184,
+          "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe"
+        },
+        {
+          "pid": 14820,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.Peek.UI.exe"
+        },
+        {
+          "pid": 11972,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\PowerToys.exe"
+        },
+        {
+          "pid": 15492,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.ShortcutGuide.exe"
+        },
+        {
+          "pid": 16716,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\PowerToys.PowerLauncher.exe"
+        },
+        {
+          "pid": 21348,
+          "name": "C:\\Program Files\\Riot Vanguard\\vgtray.exe"
+        },
+        {
+          "pid": 10124,
+          "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA Broadcast\\NVIDIA Broadcast.exe"
+        },
+        {
+          "pid": 22280,
+          "name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe"
+        },
+        {
+          "pid": 20600,
+          "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA Broadcast\\NVIDIA Broadcast.exe"
+        },
+        {
+          "pid": 21344,
+          "name": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.26101.118.0_x64__8wekyb3d8bbwe\\PhoneExperienceHost.exe"
+        },
+        {
+          "pid": 20256,
+          "name": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe"
+        },
+        {
+          "pid": 13076,
+          "name": "C:\\Program Files (x86)\\Steam\\steam.exe"
+        },
+        {
+          "pid": 23328,
+          "name": "C:\\Program Files\\WindowsApps\\Claude_6.28899.6.0_x64__pzs8sxrjxfjjc\\app\\claude.exe"
+        },
+        {
+          "pid": 3788,
+          "name": "C:\\Program Files\\WindowsApps\\Claude_6.28899.6.0_x64__pzs8sxrjxfjjc\\app\\claude.exe"
+        },
+        {
+          "pid": 27800,
+          "name": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+        },
+        {
+          "pid": 9520,
+          "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe"
+        },
+        {
+          "pid": 14616,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\PowerToys.FancyZones.exe"
+        },
+        {
+          "pid": 3212,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\Discord\\app-1.0.9269\\Discord.exe"
+        },
+        {
+          "pid": 25412,
+          "name": "C:\\Users\\borsh\\AppData\\Local\\Programs\\LNV\\Stremio-4\\stremio.exe"
+        },
+        {
+          "pid": 16020,
+          "name": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        {
+          "pid": 14332,
+          "name": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+        },
+        {
+          "pid": 23132,
+          "name": "C:\\Program Files\\WindowsApps\\Microsoft.WindowsTerminal_1.24.12741.0_x64__8wekyb3d8bbwe\\WindowsTerminal.exe"
+        }
+      ],
+      "nvidia_smi_error": null,
+      "cpu_percent_1s": 0.5,
+      "n_processes": 266,
+      "excluded_pids": [
+        1664,
+        5304,
+        11992,
+        20452,
+        26320,
+        27460
+      ],
+      "cmdline_pattern": "precompute_graphs|corridor_p0|train_",
+      "time": "2026-11-25T21:40:55"
+    },
+    "partition_equal_to_stored": 700
+  }
+}

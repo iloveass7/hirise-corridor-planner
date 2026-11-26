@@ -1,0 +1,20 @@
+----- [2026-11-07 14:19:29] val lean timing: conda run --no-capture-output -n research python scripts/corridor_p0.py --mode timing --set val --cnn_set recipe2 --graph_dir data/processed/graphs_A_ad_s0p5 --cost_family base --cost_knob 1.0 --setting_name base --out_prefix results/tables/fp_timing_val_ad_s0p5_base_lean --timing_per_location 50 --repeats 3
+             cnn_gpu  median     13.56 ms  p90     14.36 ms  n 350
+             cnn_cpu  median    714.78 ms  p90    731.97 ms  n 350
+   graph_build_noCNN  median    191.45 ms  p90    402.06 ms  n 350
+        coarse_graph  median     21.61 ms  p90     26.17 ms  n 350
+       coarse_search  median      0.09 ms  p90      0.13 ms  n 350
+         corridor_k0  median      4.68 ms  p90      7.75 ms  n 350
+         corridor_k1  median     11.85 ms  p90     17.73 ms  n 350
+         corridor_k2  median     20.02 ms  p90     26.48 ms  n 350
+             px_full  median     39.15 ms  p90     52.65 ms  n 350
+        segment_only  median     85.61 ms  p90    276.72 ms  n 350
+               cnn_s  median     13.56 ms  p90     14.36 ms  n 350
+       graph_build_s  median    191.45 ms  p90    402.06 ms  n 350
+      coarse_graph_s  median     21.61 ms  p90     26.17 ms  n 350
+     coarse_search_s  median      0.09 ms  p90      0.13 ms  n 350
+       corridor_k1_s  median     11.85 ms  p90     17.73 ms  n 350
+           px_full_s  median     39.15 ms  p90     52.65 ms  n 350
+           segment_s  median     85.61 ms  p90    276.72 ms  n 350
+        astar_full_s  median    186.39 ms  p90    411.36 ms  n 350
+----- [2026-11-07 14:46:36] val lean timing: exit 0

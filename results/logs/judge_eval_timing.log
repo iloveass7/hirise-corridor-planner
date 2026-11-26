@@ -1,0 +1,33 @@
+timing 50/350
+timing 100/350
+timing 150/350
+timing 200/350
+timing 250/350
+timing 300/350
+timing 350/350
+{
+ "n_pairs": 350,
+ "per_pair_total_ms": {
+  "base|1|px": 55.37249999179039,
+  "base|1|k1": 58.75009999726899,
+  "judge_mlp_gpu": 757.9641000193078,
+  "judge_mlp_cpu1": 757.5437000195961,
+  "judge_gnn_gpu": 762.1355000155745,
+  "judge_gnn_cpu1": 759.4789500217303
+ },
+ "ratio_of_medians": {
+  "judge_mlp_gpu/base|1|k1": 12.901494636682184,
+  "judge_mlp_gpu/base|1|px": 13.688457269071916,
+  "judge_mlp_cpu1/base|1|k1": 12.894338904185878,
+  "judge_mlp_cpu1/base|1|px": 13.680865052723115,
+  "judge_gnn_gpu/base|1|k1": 12.972497068958223,
+  "judge_gnn_gpu/base|1|px": 13.763790692646527,
+  "judge_gnn_cpu1/base|1|k1": 12.927279273686935,
+  "judge_gnn_cpu1/base|1|px": 13.71581471189366
+ },
+ "amortised_10_pairs_per_tile_ms": {
+  "judge_gnn_gpu": 225.4485399906116,
+  "base|1|k1": 16.24628999561537,
+  "base|1|px": 41.799954995804
+ }
+}

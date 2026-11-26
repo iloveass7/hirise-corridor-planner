@@ -1,0 +1,37 @@
+split,alias,planar_frac_median,curv_median
+train,Canyon Walls_036307,0.0,0.1672
+train,Canyon Walls_067718,0.007,0.1345
+train,Canyon Walls_082989,0.0,0.1571
+train,Canyon Walls_088616,0.0,0.1307
+train,Craters_003125,0.0,0.1659
+train,Craters_003156,0.001,0.1244
+train,Craters_033968,0.0,0.1142
+train,Craters_076968,0.0,0.078
+train,Dunes_003101,0.004,0.0161
+train,Dunes_017417,0.002,0.0159
+train,Dunes_027216,0.0,0.1751
+train,Dunes_039932,0.0,0.1352
+train,Gullies_012241,0.0,0.2428
+train,Gullies_014081,0.001,0.0348
+train,Gullies_022986,0.001,0.0256
+train,Gullies_048983,0.001,0.0697
+train,Polar_005721,0.0,0.5981
+train,Polar_009980,0.001,0.0493
+train,Polar_010109,0.0,0.1509
+train,Polar_048808,0.0,0.3014
+train,Valleys_003495,0.001,0.1087
+train,Valleys_009280,0.002,0.0528
+train,Valleys_033682,0.001,0.0554
+train,Valleys_042725,0.0,0.0845
+train,Volcanic_002671,0.007,0.0405
+train,Volcanic_006712,0.03,0.1641
+train,Volcanic_024877,0.001,0.0289
+train,Volcanic_035811,0.001,0.1361
+train,Volcanic_046252,0.001,0.0324
+val,Canyon Walls_059382,0.001,0.1367
+val,Craters_017719,0.001,0.1144
+val,Dunes_022534,0.001,0.0884
+val,Gullies_012459,0.001,0.0293
+val,Polar_057851,0.001,0.0934
+val,Valleys_042016,0.001,0.0927
+val,Volcanic_046700,0.0,0.0574

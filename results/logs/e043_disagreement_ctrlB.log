@@ -1,0 +1,22 @@
+15:21:06 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+15:21:06 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+3820/3820 val tiles | device cuda | cnn checkpoints/cnn_recipe2_s42_best.pt | momo checkpoints/cnn_recipe2_maev2_s42_best.pt
+500/3820 tiles | 0.3 min
+1000/3820 tiles | 0.6 min
+1500/3820 tiles | 0.9 min
+2000/3820 tiles | 1.3 min
+2500/3820 tiles | 1.6 min
+3000/3820 tiles | 1.9 min
+3500/3820 tiles | 2.2 min
+CNN error = (p_cnn >= 0.5) != truth; 0.5 error threshold: a fixed, arbitrary choice (not tuned)
+{'location': 'Canyon Walls_059382', 'n_px': 1357824, 'n_err': 468727, 'error_rate': 0.3452, 'auroc_d_cnn_error': 0.5279, 'd_mean': 0.076, 'd_median': 0.0609, 'auroc_u_cnn_error': 0.5965, 'auroc_d_within_u_bins': 0.5216, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.7326}
+{'location': 'Craters_017719', 'n_px': 1718272, 'n_err': 224001, 'error_rate': 0.1304, 'auroc_d_cnn_error': 0.5812, 'd_mean': 0.0767, 'd_median': 0.0521, 'auroc_u_cnn_error': 0.742, 'auroc_d_within_u_bins': 0.5349, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.5629}
+{'location': 'Dunes_022534', 'n_px': 1060864, 'n_err': 41743, 'error_rate': 0.0393, 'auroc_d_cnn_error': 0.5001, 'd_mean': 0.1014, 'd_median': 0.0707, 'auroc_u_cnn_error': 0.917, 'auroc_d_within_u_bins': 0.6231, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.3889}
+{'location': 'Gullies_012459', 'n_px': 1140736, 'n_err': 216342, 'error_rate': 0.1897, 'auroc_d_cnn_error': 0.535, 'd_mean': 0.0838, 'd_median': 0.0706, 'auroc_u_cnn_error': 0.6324, 'auroc_d_within_u_bins': 0.5278, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.7295}
+{'location': 'Polar_057851', 'n_px': 595968, 'n_err': 3569, 'error_rate': 0.006, 'auroc_d_cnn_error': 0.4624, 'd_mean': 0.1033, 'd_median': 0.0942, 'auroc_u_cnn_error': 0.8053, 'auroc_d_within_u_bins': 0.4755, 'n_u_bins_used': 9, 'n_u_bins_skipped': 1, 'u_mean': 0.4137}
+{'location': 'Valleys_042016', 'n_px': 1263616, 'n_err': 61841, 'error_rate': 0.0489, 'auroc_d_cnn_error': 0.5962, 'd_mean': 0.0532, 'd_median': 0.0408, 'auroc_u_cnn_error': 0.833, 'auroc_d_within_u_bins': 0.5415, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.4521}
+{'location': 'Volcanic_046700', 'n_px': 686080, 'n_err': 15762, 'error_rate': 0.023, 'auroc_d_cnn_error': 0.6266, 'd_mean': 0.0533, 'd_median': 0.0379, 'auroc_u_cnn_error': 0.9081, 'auroc_d_within_u_bins': 0.4916, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.3857}
+{'location': 'mean_of_locations', 'n_locations': 7, 'auroc_d_cnn_error': 0.5471, 'error_rate': 0.1118, 'auroc_u_cnn_error': 0.7764, 'auroc_d_within_u_bins': 0.5308}
+{'location': 'mean_of_locations_without_Canyon Walls_059382', 'n_locations': 6, 'auroc_d_cnn_error': 0.5502, 'error_rate': 0.0729, 'auroc_u_cnn_error': 0.8063, 'auroc_d_within_u_bins': 0.5324}
+{'location': 'pooled', 'n_px': 7823360, 'n_err': 1031985, 'error_rate': 0.1319, 'auroc_d_cnn_error': 0.5517, 'd_mean': 0.0771, 'd_median': 0.0565, 'auroc_u_cnn_error': 0.795, 'auroc_d_within_u_bins': 0.5124, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.5482}
+done in 2.9 min

@@ -1,0 +1,41 @@
+{
+  "verdict": "accept_new_cnn",
+  "mean_location_auroc_old": 0.7221438695469339,
+  "mean_location_auroc_new": 0.7562387729548296,
+  "delta_mean_location_auroc": 0.03409490340789567,
+  "tie_margin": 0.0,
+  "rule": "accept iff mean_new - mean_old > 0, i.e. strictly higher (D043 / D045)",
+  "decision_id": "D014 (to be written from this file)",
+  "new_ckpt": "checkpoints/cnn_recipe2_maev2_s42_best.pt",
+  "new_ckpt_epoch": 39,
+  "old_ckpt": "checkpoints/cnn_v3clean_s42_best.pt",
+  "secondary_not_deciding": {
+    "without_canyon_walls_d_mean_location_auroc": 0.040250366669750015,
+    "pooled_d_auroc": -0.025885025091910818,
+    "pooled_d_prauc": -0.02807267409260028,
+    "wilcoxon_p_location_auroc": 0.21875,
+    "n_locations_auroc_higher": 4,
+    "polar": {
+      "old": {
+        "auroc": 0.5568094461036552,
+        "prauc": 0.010038311823191821,
+        "prevalence": 0.005577480670103093
+      },
+      "new": {
+        "auroc": 0.7142149074366535,
+        "prauc": 0.11105225273080808,
+        "prevalence": 0.005577480670103093
+      }
+    },
+    "new_beats_head_refit_at": [
+      "Craters_017719",
+      "Dunes_022534",
+      "Polar_057851",
+      "Valleys_042016",
+      "Volcanic_046700"
+    ]
+  },
+  "selection_caveat": "both CNNs selected their epoch on val PR-AUC and are compared on val (D013 f)",
+  "smoke": false,
+  "note": ""
+}

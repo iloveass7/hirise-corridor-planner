@@ -1,0 +1,299 @@
+00:25:24 [INFO] train_cnn — Device: cuda
+00:25:24 [INFO] train_cnn — Environment: {'python': '3.12.13', 'torch': '2.5.1+cu121', 'cuda': '12.1', 'cudnn': 90100, 'cudnn_deterministic': False, 'cudnn_benchmark': False, 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060 Ti', 'conda_env': 'base', 'platform': 'Windows-11-10.0.26300-SP0'}
+00:25:24 [INFO] train_cnn — Run: name=cnn_native_s42 (prefix cnn_native_s42) | seed=42 | resume=False | outputs: best=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_native_s42_best.pt latest=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_native_s42_latest.pt log_csv=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_native_s42_train_log.csv results=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_native_s42 text_log=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\logs\cnn_native_s42.log
+00:25:24 [INFO] train_cnn — Loading datasets (target=v3)...
+00:25:24 [INFO] src.data.label_generation — TilePair dataset: split=train, tiles=16345
+00:25:24 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=3820
+00:25:24 [INFO] train_cnn —   Excluded train location Canyon Walls_036307      377 tiles
+00:25:24 [INFO] train_cnn —   Excluded train location Canyon Walls_067718      771 tiles
+00:25:24 [INFO] train_cnn —   Excluded train location Volcanic_006712         1582 tiles
+00:26:52 [INFO] train_cnn — DATA | target=v3 | manifests: train=data\processed\tile_manifest_physical_v3_train_native2.csv val=data\processed\tile_manifest_physical_v3_val_native2.csv | train: 16345 tiles / 26 locations (19075 before exclusion) | val: 3820 tiles / 7 locations | positive-pixel prevalence: train=0.1667 (manifest) val=0.1535 (manifest) / 0.1535 (measured on the loss target)
+00:26:52 [INFO] train_cnn — Train: 16345 tiles  |  Val: 3820 tiles
+00:26:52 [INFO] train_cnn — Recipe: arch=deeplab_mbv3_native2 | encoder_lr=0.0001 decoder_lr=0.001 layer_decay=1 | loss_on_logits=True | aux_risk_weight=0.1 | select_on=per_location_pr_auc (monitor val_pr_auc_loc_mean, max) | mae_checkpoint=None | momo_weights=None | batch_size=4 grad_accum=2 | periodic_every=1
+00:26:52 [INFO] train_cnn — Train: 4086 batches of 4 per epoch -> 2043 optimiser steps (grad_accum 2, 0 leftover micro-batch(es) discarded per epoch)
+00:26:53 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+00:26:53 [INFO] train_cnn — Ablation: ImageNet pretrained init
+00:26:53 [INFO] train_cnn — Loss: RiskLossFocal on_logits=True  (config: {'type': 'focal_tv', 'hazard_threshold': 0.7, 'focal_alpha': 0.75, 'focal_gamma': 2.0, 'tv_coeff': 0.01})
+00:26:53 [INFO] train_cnn — ============================================================
+00:26:53 [INFO] train_cnn — Stage 3 CNN Training: arch=deeplab_mbv3_native2, init=imagenet, epochs=60 (loop stops after 60), batch=4 x accum 2, monitor=val_pr_auc_loc_mean (max)
+00:26:53 [INFO] train_cnn — ============================================================
+00:45:30 [INFO] train_cnn — Epoch 01: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 142.8s for 3820 tiles
+00:45:30 [INFO] train_cnn — Epoch 01/60 | train_loss=0.0431 | val_loss=0.0403 | val_pr_auc=0.5526 val_pr_auc_loc_mean=0.3153 val_auroc=0.8509 val_recall=0.2943 val_mIoU=0.4732 | 1117.0s (train 974.2s)
+00:45:30 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3153)
+01:01:55 [INFO] train_cnn — Epoch 02: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 121.9s for 3820 tiles
+01:01:55 [INFO] train_cnn — Epoch 02/60 | train_loss=0.0387 | val_loss=0.0404 | val_pr_auc=0.5655 val_pr_auc_loc_mean=0.3174 val_auroc=0.8374 val_recall=0.3867 val_mIoU=0.4428 | 984.8s (train 862.9s)
+01:01:55 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3174)
+01:17:54 [INFO] train_cnn — Epoch 03: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.9s for 3820 tiles
+01:17:54 [INFO] train_cnn — Epoch 03/60 | train_loss=0.0364 | val_loss=0.0369 | val_pr_auc=0.5878 val_pr_auc_loc_mean=0.3269 val_auroc=0.8657 val_recall=0.3496 val_mIoU=0.4694 | 957.7s (train 839.8s)
+01:17:54 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3269)
+01:33:44 [INFO] train_cnn — Epoch 04: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.5s for 3820 tiles
+01:33:44 [INFO] train_cnn — Epoch 04/60 | train_loss=0.0345 | val_loss=0.0369 | val_pr_auc=0.6080 val_pr_auc_loc_mean=0.3389 val_auroc=0.8679 val_recall=0.2883 val_mIoU=0.4822 | 949.8s (train 831.4s)
+01:33:44 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3389)
+C:\Users\borsh\anaconda3\envs\research\Lib\site-packages\torch\optim\lr_scheduler.py:240: UserWarning: The epoch parameter in `scheduler.step()` was not necessary and is being deprecated where possible. Please use `scheduler.step()` to step the scheduler. During the deprecation, if epoch is different from None, the closed form is used instead of the new chainable form, where available. Please open an issue if you are unable to replicate your use case: https://github.com/pytorch/pytorch/issues/new/choose.
+  warnings.warn(EPOCH_DEPRECATION_WARNING, UserWarning)
+01:49:34 [INFO] train_cnn — Epoch 05: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.6s for 3820 tiles
+01:49:34 [INFO] train_cnn — Epoch 05/60 | train_loss=0.0334 | val_loss=0.0395 | val_pr_auc=0.5851 val_pr_auc_loc_mean=0.3152 val_auroc=0.8373 val_recall=0.3113 val_mIoU=0.4737 | 949.0s (train 831.4s)
+01:49:34 [INFO] train_cnn —   Per-location val:
+01:49:34 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+01:49:58 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.331 prec=0.416 f1=0.318 mIoU=0.393 pr_auc=0.445 auroc=0.617
+01:49:58 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+01:50:24 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.478 prec=0.475 f1=0.419 mIoU=0.517 pr_auc=0.802 auroc=0.894
+01:50:24 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+01:50:43 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.128 prec=0.082 f1=0.039 mIoU=0.478 pr_auc=0.016 auroc=0.775
+01:50:43 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+01:51:02 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.598 prec=0.261 f1=0.281 mIoU=0.419 pr_auc=0.534 auroc=0.738
+01:51:02 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+01:51:15 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.221 prec=0.104 f1=0.075 mIoU=0.512 pr_auc=0.034 auroc=0.778
+01:51:15 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+01:51:36 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.101 prec=0.323 f1=0.115 mIoU=0.505 pr_auc=0.161 auroc=0.762
+01:51:36 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+01:51:51 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.124 prec=0.502 f1=0.131 mIoU=0.522 pr_auc=0.210 auroc=0.877
+02:07:40 [INFO] train_cnn — Epoch 06: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.8s for 3820 tiles
+02:07:40 [INFO] train_cnn — Epoch 06/60 | train_loss=0.0327 | val_loss=0.0420 | val_pr_auc=0.5758 val_pr_auc_loc_mean=0.3137 val_auroc=0.8321 val_recall=0.2356 val_mIoU=0.4873 | 949.1s (train 831.4s)
+02:23:30 [INFO] train_cnn — Epoch 07: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.8s for 3820 tiles
+02:23:30 [INFO] train_cnn — Epoch 07/60 | train_loss=0.0314 | val_loss=0.0421 | val_pr_auc=0.5337 val_pr_auc_loc_mean=0.3107 val_auroc=0.7997 val_recall=0.3576 val_mIoU=0.4729 | 949.1s (train 831.3s)
+02:39:20 [INFO] train_cnn — Epoch 08: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.2s for 3820 tiles
+02:39:20 [INFO] train_cnn — Epoch 08/60 | train_loss=0.0305 | val_loss=0.0357 | val_pr_auc=0.6499 val_pr_auc_loc_mean=0.3768 val_auroc=0.8841 val_recall=0.2696 val_mIoU=0.4970 | 949.3s (train 831.1s)
+02:39:20 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3768)
+02:55:10 [INFO] train_cnn — Epoch 09: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.0s for 3820 tiles
+02:55:10 [INFO] train_cnn — Epoch 09/60 | train_loss=0.0300 | val_loss=0.0373 | val_pr_auc=0.6224 val_pr_auc_loc_mean=0.3530 val_auroc=0.8679 val_recall=0.2532 val_mIoU=0.4969 | 949.2s (train 831.2s)
+03:11:00 [INFO] train_cnn — Epoch 10: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.2s for 3820 tiles
+03:11:00 [INFO] train_cnn — Epoch 10/60 | train_loss=0.0292 | val_loss=0.0425 | val_pr_auc=0.5871 val_pr_auc_loc_mean=0.3453 val_auroc=0.8340 val_recall=0.2459 val_mIoU=0.4974 | 949.4s (train 831.2s)
+03:11:00 [INFO] train_cnn —   Per-location val:
+03:11:00 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+03:11:22 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.247 prec=0.430 f1=0.276 mIoU=0.396 pr_auc=0.439 auroc=0.593
+03:11:22 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+03:11:49 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.360 prec=0.583 f1=0.390 mIoU=0.553 pr_auc=0.806 auroc=0.886
+03:11:49 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+03:12:08 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.189 prec=0.130 f1=0.057 mIoU=0.488 pr_auc=0.052 auroc=0.831
+03:12:08 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+03:12:27 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.399 prec=0.337 f1=0.292 mIoU=0.478 pr_auc=0.569 auroc=0.767
+03:12:27 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+03:12:40 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.066 prec=0.227 f1=0.072 mIoU=0.517 pr_auc=0.055 auroc=0.723
+03:12:40 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+03:13:01 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.114 prec=0.306 f1=0.137 mIoU=0.514 pr_auc=0.189 auroc=0.754
+03:13:01 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+03:13:15 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.176 prec=0.483 f1=0.218 mIoU=0.553 pr_auc=0.303 auroc=0.888
+03:13:18 [INFO] train_cnn — Predictions saved: preds_epoch_0010.png
+03:29:08 [INFO] train_cnn — Epoch 11: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.8s for 3820 tiles
+03:29:08 [INFO] train_cnn — Epoch 11/60 | train_loss=0.0286 | val_loss=0.0416 | val_pr_auc=0.5745 val_pr_auc_loc_mean=0.3230 val_auroc=0.8237 val_recall=0.3273 val_mIoU=0.4868 | 949.4s (train 831.6s)
+03:44:58 [INFO] train_cnn — Epoch 12: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.2s for 3820 tiles
+03:44:58 [INFO] train_cnn — Epoch 12/60 | train_loss=0.0284 | val_loss=0.0408 | val_pr_auc=0.6111 val_pr_auc_loc_mean=0.3442 val_auroc=0.8449 val_recall=0.2502 val_mIoU=0.4957 | 949.5s (train 831.4s)
+04:00:48 [INFO] train_cnn — Epoch 13: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.0s for 3820 tiles
+04:00:48 [INFO] train_cnn — Epoch 13/60 | train_loss=0.0279 | val_loss=0.0452 | val_pr_auc=0.5834 val_pr_auc_loc_mean=0.3468 val_auroc=0.8308 val_recall=0.2486 val_mIoU=0.5007 | 949.4s (train 831.4s)
+04:16:38 [INFO] train_cnn — Epoch 14: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.9s for 3820 tiles
+04:16:38 [INFO] train_cnn — Epoch 14/60 | train_loss=0.0277 | val_loss=0.0432 | val_pr_auc=0.6017 val_pr_auc_loc_mean=0.3587 val_auroc=0.8410 val_recall=0.2397 val_mIoU=0.5044 | 949.3s (train 831.3s)
+04:32:28 [INFO] train_cnn — Epoch 15: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.0s for 3820 tiles
+04:32:28 [INFO] train_cnn — Epoch 15/60 | train_loss=0.0274 | val_loss=0.0436 | val_pr_auc=0.6111 val_pr_auc_loc_mean=0.3645 val_auroc=0.8498 val_recall=0.2374 val_mIoU=0.5049 | 949.4s (train 831.4s)
+04:32:28 [INFO] train_cnn —   Per-location val:
+04:32:28 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+04:32:51 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.245 prec=0.442 f1=0.286 mIoU=0.405 pr_auc=0.452 auroc=0.616
+04:32:51 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+04:33:17 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.392 prec=0.596 f1=0.403 mIoU=0.559 pr_auc=0.819 auroc=0.897
+04:33:17 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+04:33:36 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.116 prec=0.134 f1=0.065 mIoU=0.507 pr_auc=0.074 auroc=0.841
+04:33:36 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+04:33:55 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.378 prec=0.369 f1=0.304 mIoU=0.496 pr_auc=0.570 auroc=0.754
+04:33:55 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+04:34:08 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.052 prec=0.228 f1=0.053 mIoU=0.513 pr_auc=0.145 auroc=0.873
+04:34:08 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+04:34:30 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.122 prec=0.322 f1=0.149 mIoU=0.516 pr_auc=0.198 auroc=0.813
+04:34:30 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+04:34:44 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.176 prec=0.533 f1=0.213 mIoU=0.552 pr_auc=0.294 auroc=0.876
+04:50:34 [INFO] train_cnn — Epoch 16: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.9s for 3820 tiles
+04:50:34 [INFO] train_cnn — Epoch 16/60 | train_loss=0.0270 | val_loss=0.0429 | val_pr_auc=0.5995 val_pr_auc_loc_mean=0.3523 val_auroc=0.8310 val_recall=0.2753 val_mIoU=0.5022 | 949.3s (train 831.4s)
+05:06:23 [INFO] train_cnn — Epoch 17: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.9s for 3820 tiles
+05:06:23 [INFO] train_cnn — Epoch 17/60 | train_loss=0.0268 | val_loss=0.0417 | val_pr_auc=0.6076 val_pr_auc_loc_mean=0.3779 val_auroc=0.8401 val_recall=0.2948 val_mIoU=0.5033 | 949.3s (train 831.4s)
+05:06:24 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3779)
+05:22:14 [INFO] train_cnn — Epoch 18: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.1s for 3820 tiles
+05:22:14 [INFO] train_cnn — Epoch 18/60 | train_loss=0.0267 | val_loss=0.0456 | val_pr_auc=0.5940 val_pr_auc_loc_mean=0.3733 val_auroc=0.8347 val_recall=0.2813 val_mIoU=0.5009 | 949.6s (train 831.4s)
+05:38:04 [INFO] train_cnn — Epoch 19: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.4s for 3820 tiles
+05:38:04 [INFO] train_cnn — Epoch 19/60 | train_loss=0.0263 | val_loss=0.0422 | val_pr_auc=0.5944 val_pr_auc_loc_mean=0.3659 val_auroc=0.8353 val_recall=0.3026 val_mIoU=0.5068 | 949.5s (train 831.1s)
+05:53:54 [INFO] train_cnn — Epoch 20: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.0s for 3820 tiles
+05:53:54 [INFO] train_cnn — Epoch 20/60 | train_loss=0.0262 | val_loss=0.0418 | val_pr_auc=0.5895 val_pr_auc_loc_mean=0.3524 val_auroc=0.8281 val_recall=0.2999 val_mIoU=0.5014 | 949.4s (train 831.4s)
+05:53:54 [INFO] train_cnn —   Per-location val:
+05:53:54 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+05:54:17 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.301 prec=0.424 f1=0.314 mIoU=0.397 pr_auc=0.436 auroc=0.589
+05:54:17 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+05:54:43 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.463 prec=0.515 f1=0.446 mIoU=0.565 pr_auc=0.820 auroc=0.892
+05:54:43 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+05:55:02 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.186 prec=0.117 f1=0.068 mIoU=0.493 pr_auc=0.064 auroc=0.827
+05:55:02 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+05:55:21 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.443 prec=0.326 f1=0.291 mIoU=0.470 pr_auc=0.534 auroc=0.739
+05:55:21 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+05:55:35 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.110 prec=0.135 f1=0.065 mIoU=0.513 pr_auc=0.071 auroc=0.820
+05:55:35 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+05:55:56 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.150 prec=0.278 f1=0.162 mIoU=0.521 pr_auc=0.231 auroc=0.791
+05:55:56 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+05:56:10 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.261 prec=0.429 f1=0.261 mIoU=0.563 pr_auc=0.299 auroc=0.886
+05:56:13 [INFO] train_cnn — Predictions saved: preds_epoch_0020.png
+06:12:02 [INFO] train_cnn — Epoch 21: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.1s for 3820 tiles
+06:12:02 [INFO] train_cnn — Epoch 21/60 | train_loss=0.0261 | val_loss=0.0427 | val_pr_auc=0.6123 val_pr_auc_loc_mean=0.3462 val_auroc=0.8420 val_recall=0.3043 val_mIoU=0.5031 | 949.3s (train 831.2s)
+06:27:53 [INFO] train_cnn — Epoch 22: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.0s for 3820 tiles
+06:27:53 [INFO] train_cnn — Epoch 22/60 | train_loss=0.0259 | val_loss=0.0458 | val_pr_auc=0.5899 val_pr_auc_loc_mean=0.3610 val_auroc=0.8151 val_recall=0.3104 val_mIoU=0.5077 | 950.2s (train 832.2s)
+06:43:44 [INFO] train_cnn — Epoch 23: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.8s for 3820 tiles
+06:43:44 [INFO] train_cnn — Epoch 23/60 | train_loss=0.0258 | val_loss=0.0431 | val_pr_auc=0.5957 val_pr_auc_loc_mean=0.3605 val_auroc=0.8382 val_recall=0.3173 val_mIoU=0.5032 | 950.7s (train 831.9s)
+06:59:35 [INFO] train_cnn — Epoch 24: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.5s for 3820 tiles
+06:59:35 [INFO] train_cnn — Epoch 24/60 | train_loss=0.0256 | val_loss=0.0429 | val_pr_auc=0.5835 val_pr_auc_loc_mean=0.3665 val_auroc=0.8327 val_recall=0.2881 val_mIoU=0.5051 | 950.5s (train 832.0s)
+07:15:26 [INFO] train_cnn — Epoch 25: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.4s for 3820 tiles
+07:15:26 [INFO] train_cnn — Epoch 25/60 | train_loss=0.0254 | val_loss=0.0448 | val_pr_auc=0.5964 val_pr_auc_loc_mean=0.3759 val_auroc=0.8348 val_recall=0.2892 val_mIoU=0.5037 | 950.2s (train 831.9s)
+07:15:26 [INFO] train_cnn —   Per-location val:
+07:15:26 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+07:15:49 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.269 prec=0.431 f1=0.304 mIoU=0.404 pr_auc=0.450 auroc=0.617
+07:15:49 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+07:16:15 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.437 prec=0.527 f1=0.425 mIoU=0.557 pr_auc=0.818 auroc=0.891
+07:16:15 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+07:16:34 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.242 prec=0.119 f1=0.074 mIoU=0.483 pr_auc=0.100 auroc=0.839
+07:16:34 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+07:16:53 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.406 prec=0.348 f1=0.300 mIoU=0.481 pr_auc=0.565 auroc=0.762
+07:16:53 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+07:17:07 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.074 prec=0.252 f1=0.087 mIoU=0.521 pr_auc=0.064 auroc=0.776
+07:17:07 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+07:17:28 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.142 prec=0.314 f1=0.172 mIoU=0.526 pr_auc=0.274 auroc=0.825
+07:17:28 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+07:17:42 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.252 prec=0.496 f1=0.282 mIoU=0.575 pr_auc=0.359 auroc=0.908
+07:33:32 [INFO] train_cnn — Epoch 26: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.8s for 3820 tiles
+07:33:32 [INFO] train_cnn — Epoch 26/60 | train_loss=0.0252 | val_loss=0.0437 | val_pr_auc=0.5869 val_pr_auc_loc_mean=0.3658 val_auroc=0.8375 val_recall=0.2856 val_mIoU=0.5046 | 949.9s (train 832.1s)
+07:49:23 [INFO] train_cnn — Epoch 27: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.2s for 3820 tiles
+07:49:23 [INFO] train_cnn — Epoch 27/60 | train_loss=0.0252 | val_loss=0.0483 | val_pr_auc=0.5936 val_pr_auc_loc_mean=0.3776 val_auroc=0.8299 val_recall=0.2607 val_mIoU=0.5109 | 950.4s (train 832.2s)
+08:05:14 [INFO] train_cnn — Epoch 28: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.9s for 3820 tiles
+08:05:14 [INFO] train_cnn — Epoch 28/60 | train_loss=0.0251 | val_loss=0.0439 | val_pr_auc=0.5954 val_pr_auc_loc_mean=0.3734 val_auroc=0.8351 val_recall=0.3274 val_mIoU=0.4994 | 950.0s (train 832.1s)
+08:21:04 [INFO] train_cnn — Epoch 29: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.1s for 3820 tiles
+08:21:04 [INFO] train_cnn — Epoch 29/60 | train_loss=0.0250 | val_loss=0.0422 | val_pr_auc=0.5948 val_pr_auc_loc_mean=0.3628 val_auroc=0.8371 val_recall=0.3023 val_mIoU=0.5092 | 950.2s (train 832.2s)
+08:36:55 [INFO] train_cnn — Epoch 30: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.9s for 3820 tiles
+08:36:55 [INFO] train_cnn — Epoch 30/60 | train_loss=0.0249 | val_loss=0.0471 | val_pr_auc=0.5810 val_pr_auc_loc_mean=0.3635 val_auroc=0.8144 val_recall=0.2993 val_mIoU=0.5116 | 949.7s (train 831.8s)
+08:36:55 [INFO] train_cnn —   Per-location val:
+08:36:55 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+08:37:18 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.268 prec=0.424 f1=0.295 mIoU=0.395 pr_auc=0.419 auroc=0.591
+08:37:18 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+08:37:44 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.448 prec=0.523 f1=0.446 mIoU=0.567 pr_auc=0.817 auroc=0.889
+08:37:44 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+08:38:03 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.216 prec=0.133 f1=0.100 mIoU=0.508 pr_auc=0.091 auroc=0.850
+08:38:03 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+08:38:22 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.361 prec=0.390 f1=0.310 mIoU=0.500 pr_auc=0.570 auroc=0.731
+08:38:22 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+08:38:35 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.179 prec=0.130 f1=0.108 mIoU=0.524 pr_auc=0.046 auroc=0.823
+08:38:35 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+08:38:57 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.180 prec=0.252 f1=0.181 mIoU=0.523 pr_auc=0.209 auroc=0.786
+08:38:57 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+08:39:11 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.328 prec=0.422 f1=0.336 mIoU=0.591 pr_auc=0.388 auroc=0.922
+08:39:13 [INFO] train_cnn — Predictions saved: preds_epoch_0030.png
+08:55:04 [INFO] train_cnn — Epoch 31: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.8s for 3820 tiles
+08:55:04 [INFO] train_cnn — Epoch 31/60 | train_loss=0.0248 | val_loss=0.0450 | val_pr_auc=0.5984 val_pr_auc_loc_mean=0.3791 val_auroc=0.8328 val_recall=0.3054 val_mIoU=0.5101 | 950.8s (train 832.0s)
+08:55:04 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3791)
+09:10:55 [INFO] train_cnn — Epoch 32: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.7s for 3820 tiles
+09:10:55 [INFO] train_cnn — Epoch 32/60 | train_loss=0.0247 | val_loss=0.0525 | val_pr_auc=0.5963 val_pr_auc_loc_mean=0.3707 val_auroc=0.8255 val_recall=0.2412 val_mIoU=0.5080 | 949.9s (train 831.2s)
+09:26:45 [INFO] train_cnn — Epoch 33: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.4s for 3820 tiles
+09:26:45 [INFO] train_cnn — Epoch 33/60 | train_loss=0.0246 | val_loss=0.0441 | val_pr_auc=0.6022 val_pr_auc_loc_mean=0.3644 val_auroc=0.8347 val_recall=0.2925 val_mIoU=0.5069 | 949.7s (train 831.3s)
+09:42:35 [INFO] train_cnn — Epoch 34: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.2s for 3820 tiles
+09:42:35 [INFO] train_cnn — Epoch 34/60 | train_loss=0.0245 | val_loss=0.0433 | val_pr_auc=0.5928 val_pr_auc_loc_mean=0.3744 val_auroc=0.8292 val_recall=0.3261 val_mIoU=0.5070 | 949.5s (train 831.4s)
+09:58:26 [INFO] train_cnn — Epoch 35: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.1s for 3820 tiles
+09:58:26 [INFO] train_cnn — Epoch 35/60 | train_loss=0.0244 | val_loss=0.0479 | val_pr_auc=0.5779 val_pr_auc_loc_mean=0.3754 val_auroc=0.8194 val_recall=0.2898 val_mIoU=0.5092 | 950.2s (train 832.1s)
+09:58:26 [INFO] train_cnn —   Per-location val:
+09:58:26 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+09:58:49 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.275 prec=0.436 f1=0.303 mIoU=0.404 pr_auc=0.441 auroc=0.610
+09:58:49 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+09:59:15 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.423 prec=0.532 f1=0.427 mIoU=0.563 pr_auc=0.815 auroc=0.888
+09:59:15 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+09:59:34 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.260 prec=0.119 f1=0.092 mIoU=0.496 pr_auc=0.109 auroc=0.828
+09:59:34 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+09:59:54 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.361 prec=0.390 f1=0.314 mIoU=0.496 pr_auc=0.546 auroc=0.741
+09:59:54 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+10:00:07 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.151 prec=0.141 f1=0.111 mIoU=0.525 pr_auc=0.103 auroc=0.820
+10:00:07 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+10:00:28 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.146 prec=0.315 f1=0.174 mIoU=0.528 pr_auc=0.260 auroc=0.818
+10:00:28 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+10:00:42 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.275 prec=0.473 f1=0.297 mIoU=0.580 pr_auc=0.358 auroc=0.907
+10:16:33 [INFO] train_cnn — Epoch 36: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.2s for 3820 tiles
+10:16:33 [INFO] train_cnn — Epoch 36/60 | train_loss=0.0243 | val_loss=0.0468 | val_pr_auc=0.5790 val_pr_auc_loc_mean=0.3701 val_auroc=0.8193 val_recall=0.2959 val_mIoU=0.5098 | 950.3s (train 832.1s)
+10:32:24 [INFO] train_cnn — Epoch 37: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.0s for 3820 tiles
+10:32:24 [INFO] train_cnn — Epoch 37/60 | train_loss=0.0243 | val_loss=0.0466 | val_pr_auc=0.5859 val_pr_auc_loc_mean=0.3775 val_auroc=0.8227 val_recall=0.2930 val_mIoU=0.5133 | 950.2s (train 832.1s)
+10:48:14 [INFO] train_cnn — Epoch 38: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.3s for 3820 tiles
+10:48:14 [INFO] train_cnn — Epoch 38/60 | train_loss=0.0243 | val_loss=0.0517 | val_pr_auc=0.5854 val_pr_auc_loc_mean=0.3942 val_auroc=0.8216 val_recall=0.2818 val_mIoU=0.5135 | 950.3s (train 832.1s)
+10:48:15 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.3942)
+11:04:28 [INFO] train_cnn — Epoch 39: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 124.4s for 3820 tiles
+11:04:28 [INFO] train_cnn — Epoch 39/60 | train_loss=0.0242 | val_loss=0.0461 | val_pr_auc=0.5893 val_pr_auc_loc_mean=0.3780 val_auroc=0.8262 val_recall=0.3112 val_mIoU=0.5085 | 972.4s (train 848.0s)
+11:20:31 [INFO] train_cnn — Epoch 40: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 122.4s for 3820 tiles
+11:20:31 [INFO] train_cnn — Epoch 40/60 | train_loss=0.0241 | val_loss=0.0445 | val_pr_auc=0.5881 val_pr_auc_loc_mean=0.3796 val_auroc=0.8206 val_recall=0.3213 val_mIoU=0.5079 | 962.7s (train 840.3s)
+11:20:31 [INFO] train_cnn —   Per-location val:
+11:20:31 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+11:20:54 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.325 prec=0.414 f1=0.327 mIoU=0.396 pr_auc=0.431 auroc=0.597
+11:20:54 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+11:21:21 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.473 prec=0.510 f1=0.453 mIoU=0.564 pr_auc=0.820 auroc=0.889
+11:21:21 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+11:21:41 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.273 prec=0.093 f1=0.085 mIoU=0.486 pr_auc=0.083 auroc=0.832
+11:21:41 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+11:22:01 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.393 prec=0.384 f1=0.323 mIoU=0.501 pr_auc=0.584 auroc=0.760
+11:22:01 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+11:22:14 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.132 prec=0.132 f1=0.089 mIoU=0.517 pr_auc=0.094 auroc=0.731
+11:22:14 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+11:22:36 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.157 prec=0.290 f1=0.176 mIoU=0.525 pr_auc=0.240 auroc=0.797
+11:22:36 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+11:22:51 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.321 prec=0.465 f1=0.336 mIoU=0.593 pr_auc=0.406 auroc=0.919
+11:22:55 [INFO] train_cnn — Predictions saved: preds_epoch_0040.png
+11:38:52 [INFO] train_cnn — Epoch 41: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 120.4s for 3820 tiles
+11:38:52 [INFO] train_cnn — Epoch 41/60 | train_loss=0.0241 | val_loss=0.0468 | val_pr_auc=0.5939 val_pr_auc_loc_mean=0.3881 val_auroc=0.8226 val_recall=0.3109 val_mIoU=0.5130 | 957.4s (train 837.0s)
+11:54:55 [INFO] train_cnn — Epoch 42: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 123.3s for 3820 tiles
+11:54:55 [INFO] train_cnn — Epoch 42/60 | train_loss=0.0240 | val_loss=0.0475 | val_pr_auc=0.5854 val_pr_auc_loc_mean=0.3776 val_auroc=0.8187 val_recall=0.2899 val_mIoU=0.5130 | 962.8s (train 839.5s)
+12:11:28 [INFO] train_cnn — Epoch 43: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 123.9s for 3820 tiles
+12:11:28 [INFO] train_cnn — Epoch 43/60 | train_loss=0.0240 | val_loss=0.0478 | val_pr_auc=0.5882 val_pr_auc_loc_mean=0.3747 val_auroc=0.8193 val_recall=0.2994 val_mIoU=0.5127 | 991.6s (train 867.6s)
+12:27:59 [INFO] train_cnn — Epoch 44: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 124.3s for 3820 tiles
+12:27:59 [INFO] train_cnn — Epoch 44/60 | train_loss=0.0239 | val_loss=0.0461 | val_pr_auc=0.5799 val_pr_auc_loc_mean=0.3817 val_auroc=0.8146 val_recall=0.3047 val_mIoU=0.5136 | 991.1s (train 866.8s)
+12:44:29 [INFO] train_cnn — Epoch 45: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 129.4s for 3820 tiles
+12:44:29 [INFO] train_cnn — Epoch 45/60 | train_loss=0.0239 | val_loss=0.0503 | val_pr_auc=0.5912 val_pr_auc_loc_mean=0.3864 val_auroc=0.8256 val_recall=0.2640 val_mIoU=0.5112 | 989.6s (train 860.2s)
+12:44:29 [INFO] train_cnn —   Per-location val:
+12:44:29 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+12:44:56 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.270 prec=0.430 f1=0.299 mIoU=0.402 pr_auc=0.439 auroc=0.611
+12:44:56 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+12:45:25 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.414 prec=0.538 f1=0.418 mIoU=0.559 pr_auc=0.818 auroc=0.890
+12:45:25 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+12:45:45 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.201 prec=0.153 f1=0.112 mIoU=0.515 pr_auc=0.090 auroc=0.840
+12:45:45 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+12:46:06 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.305 prec=0.438 f1=0.309 mIoU=0.500 pr_auc=0.543 auroc=0.710
+12:46:06 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+12:46:20 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.130 prec=0.191 f1=0.113 mIoU=0.528 pr_auc=0.140 auroc=0.837
+12:46:20 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+12:46:43 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.133 prec=0.324 f1=0.163 mIoU=0.525 pr_auc=0.261 auroc=0.823
+12:46:43 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+12:46:58 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.241 prec=0.559 f1=0.297 mIoU=0.582 pr_auc=0.413 auroc=0.922
+13:03:16 [INFO] train_cnn — Epoch 46: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 124.1s for 3820 tiles
+13:03:16 [INFO] train_cnn — Epoch 46/60 | train_loss=0.0239 | val_loss=0.0505 | val_pr_auc=0.5757 val_pr_auc_loc_mean=0.3763 val_auroc=0.8127 val_recall=0.2735 val_mIoU=0.5098 | 977.3s (train 853.2s)
+13:19:40 [INFO] train_cnn — Epoch 47: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 123.2s for 3820 tiles
+13:19:40 [INFO] train_cnn — Epoch 47/60 | train_loss=0.0238 | val_loss=0.0497 | val_pr_auc=0.5830 val_pr_auc_loc_mean=0.3827 val_auroc=0.8184 val_recall=0.2769 val_mIoU=0.5125 | 983.9s (train 860.8s)
+13:35:29 [INFO] train_cnn — Epoch 48: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 118.3s for 3820 tiles
+13:35:29 [INFO] train_cnn — Epoch 48/60 | train_loss=0.0238 | val_loss=0.0478 | val_pr_auc=0.5799 val_pr_auc_loc_mean=0.3767 val_auroc=0.8167 val_recall=0.2940 val_mIoU=0.5116 | 948.0s (train 829.8s)
+13:51:21 [INFO] train_cnn — Epoch 49: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 120.6s for 3820 tiles
+13:51:21 [INFO] train_cnn — Epoch 49/60 | train_loss=0.0238 | val_loss=0.0464 | val_pr_auc=0.5766 val_pr_auc_loc_mean=0.3841 val_auroc=0.8108 val_recall=0.3167 val_mIoU=0.5136 | 951.0s (train 830.4s)
+14:07:22 [INFO] train_cnn — Epoch 50: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 121.7s for 3820 tiles
+14:07:22 [INFO] train_cnn — Epoch 50/60 | train_loss=0.0237 | val_loss=0.0506 | val_pr_auc=0.5817 val_pr_auc_loc_mean=0.3829 val_auroc=0.8154 val_recall=0.2887 val_mIoU=0.5131 | 960.8s (train 839.1s)
+14:07:22 [INFO] train_cnn —   Per-location val:
+14:07:22 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+14:07:46 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.263 prec=0.436 f1=0.297 mIoU=0.403 pr_auc=0.434 auroc=0.601
+14:07:46 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+14:08:14 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.430 prec=0.528 f1=0.432 mIoU=0.563 pr_auc=0.819 auroc=0.890
+14:08:14 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+14:08:33 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.232 prec=0.124 f1=0.105 mIoU=0.506 pr_auc=0.074 auroc=0.824
+14:08:33 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+14:08:53 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.346 prec=0.413 f1=0.321 mIoU=0.501 pr_auc=0.551 auroc=0.729
+14:08:53 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+14:09:06 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.125 prec=0.182 f1=0.109 mIoU=0.527 pr_auc=0.118 auroc=0.830
+14:09:06 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+14:09:28 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.147 prec=0.309 f1=0.176 mIoU=0.528 pr_auc=0.259 auroc=0.822
+14:09:28 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+14:09:43 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.352 prec=0.438 f1=0.359 mIoU=0.601 pr_auc=0.425 auroc=0.923
+14:09:46 [INFO] train_cnn — Predictions saved: preds_epoch_0050.png
+14:25:57 [INFO] train_cnn — Epoch 51: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.6s for 3820 tiles
+14:25:57 [INFO] train_cnn — Epoch 51/60 | train_loss=0.0237 | val_loss=0.0512 | val_pr_auc=0.5841 val_pr_auc_loc_mean=0.3809 val_auroc=0.8165 val_recall=0.2933 val_mIoU=0.5136 | 971.5s (train 853.8s)
+14:41:41 [INFO] train_cnn — Epoch 52: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.7s for 3820 tiles
+14:41:41 [INFO] train_cnn — Epoch 52/60 | train_loss=0.0237 | val_loss=0.0494 | val_pr_auc=0.5817 val_pr_auc_loc_mean=0.3775 val_auroc=0.8168 val_recall=0.2950 val_mIoU=0.5121 | 943.2s (train 825.5s)
+14:57:25 [INFO] train_cnn — Epoch 53: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 117.7s for 3820 tiles
+14:57:25 [INFO] train_cnn — Epoch 53/60 | train_loss=0.0237 | val_loss=0.0503 | val_pr_auc=0.5829 val_pr_auc_loc_mean=0.3787 val_auroc=0.8170 val_recall=0.2759 val_mIoU=0.5129 | 943.5s (train 825.7s)
+14:57:26 [INFO] train_cnn — Early stopping: no improvement in val_pr_auc_loc_mean for 15 epochs.
+14:57:26 [INFO] train_cnn — Loss curves saved: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_native_s42\cnn_loss_curve.png
+14:57:26 [INFO] train_cnn — Training log: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_native_s42_train_log.csv
+14:57:26 [INFO] train_cnn — ============================================================
+14:57:26 [INFO] train_cnn — Stage 3 training complete.
+14:57:26 [INFO] train_cnn —   Best val_pr_auc_loc_mean             : 0.3942
+14:57:26 [INFO] train_cnn —   Best checkpoint        : D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_native_s42_best.pt
+14:57:26 [INFO] train_cnn —   Used by Stage 4 (fusion) and Stage 5 (graph).
+14:57:26 [INFO] train_cnn — ============================================================

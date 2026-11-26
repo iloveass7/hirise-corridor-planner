@@ -1,0 +1,103 @@
+{
+ "epoch_loss": [
+  2.3735090896487234,
+  2.3690125539898874,
+  2.366044211387634,
+  2.3641002118587493,
+  2.362877030670643,
+  2.361643448472023,
+  2.359409023076296,
+  2.358321559429169,
+  2.357064662873745,
+  2.3557532161474226,
+  2.354477570950985,
+  2.3516922265291216,
+  2.351545775681734,
+  2.3489395178854466
+ ],
+ "epoch_s": [
+  1.4337043762207031,
+  1.1533589363098145,
+  1.3691802024841309,
+  1.4260265827178955,
+  1.4339807033538818,
+  1.3491816520690918,
+  1.4115724563598633,
+  1.3944511413574219,
+  1.2002251148223877,
+  1.2068817615509033,
+  1.2189335823059082,
+  1.21293044090271,
+  1.233670949935913,
+  1.2068443298339844
+ ],
+ "eval_s": [],
+ "n_steps": 4480,
+ "n_empty_batches": 0,
+ "nonfinite": null,
+ "n_pairs": 81725,
+ "n_informative": 14774,
+ "params_finite": true,
+ "mode": "fit",
+ "model": "mlp",
+ "tag": "main",
+ "seed": 7,
+ "epochs": 14,
+ "drop_unc": false,
+ "variant_keys": [
+  "base|1|k1",
+  "scale|1.5|k1",
+  "scale|2|k1",
+  "scale|3|k1",
+  "scale|4|k1",
+  "scale|6|k1",
+  "ucb_mc|0.5|k1",
+  "ucb_mc|1|k1",
+  "ucb_mc|2|k1",
+  "ucb_mc|4|k1",
+  "ucb_mc|8|k1"
+ ],
+ "train_s": 18.266165494918823,
+ "wall_s": 34.230467319488525,
+ "peak_gpu_mb": 19.1962890625,
+ "n_locations": 26,
+ "hyper": {
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 256,
+  "grad_clip": 1.0
+ },
+ "data": {
+  "shards": [
+   [
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\judge\\cands_train_shard0of1.npz",
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\tables\\judge_cands_train_shard0of1_outcomes.csv"
+   ]
+  ],
+  "fingerprint": [
+   {
+    "name": "cands_train_shard0of1.npz",
+    "size": 549467998,
+    "sha256": "ebf583c904d757cd3a46b8e567419f2ff8d992e880297d31b4e73254190b74a0"
+   },
+   {
+    "name": "judge_cands_train_shard0of1_outcomes.csv",
+    "size": 75767830,
+    "sha256": "a7268e6c5313ff36d17026a0617339779b88f9ade799408a6ceac90c82e6e3ef"
+   }
+  ]
+ },
+ "env": {
+  "python": "3.12.13",
+  "torch": "2.5.1+cu121",
+  "pyg": "2.7.0",
+  "numpy": "2.4.4",
+  "device": "cuda",
+  "host": "AssLovingPc",
+  "torch_threads": 4,
+  "gpu": "NVIDIA GeForce RTX 3060 Ti"
+ },
+ "smoke": false,
+ "checkpoint": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\checkpoints\\judge\\judge_mlp_main_s7.pt",
+ "finished": "2026-10-30 11:18:42"
+}

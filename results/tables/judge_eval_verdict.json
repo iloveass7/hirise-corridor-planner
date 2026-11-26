@@ -1,0 +1,301 @@
+{
+ "rule": "D038",
+ "primary_requested": "gnn",
+ "primary_arm": "judge_gnn_main",
+ "seeds_scored": {
+  "judge_gnn_main": [
+   7,
+   42,
+   123
+  ],
+  "judge_mlp_main": [
+   7,
+   42,
+   123
+  ],
+  "judge_gnn_nounc": [
+   7,
+   42,
+   123
+  ],
+  "judge_gnn_k3": [
+   7,
+   42,
+   123
+  ]
+ },
+ "fixed_train_best": "scale|4|k1",
+ "smoke": false,
+ "ceiling21_e029_quoted": 0.5265,
+ "vs_base": {
+  "delta": 0.007582897033158786,
+  "ci_lo": 0.0003854335731452164,
+  "ci_hi": 0.015048622608414611
+ },
+ "vs_rival": {
+  "delta": 0.006509598603839428,
+  "ci_lo": 3.441591652978624e-05,
+  "ci_hi": 0.013625730994152097
+ },
+ "label": "judge_fail",
+ "wilcoxon_p_vs_base": 0.21875,
+ "per_location_delta_vs_base": {
+  "Canyon Walls_059382": -0.0008044243338360987,
+  "Craters_017719": 0.0067540723083036325,
+  "Dunes_022534": -0.005984555984556383,
+  "Gullies_012459": 0.008677438659485004,
+  "Polar_057851": -0.0006872852233674731,
+  "Valleys_042016": 0.019719070772555525,
+  "Volcanic_046700": 0.03024875621890566
+ },
+ "without_Canyon Walls_059382": {
+  "vs_base": {
+   "delta": 0.009344314222362982,
+   "ci_lo": 0.0012939615129394788,
+   "ci_hi": 0.017779565567176303
+  },
+  "vs_rival": {
+   "delta": 0.008108964206525127,
+   "ci_lo": 0.0009416666501921246,
+   "ci_hi": 0.016009654062751566
+  }
+ },
+ "reported_not_deciding": {
+  "judge_mlp_main": {
+   "vs_base": {
+    "delta": 0.010383944153577573,
+    "ci_lo": -0.0003345342151978025,
+    "ci_hi": 0.020245254764031058
+   },
+   "vs_rival": {
+    "delta": 0.009310645724258215,
+    "ci_lo": -0.0006789788158609311,
+    "ci_hi": 0.01892613643068421
+   }
+  },
+  "judge_gnn_nounc": {
+   "vs_base": {
+    "delta": 0.009118673647469544,
+    "ci_lo": 0.00021999296022523485,
+    "ci_hi": 0.018054520589613276
+   },
+   "vs_rival": {
+    "delta": 0.008045375218150186,
+    "ci_lo": -0.0004084361377279272,
+    "ci_hi": 0.016483611995367686
+   }
+  },
+  "judge_gnn_k3": {
+   "vs_base": {
+    "delta": 0.011300174520069817,
+    "ci_lo": 0.0018575851393191067,
+    "ci_hi": 0.020243181071311234
+   },
+   "vs_rival": {
+    "delta": 0.010226876090750459,
+    "ci_lo": 0.0013744130891255493,
+    "ci_hi": 0.018793258972102572
+   }
+  },
+  "fixed_train_best": {
+   "vs_base": {
+    "delta": 0.011178010471204203,
+    "ci_lo": 0.0006503344886926249,
+    "ci_hi": 0.021031876437725916
+   },
+   "vs_rival": {
+    "delta": 0.010104712041884845,
+    "ci_lo": 0.000323018149166138,
+    "ci_hi": 0.019480966324593545
+   }
+  },
+  "ceiling11": {
+   "vs_base": {
+    "delta": 0.1082722513089005,
+    "ci_lo": 0.057133251060421206,
+    "ci_hi": 0.15475368685283963
+   },
+   "vs_rival": {
+    "delta": 0.10719895287958114,
+    "ci_lo": 0.0565665141308839,
+    "ci_hi": 0.15339071465832027
+   }
+  }
+ },
+ "k3_subset": {
+  "subset": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "forced": "base|1|k1",
+  "k": 3,
+  "pooled_success_steps": [
+   0.3284796573875803,
+   0.373912511471398,
+   0.3962434995411441
+  ],
+  "pooled_success": 0.3962434995411441,
+  "per_variant_pooled_success": {
+   "base|1|k1": 0.3284796573875803,
+   "scale|1.5|k1": 0.33069440195778527,
+   "scale|2|k1": 0.33237075558274704,
+   "scale|3|k1": 0.3334597736310798,
+   "scale|4|k1": 0.3353930865708168,
+   "scale|6|k1": 0.33403487304986235,
+   "ucb_mc|0.5|k1": 0.3284184765983481,
+   "ucb_mc|1|k1": 0.3278311410217192,
+   "ucb_mc|2|k1": 0.3272315692872438,
+   "ucb_mc|4|k1": 0.32616702355460386,
+   "ucb_mc|8|k1": 0.3214928112572652
+  },
+  "ceiling_all": 0.4186111960844295,
+  "lolo": {
+   "Canyon Walls_082989": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Canyon Walls_088616": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Craters_003125": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Craters_003156": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Craters_033968": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Craters_076968": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Dunes_003101": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Dunes_017417": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Dunes_027216": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Dunes_039932": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Gullies_012241": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Gullies_014081": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Gullies_022986": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Gullies_048983": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Polar_005721": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Polar_009980": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Polar_010109": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Polar_048808": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Valleys_003495": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Valleys_009280": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Valleys_033682": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Valleys_042725": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Volcanic_002671": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Volcanic_024877": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Volcanic_035811": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ],
+   "Volcanic_046252": [
+    "base|1|k1",
+    "scale|6|k1",
+    "ucb_mc|8|k1"
+   ]
+  },
+  "lolo_agree": 26,
+  "lolo_agree_ordered": 26,
+  "n_locations": 26,
+  "n_pairs": 81725,
+  "basis": "TRAIN raw k1 success, not found = 0, no px fallback (D038); pair-pooled",
+  "data": {
+   "shards": [
+    [
+     "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\judge\\cands_train_shard0of1.npz",
+     "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\tables\\judge_cands_train_shard0of1_outcomes.csv"
+    ]
+   ]
+  },
+  "smoke": false,
+  "wall_s": 4.109455585479736
+ }
+}

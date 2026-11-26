@@ -1,0 +1,39 @@
+{
+  "rule": "D049",
+  "split": "val",
+  "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+  "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+  "cnn_set": "recipe2",
+  "graph_dir": "data/processed/graphs_A_ad_s0p5",
+  "thresholds": [
+    0.2,
+    0.25
+  ],
+  "widen_px": 5,
+  "tolerances_m": [
+    0.0,
+    5.0,
+    10.0
+  ],
+  "n_shifts": 200,
+  "num_shards": 5,
+  "shard_index": 2,
+  "max_tiles": null,
+  "n_tiles": 764,
+  "n_pairs": 15280,
+  "pairs_reproducing_stored_run": 15280,
+  "wall_s": 451.8841588497162,
+  "argv": [
+    "scripts/route_caution_zones.py",
+    "--mode",
+    "plan",
+    "--split",
+    "val",
+    "--num_shards",
+    "5",
+    "--shard_index",
+    "2",
+    "--out_prefix",
+    "results/tables/fp_caution"
+  ]
+}

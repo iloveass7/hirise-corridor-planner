@@ -1,0 +1,99 @@
+# configs/base.yaml
+# Global project configuration — paths, device, seeds, image size.
+# All other config files inherit these as defaults.
+# Blueprint §23 (Project File Structure).
+
+# ── Project root (all relative paths are from pa-gnn/) ──────────────────────
+project:
+  root: "."                           # Relative to pa-gnn/
+  name: "PA-GNN"
+
+# ── Reproducibility ──────────────────────────────────────────────────────────
+seed: 42
+seeds_for_evaluation: [42, 123, 7]   # §19: run with 3 seeds, report mean±std
+
+# ── Device ───────────────────────────────────────────────────────────────────
+device: "auto"                        # "auto" | "cuda" | "cpu"
+
+# ── Image size ────────────────────────────────────────────────────────────────
+image_size: 512                       # All tiles are 512×512
+
+# ── Data paths ────────────────────────────────────────────────────────────────
+data:
+  raw:
+    dem:          "data/raw/dem"
+    hirise_browse: "data/raw/hirise_browse"
+    ctx:          "data/raw/ctx"
+    hirise_v3:    "data/raw/hirise_v3"
+  processed:
+    dem_tiles:     "data/processed/tiles"        # Note: blueprint §23 says dem_tiles/ but actual impl uses tiles/
+    graphs:        "data/processed/graphs"
+    ctx_pretrain:  "data/processed/ctx_pretrain"
+    ctx_demo:      "data/processed/ctx_demo"
+  splits:          "data/splits"
+
+# ── Checkpoint paths ─────────────────────────────────────────────────────────
+checkpoints:
+  dir:         "checkpoints"
+  mae_encoder: "checkpoints/mae_encoder.pth"
+  cnn_best:    "checkpoints/cnn_best.pt"
+  fusion_best: "checkpoints/fusion_best.pt"
+  gnn_best:    "checkpoints/gnn_best.pt"
+
+# ── Results ──────────────────────────────────────────────────────────────────
+results:
+  dir:     "results"
+  tables:  "results/tables"
+  figures: "results/figures"
+  logs:    "results/logs"
+
+# ── Logging ──────────────────────────────────────────────────────────────────
+logging:
+  level: "INFO"                       # DEBUG | INFO | WARNING | ERROR
+  format: "%(asctime)s [%(levelname)s] %(name)s — %(message)s"
+  datefmt: "%H:%M:%S"
+
+# ── Hazard rule: SINGLE SOURCE OF TRUTH (fix plan Phase 0) ────────────────────
+# Read only through src/data/hazard_rule.py (load_hazard_rule). Do not copy
+# these numbers into code.
+#
+# physical_v3 (active):
+#   risk      = clip(max(slope / slope_limit_deg, roughness / roughness_limit_m), 0, 1)
+#   hazardous ⇔ slope >= slope_limit_deg OR roughness >= roughness_limit_m ⇔ risk >= 1
+#   node truth ⇔ fraction of the node's VALID pixels that are hazardous >= node_hazard_fraction
+hazard:
+  rule: "physical_v3"
+  # X = 20°: Mars 2020 / MSL-heritage rover capability. Ono et al. (JPL),
+  # "Data-Driven Surface Traversability Analysis for Mars 2020 Landing Site
+  # Selection": the rover can climb slopes up to ~20° in bedrock or cohesive
+  # regolith; their mobility model treats > 20° as untraversable (Fig. 14).
+  # Y = 2.0 m: DESIGN CHOICE, not a rover spec — a DTM-scale ruggedness cap
+  # (std of elevation in a 7 px window). Rover obstacle scale (~0.5 m wheels) is
+  # below what 1–2 m DTMs resolve. See docs/decision_log.md D001/D007, K021.
+  slope_limit_deg: 20.0
+  roughness_limit_m: 2.0
+  roughness_window_px: 7              # roughness = std(elevation) in a 7×7 px window
+  # DEM ground sampling distance is NOT uniform: label GeoTIFFs are ~1.0 m or
+  # ~2.0 m per pixel depending on the DEM (read per location from the GeoTIFF
+  # transform). A 7 px window therefore spans 7 m or 14 m (docs/known_issues.md K003).
+  nominal_pixel_size_m: 1.0
+  node_hazard_fraction: 0.5           # design choice: majority of valid pixels hazardous
+  # Graph node feature 9 = (mean H_learned > this). Part of the FROZEN GNN input
+  # contract of graphs_noleak_e7 / graphs_physical_v3 and the E002–E004 models:
+  # changing it changes model inputs. Do NOT set it from the Phase 6.2 result.
+  graph_hazard_flag_threshold: 0.7
+  # Decision threshold applied to MODEL OUTPUTS (CNN H_learned, GNN p) — not
+  # part of the hazard definition. Used for the planner's predicted-HCR
+  # diagnostic. Phase 6.2 val rule: docs/thresholds_table.md (E013).
+  prediction_threshold: 0.7
+
+  # DEPRECATED — the rule used to build data/processed/labels, tiles and
+  # graphs_noleak_e7 (E001–E005). Kept only so before/after comparisons can be
+  # reproduced; select with load_hazard_rule("legacy_v2").
+  legacy_v2:
+    risk_slope_scale_deg: 30.0        # risk = clip(max(slope/30, roughness/3.0), 0.05, 0.95)
+    risk_roughness_scale_m: 3.0
+    risk_clamp: [0.05, 0.95]
+    target_threshold: 0.7             # truth: risk > 0.7 (≈ 21° or 2.1 m)
+    mask_slope_deg: 15.0              # hazard mask: slope > 15° OR roughness > 1.0 m
+    mask_roughness_m: 1.0

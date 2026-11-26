@@ -1,0 +1,60 @@
+# PA-GNN .gitignore, rewritten 2026-11-27 after the original was lost.
+# Known from project records: the old file ignored env/, external/,
+# checkpoints/*.pt and checkpoints/**/*.pt. results/, Paper/ and
+# graphify-out/graph.json were tracked.
+# Note: .gitignore only affects untracked files; anything already tracked stays tracked.
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- Data, models, downloads (large; never in git) ---
+data/
+checkpoints/
+external/
+env/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+
+# --- Build output (compiled A* DLL, rebuilt on demand by src/planning/astar_c.py) ---
+build/
+
+# --- Results: keep tables/figures/reports, drop files too big for GitHub (>100 MB) ---
+results/judge/*.npz
+results/logs/crashed/
+results/tables/fp_native_final_A_test_filtered_per_pair.csv
+results/tables/phase2_val_per_pair.csv
+
+# --- Paper: LaTeX build by-products and the 105 MB archive copy ---
+Paper/*.rar
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.blg
+!results/logs/**/*.log
+
+# --- Tool state ---
+graphify-out/cache/
+.claude/settings.local.json
+
+# --- Secrets (tokens come from environment variables only) ---
+.env
+.env.*
+
+# --- OS / editor ---
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

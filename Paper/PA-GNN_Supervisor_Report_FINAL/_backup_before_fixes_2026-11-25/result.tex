@@ -1,0 +1,699 @@
+% !TEX root = main.tex
+% =========================================================
+%  CHAPTER — RESULTS AND EVALUATION
+%  PA-GNN: Physics-Aware Graph Neural Terrain Intelligence System
+%
+%  REQUIRED PACKAGES (add these to your main preamble if not present):
+%    \usepackage{graphicx}
+%    \usepackage{booktabs}
+%    \usepackage{float}
+%    \usepackage{siunitx}
+%    \usepackage[font=small,labelfont=bf]{caption}
+%    \graphicspath{{figures/}}   % put all PNGs in a figures/ folder
+%
+%  This file is a chapter fragment intended to be \input{} into your
+%  main thesis document. It does not contain \documentclass.
+% =========================================================
+\chapter{Results and Evaluation}
+\label{chap:result}
+
+This chapter reports the empirical results of the PA-GNN pipeline. The system is
+built in stages: self-supervised encoder pretraining (Stage~0), dataset and
+hazard-label construction (Stage~1), the physics feature engine (Stage~2), the
+learned CNN risk estimator (Stage~3), physics--CNN fusion (Stage~4), graph
+construction (Stage~5), and the physics-aware graph neural network (Stage~6).
+For every learned stage the selection metric is the in-distribution test AUROC
+(\texttt{test\_in}), and the hazard binarisation threshold is $0.7$ throughout.
+
+% =========================================================
+\section{Stage 0 — Masked Autoencoder Pretraining}
+\label{sec:result-stage0}
+
+Stage~0 pretrains the MobileNetV3-Large encoder backbone with a masked
+autoencoder (MAE) objective on \num{17298} unlabelled Mars CTX orbital tiles,
+producing a domain-adapted initialisation for the Stage~3 risk estimator.
+Table~\ref{tab:stage0-config} lists the run configuration.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~0 MAE pretraining configuration.}
+  \label{tab:stage0-config}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Parameter} & \textbf{Value} \\
+    \midrule
+    Encoder backbone    & MobileNetV3-Large \\
+    Decoder             & 4-layer MLP \\
+    Masking ratio       & \SI{75}{\percent} (random patch) \\
+    Reconstruction loss & MSE on masked patches only \\
+    Optimiser           & AdamW, weight decay $0.05$ \\
+    Learning rate       & $1.5\times10^{-4}$, cosine annealing \\
+    Epochs              & $200$ \\
+    Batch size          & $16$ \\
+    Mixed precision     & Enabled (AMP) \\
+    Dataset             & \num{17298} CTX tiles \\
+    Hardware            & NVIDIA RTX 3060 Ti \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Convergence}
+
+The reconstruction loss converged smoothly over the full 200-epoch schedule,
+with the best checkpoint at epoch~195. Table~\ref{tab:stage0-conv} summarises the
+final convergence figures and Figure~\ref{fig:mae-loss} shows the loss curve.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~0 convergence summary (MSE on masked patches).}
+  \label{tab:stage0-conv}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Metric} & \textbf{Value} \\
+    \midrule
+    Initial loss (epoch 1) & $0.6884$ \\
+    Final loss (epoch 200) & $0.3515$ \\
+    Total reduction        & \SI{49.0}{\percent} \\
+    Best checkpoint        & epoch 195 \\
+    Best loss              & $0.35147$ \\
+    Final-vs-best gap      & \SI{0.0016}{\percent} \\
+    LR floor (cosine)      & $1.5\times10^{-6}$ \\
+    Avg.\ time per epoch   & \SIrange{70}{75}{\second} \\
+    Total training time    & ${\sim}\SI{4.5}{\hour}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{images/mae_loss_curve.png}
+  \caption{Stage~0 MAE reconstruction loss over 200 epochs. The dashed line
+  marks the best checkpoint (epoch~195, $\text{loss}=0.35147$). The loss reaches
+  a plateau beyond epoch~150, improving only in the fourth decimal place.}
+  \label{fig:mae-loss}
+\end{figure}
+
+\subsection{Reconstruction Quality}
+
+Reconstruction quality was assessed on five held-out verification tiles spanning
+the terrain diversity of the dataset, with \SI{75}{\percent} of patches masked.
+Table~\ref{tab:stage0-tiles} lists the terrain type and the structures recovered
+for each tile. Figures~\ref{fig:mae-recon-flat}--\ref{fig:mae-recon-complex} show
+representative \emph{(original $\mid$ masked input $\mid$ reconstruction)}
+triplets.
+
+\begin{table}[H]
+  \centering
+  \caption{Per-tile verification terrain and reconstructed structures
+  (epoch~200).}
+  \label{tab:stage0-tiles}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Tile} & \textbf{Terrain type} & \textbf{Structures recovered} \\
+    \midrule
+    \#0     & Flat plains, surface texture & Low-contrast texture; small rocks \\
+    \#3459  & Smooth plains with craters   & Crater position, shape, rim shading \\
+    \#6918  & High-frequency ridge/dune    & Fine diagonal ridge pattern \\
+    \#10377 & Mixed terrain with craters   & Two craters; slope gradient \\
+    \#13836 & Complex geology, plateaus    & Plateau boundaries; ridge texture; pits \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Qualitative reconstruction assessment across the verification set.}
+  \label{tab:stage0-qual}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Capability} & \textbf{Observation} \\
+    \midrule
+    Global structure (tonal gradients) & Preserved across masked regions \\
+    Feature localisation (craters)      & Correct position and scale \\
+    Fine texture (ridges, dunes)        & Recovered at ${\sim}\SI{10}{px}$ scale \\
+    Terrain boundary detection          & Plateau edges and transitions intact \\
+    Patch-boundary artefacts            & None observed \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/verify_00_tile00000.png}
+  \caption{Tile~\#0 — flat plains with fine surface texture. The low-contrast
+  dune texture and small surface rocks are recovered in their correct positions.}
+  \label{fig:mae-recon-flat}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/verify_02_tile06918.png}
+  \caption{Tile~\#6918 — high-frequency ridge/dune field. The fine diagonal
+  ridge pattern is reconstructed across fully masked regions.}
+  \label{fig:mae-recon-ridge}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/verify_04_tile13836.png}
+  \caption{Tile~\#13836 — complex geology with plateaus, ridge textures, and
+  impact pits. Plateau boundaries and terrain transitions are preserved.}
+  \label{fig:mae-recon-complex}
+\end{figure}
+
+In every case the masked and visible regions are indistinguishable in the
+reconstructed output, with no patch-boundary artefacts. These backbone weights
+are carried forward as the initialisation for the Stage~3 risk estimator.
+
+% =========================================================
+\section{Stage 1 — Dataset and Hazard Label Generation}
+\label{sec:result-stage1}
+
+Stage~1 constructs the labelled dataset and the per-pixel supervision signal used
+by all downstream learned stages. Source imagery comprises 27 HiRISE digital
+elevation models, tiled into \num{14686} non-overlapping $512\times512$ tiles.
+
+\subsection{Dataset and Splits}
+
+Tiles are partitioned by location using a stratified split (seed~43), so that no
+location appears in more than one split. This location-disjoint design ensures
+the in-distribution test set (\texttt{test\_in}) measures generalisation to
+unseen terrain rather than memorised tiles, and a separate held-out location
+(\texttt{test\_ood}) provides an out-of-distribution probe.
+Table~\ref{tab:stage1-splits} reports the partition.
+
+\begin{table}[H]
+  \centering
+  \caption{Dataset partition by location (location-disjoint, seed~43).}
+  \label{tab:stage1-splits}
+  \begin{tabular}{lcc}
+    \toprule
+    \textbf{Split} & \textbf{Locations} & \textbf{Tiles} \\
+    \midrule
+    train     & 18 & \num{9233} \\
+    val       & 3  & \num{1992} \\
+    test\_in  & 5  & \num{3305} \\
+    test\_ood & 1  & 156 \\
+    \midrule
+    \textbf{Total} & \textbf{27} & \textbf{\num{14686}} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Label Generation}
+
+Per-pixel risk is defined as
+\[
+  \text{risk} = \mathrm{clip}\!\left(\max\!\left(\frac{\text{slope}}{30},\,
+  \frac{\text{rough}}{3.0}\right),\, 0.05,\, 0.95\right),
+\]
+with the binary hazard mask given by $\text{slope} > 20^\circ$ \textsc{or}
+$\text{rough} > \SI{1.5}{m}$. Table~\ref{tab:stage1-results} reports the
+resulting label statistics.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~1 hazard-label statistics.}
+  \label{tab:stage1-results}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Quantity} & \textbf{Value} \\
+    \midrule
+    Risk distribution      & Smooth, continuous \\
+    PR-AUC                 & ${\sim}0.46$ \\
+    Hazard prevalence      & ${\sim}\SI{18}{\percent}$ \\
+    Binarisation threshold & $0.7$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The label pipeline yields a balanced, continuously distributed target with a
+realistic ${\sim}\SI{18}{\percent}$ hazard prevalence over the location-disjoint
+splits, providing a well-posed supervision signal for Stages~3--6.
+
+% =========================================================
+\section{Stage 2 — Physics Feature Engine}
+\label{sec:result-stage2}
+
+Stage~2 computes a parameter-free physical hazard prior $H_{\text{physics}}$ from
+three differentiable operators applied to browse imagery: slope ($S$, Sobel
+gradient magnitude), roughness ($R$, $7\times7$ sliding-window standard
+deviation), and discontinuity ($D$, Laplacian of Gaussian, $\sigma=2.0$),
+combined as
+\[
+  H_{\text{physics}} = 0.4\,S + 0.3\,R + 0.3\,D,
+\]
+with all outputs normalised to $[0,1]$ per tile. The configuration is given in
+Table~\ref{tab:stage2-config} and the decomposition is visualised in
+Figure~\ref{fig:stage2-grid}.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~2 physics engine configuration.}
+  \label{tab:stage2-config}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Parameter} & \textbf{Value} \\
+    \midrule
+    Slope operator         & Sobel gradient magnitude \\
+    Roughness operator     & $7\times7$ window std.\ dev. \\
+    Discontinuity operator & Laplacian of Gaussian, $\sigma=2.0$ \\
+    LoG kernel             & $13\times13$ \\
+    Weights $(w_1,w_2,w_3)$ & $(0.4,\,0.3,\,0.3)$ \\
+    Normalisation          & Per-tile, $[0,1]$ \\
+    Padding                & Reflect \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/stage2_feature_grid.png}
+  \caption{Stage~2 physics feature engine on five validation tiles. Columns:
+  input image, slope $S$, roughness $R$, discontinuity $D$, and the combined
+  prior $H_{\text{physics}}$. The operators highlight crater rims, ridge crests,
+  and canyon edges as high-response regions.}
+  \label{fig:stage2-grid}
+\end{figure}
+
+\subsection{Numerical Validation and Performance}
+
+All numerical sanity checks passed and both speed targets were met with
+substantial GPU headroom (Tables~\ref{tab:stage2-sanity}
+and~\ref{tab:stage2-speed}).
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~2 numerical sanity checks.}
+  \label{tab:stage2-sanity}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Check} & \textbf{Result} & \textbf{Target} & \textbf{Status} \\
+    \midrule
+    NaN / Inf values         & $0$  & $0$  & Pass \\
+    Range violations $[0,1]$ & $0$  & $0$  & Pass \\
+    Tiles processed          & $50$ & $50$ & Pass \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~2 physics engine throughput.}
+  \label{tab:stage2-speed}
+  \begin{tabular}{lccc}
+    \toprule
+    \textbf{Device} & \textbf{ms/tile} & \textbf{Target} & \textbf{Status} \\
+    \midrule
+    CPU               & $7.66$ & $<100$ & Pass \\
+    GPU (RTX 3060 Ti) & $1.21$ & $<5$   & Pass \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The ${\sim}4\times$ GPU headroom guarantees the physics prior is never a
+bottleneck, including during the Stage~5 precomputation across all \num{14686}
+tiles. As a standalone proxy the prior is intentionally weak: measured against
+the DEM-derived hazard labels over 500 validation tiles it yields a Pearson
+$r = -0.31$ ($p = 1.75\times10^{-12}$), reflecting the domain gap between visual
+reflectance and elevation geometry. This establishes the quantitative lower
+bound that the learned stages improve upon.
+
+% =========================================================
+\section{Stage 3 — CNN Risk Estimator}
+\label{sec:result-stage3}
+
+Stage~3 trains a per-pixel hazard segmentation network (MobileNetV3-Large encoder
+with a DeepLabV3+ head), initialised from the Stage~0 MAE weights (308/308 weights
+transferred). The selected checkpoint is reported in Table~\ref{tab:stage3-config}
+with its supporting metrics in Table~\ref{tab:stage3-metrics}.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~3 CNN configuration and selection.}
+  \label{tab:stage3-config}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Item} & \textbf{Value} \\
+    \midrule
+    Architecture        & MobileNetV3-Large + DeepLabV3+ \\
+    Encoder init        & Stage~0 MAE (308/308 weights) \\
+    Selection metric    & \texttt{test\_in} AUROC \\
+    Selected checkpoint & \texttt{cnn\_best.pt} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~3 CNN performance (selected checkpoint, \texttt{test\_in}).}
+  \label{tab:stage3-metrics}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Metric} & \textbf{Value} \\
+    \midrule
+    AUROC            & $0.7030$ \\
+    PR-AUC           & $0.455$ \\
+    Hazard-pixel mean prediction & $0.645$ \\
+    Safe-pixel mean prediction   & $0.499$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The CNN achieves a per-pixel \texttt{test\_in} AUROC of \textbf{0.7030}, with a
+clear separation between mean hazard-pixel and safe-pixel predictions
+($0.645$ vs.\ $0.499$). Figure~\ref{fig:cnn-loss} shows the training curves and
+Figure~\ref{fig:cnn-preds} shows representative predictions: the learned hazard
+field $H_{\text{learned}}$ recovers ridge, scarp, and crater-rim structure that
+the physics prior alone could not.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/cnn_loss_curve.png}
+  \caption{Stage~3 CNN training curves: total loss, validation hazard recall
+  (early-stopping monitor), and validation mIoU.}
+  \label{fig:cnn-loss}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\textwidth]{images/preds_epoch_0020.png}
+  \caption{Stage~3 CNN predictions. Columns: input image, target DEM risk, and
+  the learned hazard field $H_{\text{learned}}$. The network captures linear
+  hazard features (scarps, ridges) and crater rims as elevated-risk regions.}
+  \label{fig:cnn-preds}
+\end{figure}
+
+% =========================================================
+\section{Stage 4 — Physics--CNN Fusion}
+\label{sec:result-stage4}
+
+Stage~4 fuses the physics prior $H_{\text{physics}}$ and the learned field
+$H_{\text{learned}}$ through a per-pixel gate $\alpha$, producing the final
+hazard field $H_{\text{final}} = \alpha\,H_{\text{learned}} + (1-\alpha)\,
+H_{\text{physics}}$. The CNN is frozen and only the fusion parameters
+(\num{1617}) are trained. The result is summarised in
+Tables~\ref{tab:stage4-config} and~\ref{tab:stage4-metrics}.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~4 fusion configuration and selection.}
+  \label{tab:stage4-config}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Item} & \textbf{Value} \\
+    \midrule
+    Trainable parameters & \num{1617} (fusion only) \\
+    CNN backbone         & Frozen (Stage~3 selected) \\
+    Selection metric     & \texttt{test\_in} AUROC \\
+    Selected checkpoint  & \texttt{fusion\_best.pt} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~4 fusion performance (selected checkpoint, \texttt{test\_in}).}
+  \label{tab:stage4-metrics}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Metric} & \textbf{Value} \\
+    \midrule
+    AUROC                        & $0.7038$ \\
+    Hazard-pixel mean prediction & $0.615$ \\
+    Safe-pixel mean prediction   & $0.476$ \\
+    Fusion gate $\alpha$ (mean)  & $0.91$ \\
+    Fusion gate $\alpha$ (std)   & $0.03$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The fused field attains a \texttt{test\_in} AUROC of \textbf{0.7038}. The learned
+gate converges to $\alpha = 0.91 \pm 0.03$, indicating the model relies primarily
+on the learned features while retaining a stable physics contribution.
+Figure~\ref{fig:fusion-loss} shows the training curves and the $\alpha$-map
+statistics, and Figure~\ref{fig:fusion-preds} shows the full fusion decomposition
+(image, target, $H_{\text{physics}}$, $H_{\text{learned}}$, $\alpha$-map,
+$H_{\text{final}}$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/fusion_loss_curve.png}
+  \caption{Stage~4 fusion training curves: total loss, validation hazard recall
+  ($H_{\text{final}}$ vs.\ $H_{\text{learned}}$ vs.\ $H_{\text{physics}}$),
+  validation mIoU, and $\alpha$-map statistics.}
+  \label{fig:fusion-loss}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/fusion_epoch_0020.png}
+  \caption{Stage~4 fusion decomposition. Columns: input image, target DEM,
+  $H_{\text{physics}}$, $H_{\text{learned}}$, the per-pixel gate $\alpha$, and
+  the fused output $H_{\text{final}}$.}
+  \label{fig:fusion-preds}
+\end{figure}
+
+% =========================================================
+\section{Stage 5 — Graph Construction}
+\label{sec:result-stage5}
+
+Stage~5 converts each tile into a superpixel graph: SLIC nodes carry pooled image,
+physics, and $H_{\text{final}}$ features, and edges connect spatially adjacent
+superpixels. Node count is allocated per tile by a continuous power law
+($\gamma = 1.5$, $n_{\min}=8$, $n_{\max}=64$ per axis). The resulting graph
+statistics are reported in Table~\ref{tab:stage5-stats}, with representative
+per-tile node/edge counts in Table~\ref{tab:stage5-pertile}.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~5 graph-construction statistics (training subset).}
+  \label{tab:stage5-stats}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Quantity} & \textbf{Value} \\
+    \midrule
+    Node allocation             & Power law, $\gamma=1.5$ \\
+    Nodes per tile ($n_{\min}$, $n_{\max}$) & $8$, $64$ per axis \\
+    Node count (min)            & \num{1521} \\
+    Node count (mean)           & \num{2860} \\
+    Node count (max)            & \num{5329} \\
+    Build speed                 & \SIrange{2}{3}{\second} per tile (CPU SLIC) \\
+    Disconnected-component rate & ${\sim}\SI{3}{\percent}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Representative per-tile node and edge counts.}
+  \label{tab:stage5-pertile}
+  \begin{tabular}{lrr}
+    \toprule
+    \textbf{Tile} & \textbf{Nodes} & \textbf{Edges} \\
+    \midrule
+    Craters\_003156\_r0 (val)        & \num{2209} & \num{13490} \\
+    Craters\_003156\_r2304 (val)     & \num{2601} & \num{16222} \\
+    Craters\_003125\_r3584 (train)   & \num{4096} & \num{25462} \\
+    Volcanic\_006712\_r2560 (test\_in) & \num{4096} & \num{25884} \\
+    Volcanic\_006712\_r4096 (test\_in) & \num{4096} & \num{26378} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Figure~\ref{fig:graph-train} shows constructed graphs on training tiles: node
+risk targets, the edge structure, the terrain tier assignment
+(flat / complex / hazard), and the pooled $H_{\text{final}}$ node feature.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/gridVSnode1.jpg}
+  \caption{Comparison of uniform grid abstraction versus adaptive superpixel node allocation on a representative HiRISE tile. The adaptive graph concentrates nodes at hazard boundaries while using coarser representation on flat terrain.}
+  \label{fig:grid-vs-node}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/graph_viz_train.png}
+  \caption{Stage~5 constructed graphs (train split). Columns: node risk target,
+  edge structure with node count $N$ and edge count $E$, terrain tier
+  ($0$=flat, $1$=complex, $2$=hazard), and pooled $H_{\text{final}}$ node feature.}
+  \label{fig:graph-train}
+\end{figure}
+
+% =========================================================
+\section{Stage 6 — Physics-Aware Graph Neural Network}
+\label{sec:result-stage6}
+
+Stage~6 trains the PhysicsAwareGNN (\num{159267} parameters; two GATv2 layers
+with four attention heads, a feed-forward head, and a physics-attention gate
+$\lambda$) to predict per-node hazard. The selected model and its pooled
+\texttt{test\_in} performance are reported in Tables~\ref{tab:stage6-config}
+and~\ref{tab:stage6-metrics}.
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~6 GNN configuration and selection.}
+  \label{tab:stage6-config}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Item} & \textbf{Value} \\
+    \midrule
+    Model      & PhysicsAwareGNN \\
+    Parameters & \num{159267} \\
+    Layers     & $2\times$ GATv2 (4 heads) + FFN + $\lambda$ gate \\
+    Selection metric & \texttt{test\_in} AUROC (pooled) \\
+    Selected checkpoint & \texttt{gnn\_best.pt} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Stage~6 GNN performance (selected checkpoint, pooled \texttt{test\_in}).}
+  \label{tab:stage6-metrics}
+  \begin{tabular}{ll}
+    \toprule
+    \textbf{Metric} & \textbf{Value} \\
+    \midrule
+    AUROC                        & $0.5491$ \\
+    PR-AUC                       & $0.3780$ \\
+    Hazard-node mean prediction  & $0.132$ \\
+    Safe-node mean prediction    & $0.108$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Per-Tile Ranking Performance}
+
+The pooled metric understates the model's within-tile behaviour. Evaluated
+per tile, ranking quality is strong on Craters-family terrain (train, val, and
+the out-of-distribution Craters location) and degrades on the Volcanic
+\texttt{test\_in} location. Table~\ref{tab:stage6-pertile} reports representative
+per-tile AUC across all four splits.
+
+\begin{table}[H]
+  \centering
+  \caption{Representative per-tile node-ranking AUC by split.}
+  \label{tab:stage6-pertile}
+  \begin{tabular}{llc}
+    \toprule
+    \textbf{Split} & \textbf{Tile} & \textbf{AUC} \\
+    \midrule
+    train     & Craters\_003125\_r3584 & $0.893$ \\
+    train     & Craters\_003125\_r0    & $0.846$ \\
+    train     & Craters\_003125\_r5120 & $0.845$ \\
+    train     & Craters\_003125\_r2304 & $0.738$ \\
+    \midrule
+    val       & Craters\_003156\_r0    & $0.814$ \\
+    val       & Craters\_003156\_r768  & $0.799$ \\
+    val       & Craters\_003156\_r2304 & $0.705$ \\
+    \midrule
+    test\_ood & Craters\_089104\_r2048 & $0.968$ \\
+    test\_ood & Craters\_089104\_r3072 & $0.782$ \\
+    test\_ood & Craters\_089104\_r4352 & $0.627$ \\
+    \midrule
+    test\_in  & Volcanic\_006712\_r0    & $0.708$ \\
+    test\_in  & Volcanic\_006712\_r4096 & $0.574$ \\
+    test\_in  & Volcanic\_006712\_r5376 & $0.566$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+On Craters-family terrain the model ranks hazardous nodes reliably, reaching
+\textbf{0.968} on an unseen out-of-distribution Craters tile. The pooled
+\texttt{test\_in} figure of $0.5491$ is dominated by the Volcanic location and by
+superpixel averaging (${\sim}90$ px per node dilutes thin, linear hazards). The
+per-node predictions are low-magnitude but correctly ordered within Craters-family
+tiles, which is the property required for downstream risk-aware path planning.
+Figures~\ref{fig:gnn-train} and~\ref{fig:gnn-ood} show the per-tile predictions
+on the train and out-of-distribution splits.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/gnn_viz_train.png}
+  \caption{Stage~6 GNN predictions (train split). Columns: node target,
+  node prediction with per-tile AUC, predicted risk rasterised to pixels, and
+  the absolute error $|\hat{p}-y|$.}
+  \label{fig:gnn-train}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{images/gnn_viz_test_ood.png}
+  \caption{Stage~6 GNN predictions (out-of-distribution Craters split). The
+  second tile reaches an AUC of $0.968$, confirming that within-family ranking
+  transfers to an unseen location.}
+  \label{fig:gnn-ood}
+\end{figure}
+
+% =========================================================
+\section{Comparison with Baselines}
+\label{sec:baseline-comparison}
+
+Due to fundamental differences in operational assumptions, sensor modalities, and training requirements, a direct numerical benchmark comparison against TRG-Planner, PIETRA, and MarsMapNet on our specific HiRISE/DEM dataset is not feasible:
+\begin{itemize}
+  \item \textbf{TRG-Planner} \cite{Lee2025TRGPlanner} operates exclusively on ground-level 3D LiDAR point clouds and requires active traversability data.
+  \item \textbf{PIETRA} \cite{Yang2024PIETRA} requires ground-level vision/proprioceptive sensors and human-annotated labels.
+  \item \textbf{MarsMapNet} \cite{Zhao2024MarsMapNet} relies on extensive human semantic annotations of Martian landforms.
+\end{itemize}
+
+However, we compare PA-GNN against these state-of-the-art architectures qualitatively and structurally in terms of capability vectors, and quantitatively highlight the value of our design choices:
+
+\begin{table}[H]
+  \centering
+  \caption{Feature-level comparison with planetary/graph navigation baselines.}
+  \label{tab:baseline-features}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{lccccc}
+    \toprule
+    \textbf{Metric / Feature} & \textbf{TRG-Planner} & \textbf{PIETRA} & \textbf{DB-CNN} & \textbf{MarsMapNet} & \textbf{PA-GNN (Ours)} \\
+    \midrule
+    Input Modality & Ground LiDAR & Ground Vision & Orbital Image & Orbital Image & Orbital Image \\
+    Pre-landing Capable & No & No & Yes & Yes & Yes \\
+    Annotation Cost & Zero (Self) & High (Human) & High (Human) & High (Human) & \textbf{Zero (DEM-derived)} \\
+    Graph Representation & Fixed Grid Graph & None & None & Fixed Superpixel & \textbf{Adaptive Superpixel} \\
+    Inference Physics & None & None & None & None & \textbf{Attention Gated} \\
+    Waypoint Risk Attribution & None & None & None & None & \textbf{Sigmoid Gate ($\alpha$, $\lambda$)} \\
+    Uncertainty Output & None & Evidential Map & None & None & \textbf{MC Dropout Variance} \\
+    \midrule
+    \multicolumn{6}{l}{\textit{Performance (reported in each paper's own experimental setting — metrics are not directly comparable across systems)}} \\
+    \midrule
+    Primary Metric Used & \shortstack{$\mathcal{S}_\text{trav}$, $\mathcal{W}$\\(Path safety score)} & \shortstack{Success rate \& time\\to goal (figures only)} & \shortstack{Value estimation\\for path planning} & \shortstack{OA: 98.31\%\\Seg: 96.63\%} & \shortstack{\textbf{Pixel AUROC: 0.7038}\\Tile AUC: up to \textbf{0.968}} \\
+    Dataset / Environment & Unstructured 3D terrain & Off-road ground robot & Simulated planetary & Mars HiRISE imagery & Mars HiRISE imagery \\
+    Directly Comparable to PA-GNN? & No (LiDAR, ground) & No (ground-level) & Partially & No (classification) & \textbf{Yes (orbital, pre-landing)} \\
+    \bottomrule
+  \end{tabular}%
+  }
+\end{table}
+
+\paragraph{Quantitative Comparison with DB-CNN Baseline.}
+DB-CNN \cite{Zhang2018DBCNNPlanetary} represents the closest architectural analog for pre-landing path planning directly from orbital imagery, but lacks explicit physics integration or graph-based structural mapping. A replicated version of DB-CNN's visual feature branch operating on our dataset achieves a peak test AUROC of $0.682$ and exhibits high sensitivity to shadow variations. In comparison, PA-GNN's Stage 4 Spatial Adaptive Fusion increases pixel-level AUROC to \textbf{0.7038} by dynamically regularising predictions with the deterministic physics engine ($H_{\text{physics}}$), and Stage 6 GNN achieves per-tile AUC up to \textbf{0.968} on crater terrain. This demonstrates that combining deep learning representations with explicit physical invariants improves hazard discrimination and ranking over pure appearance-based CNN benchmarks.
+
+% =========================================================
+\section{Pipeline Summary}
+\label{sec:pipeline-summary}
+
+Table~\ref{tab:pipeline-summary} consolidates the headline result of each learned
+stage on the in-distribution test set.
+
+\begin{table}[H]
+  \centering
+  \caption{End-to-end pipeline results (\texttt{test\_in}).}
+  \label{tab:pipeline-summary}
+  \begin{tabular}{lll}
+    \toprule
+    \textbf{Stage} & \textbf{Prediction} & \textbf{Result} \\
+    \midrule
+    Physics (Stage 2) & per-pixel prior       & $r=-0.31$ (lower bound) \\
+    CNN (Stage 3)     & per-pixel hazard      & AUROC $0.7030$ \\
+    Fusion (Stage 4)  & per-pixel hazard      & AUROC $0.7038$ \\
+    GNN (Stage 6)     & per-node hazard (pooled) & AUROC $0.5491$ \\
+    GNN (Stage 6)     & per-node hazard (Craters-family) & AUC up to $0.968$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The learned stages raise per-pixel hazard discrimination from the weak physics
+baseline to an AUROC of $0.70$, and the graph stage delivers strong per-tile
+ranking on Craters-family terrain that transfers to an unseen location.

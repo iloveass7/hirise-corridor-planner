@@ -1,0 +1,49 @@
+2026-11-21 00:09:22 [INFO] train_cnn — Device: cuda
+2026-11-21 00:09:22 [INFO] train_cnn — Environment: {'python': '3.12.13', 'torch': '2.5.1+cu121', 'cuda': '12.1', 'cudnn': 90100, 'cudnn_deterministic': False, 'cudnn_benchmark': False, 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060 Ti', 'conda_env': 'research', 'platform': 'Windows-11-10.0.26300-SP0'}
+2026-11-21 00:09:22 [INFO] train_cnn — Run: name=cnn_native_smoke (prefix cnn_native_smoke) | seed=42 | resume=False | outputs: best=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_native_smoke_best.pt latest=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_native_smoke_latest.pt log_csv=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_native_smoke_train_log.csv results=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_native_smoke text_log=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\logs\cnn_native_smoke.log
+2026-11-21 00:09:22 [INFO] train_cnn — Loading datasets (target=v3)...
+2026-11-21 00:09:23 [INFO] src.data.label_generation — TilePair dataset: split=train, tiles=40
+2026-11-21 00:09:23 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=21
+2026-11-21 00:09:23 [INFO] train_cnn —   Excluded train location Canyon Walls_036307      377 tiles
+2026-11-21 00:09:23 [INFO] train_cnn —   Excluded train location Canyon Walls_067718      771 tiles
+2026-11-21 00:09:23 [INFO] train_cnn —   Excluded train location Volcanic_006712         1582 tiles
+2026-11-21 00:09:30 [INFO] train_cnn — DATA | target=v3 | manifests: train=data\processed\tile_manifest_physical_v3_train_native2.csv val=data\processed\tile_manifest_physical_v3_val_native2.csv | train: 40 tiles / 22 locations (19075 before exclusion) | val: 21 tiles / 7 locations | positive-pixel prevalence: train=0.1883 (manifest) val=0.1929 (manifest) / 0.1929 (measured on the loss target)
+2026-11-21 00:09:30 [INFO] train_cnn — Train: 40 tiles  |  Val: 21 tiles
+2026-11-21 00:09:30 [INFO] train_cnn — Recipe: arch=deeplab_mbv3_native2 | encoder_lr=0.0001 decoder_lr=0.001 layer_decay=1 | loss_on_logits=True | aux_risk_weight=0.1 | select_on=per_location_pr_auc (monitor val_pr_auc_loc_mean, max) | mae_checkpoint=None | momo_weights=None | batch_size=4 grad_accum=2 | periodic_every=1
+2026-11-21 00:09:30 [INFO] train_cnn — Train: 10 batches of 4 per epoch -> 5 optimiser steps (grad_accum 2, 0 leftover micro-batch(es) discarded per epoch)
+2026-11-21 00:09:30 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+2026-11-21 00:09:30 [INFO] train_cnn — Ablation: ImageNet pretrained init
+2026-11-21 00:09:31 [INFO] train_cnn — Loss: RiskLossFocal on_logits=True  (config: {'type': 'focal_tv', 'hazard_threshold': 0.7, 'focal_alpha': 0.75, 'focal_gamma': 2.0, 'tv_coeff': 0.01})
+2026-11-21 00:09:31 [INFO] train_cnn — ============================================================
+2026-11-21 00:09:31 [INFO] train_cnn — Stage 3 CNN Training: arch=deeplab_mbv3_native2, init=imagenet, epochs=60 (loop stops after 2), batch=4 x accum 2, monitor=val_pr_auc_loc_mean (max)
+2026-11-21 00:09:31 [INFO] train_cnn — ============================================================
+2026-11-21 00:09:59 [INFO] train_cnn — Epoch 01: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 15.3s for 21 tiles
+2026-11-21 00:09:59 [INFO] train_cnn — Epoch 01/60 | train_loss=0.0656 | val_loss=0.0604 | val_pr_auc=0.2111 val_pr_auc_loc_mean=0.1844 val_auroc=0.5445 val_recall=0.9996 val_mIoU=0.0855 | 28.0s (train 12.7s)
+2026-11-21 00:09:59 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.1844)
+2026-11-21 00:10:05 [INFO] train_cnn — Epoch 02: peak GPU memory 4417 MiB (torch.cuda.max_memory_allocated); val 1.0s for 21 tiles
+2026-11-21 00:10:05 [INFO] train_cnn — Epoch 02/60 | train_loss=0.0660 | val_loss=0.0576 | val_pr_auc=0.2685 val_pr_auc_loc_mean=0.1879 val_auroc=0.6220 val_recall=0.6027 val_mIoU=0.3067 | 5.6s (train 4.6s)
+2026-11-21 00:10:05 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc_loc_mean=0.1879)
+2026-11-21 00:10:05 [INFO] train_cnn —   Per-location val:
+2026-11-21 00:10:05 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=4
+2026-11-21 00:10:11 [INFO] train_cnn —     [val:Canyon Walls_059382  n=   4] recall=0.755 prec=0.349 f1=0.478 mIoU=0.261 pr_auc=0.372 auroc=0.512
+2026-11-21 00:10:11 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=4
+2026-11-21 00:10:15 [INFO] train_cnn —     [val:Craters_017719       n=   4] recall=0.736 prec=0.440 f1=0.551 mIoU=0.394 pr_auc=0.572 auroc=0.675
+2026-11-21 00:10:15 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=3
+2026-11-21 00:10:19 [INFO] train_cnn —     [val:Dunes_022534         n=   3] recall=0.195 prec=0.001 f1=0.002 mIoU=0.376 pr_auc=0.001 auroc=0.346
+2026-11-21 00:10:19 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=3
+2026-11-21 00:10:23 [INFO] train_cnn —     [val:Gullies_012459       n=   3] recall=0.513 prec=0.331 f1=0.402 mIoU=0.288 pr_auc=0.324 auroc=0.448
+2026-11-21 00:10:23 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=2
+2026-11-21 00:10:27 [INFO] train_cnn —     [val:Polar_057851         n=   2] recall=0.132 prec=0.000 f1=0.000 mIoU=0.406 pr_auc=nan auroc=nan
+2026-11-21 00:10:27 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=3
+2026-11-21 00:10:31 [INFO] train_cnn —     [val:Valleys_042016       n=   3] recall=0.614 prec=0.034 f1=0.064 mIoU=0.295 pr_auc=0.035 auroc=0.634
+2026-11-21 00:10:31 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=2
+2026-11-21 00:10:36 [INFO] train_cnn —     [val:Volcanic_046700      n=   2] recall=0.739 prec=0.016 f1=0.032 mIoU=0.146 pr_auc=0.016 auroc=0.536
+2026-11-21 00:10:40 [INFO] train_cnn — Predictions saved: preds_epoch_0002.png
+2026-11-21 00:10:40 [INFO] train_cnn — Loss curves saved: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_native_smoke\cnn_loss_curve.png
+2026-11-21 00:10:40 [INFO] train_cnn — Training log: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_native_smoke_train_log.csv
+2026-11-21 00:10:40 [INFO] train_cnn — ============================================================
+2026-11-21 00:10:40 [INFO] train_cnn — Stage 3 training complete.
+2026-11-21 00:10:40 [INFO] train_cnn —   Best val_pr_auc_loc_mean             : 0.1879
+2026-11-21 00:10:40 [INFO] train_cnn —   Best checkpoint        : D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_native_smoke_best.pt
+2026-11-21 00:10:40 [INFO] train_cnn —   Used by Stage 4 (fusion) and Stage 5 (graph).
+2026-11-21 00:10:40 [INFO] train_cnn — ============================================================

@@ -1,0 +1,145 @@
+final-pipeline val runner start 2026-11-06 01:16:12  SMOKE=0  AD_SCALES='0p5 2p0 3p0 4p0'  UN_SCALES='0p5 1p0 2p0 3p0 4p0'  shards=5
+=== [2026-11-06 01:16:12] START preflight
+=== [2026-11-06 01:16:16] END   preflight | 0h00m04s | 4 s | ckpt sha256 ok; machine not busy
+=== [2026-11-06 01:16:17] START graphs ad_s1p0
+check_graphs ad_s1p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 01:49:39] END   graphs ad_s1p0 | 0h33m21s | 2001 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 01:49:39] START corridor ad_s1p0_dist
+=== [2026-11-06 02:29:57] END   corridor ad_s1p0_dist | 0h40m18s | 2418 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 02:29:57] START corridor ad_s1p0_base
+=== [2026-11-06 03:10:35] END   corridor ad_s1p0_base | 0h40m38s | 2438 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 03:10:35] START corridor ad_s1p0_safe
+=== [2026-11-06 03:52:34] END   corridor ad_s1p0_safe | 0h41m59s | 2519 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 03:52:34] START corridor ad_s1p0_unc
+=== [2026-11-06 04:35:02] END   corridor ad_s1p0_unc | 0h42m28s | 2548 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 04:35:02] START graphs ad_s0p5
+check_graphs ad_s0p5: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 04:59:42] END   graphs ad_s0p5 | 0h24m40s | 1480 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 04:59:42] START corridor ad_s0p5_base
+=== [2026-11-06 05:40:30] END   corridor ad_s0p5_base | 0h40m47s | 2447 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 05:40:30] START graphs ad_s2p0
+check_graphs ad_s2p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 06:27:26] END   graphs ad_s2p0 | 0h46m56s | 2816 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 06:27:26] START corridor ad_s2p0_base
+=== [2026-11-06 07:06:28] END   corridor ad_s2p0_base | 0h39m02s | 2342 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 07:06:28] START graphs ad_s3p0
+check_graphs ad_s3p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 08:07:59] END   graphs ad_s3p0 | 1h01m31s | 3691 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 08:07:59] START corridor ad_s3p0_base
+=== [2026-11-06 08:47:14] END   corridor ad_s3p0_base | 0h39m14s | 2354 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 08:47:14] START graphs ad_s4p0
+check_graphs ad_s4p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 10:01:06] END   graphs ad_s4p0 | 1h13m52s | 4432 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 10:01:06] START corridor ad_s4p0_base
+=== [2026-11-06 10:40:45] END   corridor ad_s4p0_base | 0h39m39s | 2379 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 10:40:46] START graphs un_s0p5
+check_graphs un_s0p5: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 11:16:36] END   graphs un_s0p5 | 0h35m50s | 2150 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 11:16:37] START corridor un_s0p5_base
+=== [2026-11-06 11:57:46] END   corridor un_s0p5_base | 0h41m10s | 2470 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 11:57:46] START graphs un_s1p0
+check_graphs un_s1p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 12:43:57] END   graphs un_s1p0 | 0h46m11s | 2771 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 12:43:57] START corridor un_s1p0_base
+=== [2026-11-06 13:25:00] END   corridor un_s1p0_base | 0h41m03s | 2463 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 13:25:00] START graphs un_s2p0
+check_graphs un_s2p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 14:35:58] END   graphs un_s2p0 | 1h10m58s | 4258 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 14:35:58] START corridor un_s2p0_base
+=== [2026-11-06 15:15:23] END   corridor un_s2p0_base | 0h39m25s | 2365 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 15:15:23] START graphs un_s3p0
+check_graphs un_s3p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 16:48:12] END   graphs un_s3p0 | 1h32m49s | 5569 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 16:48:12] START corridor un_s3p0_base
+=== [2026-11-06 17:28:38] END   corridor un_s3p0_base | 0h40m26s | 2426 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 17:28:38] START graphs un_s4p0
+check_graphs un_s4p0: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 19:23:22] END   graphs un_s4p0 | 1h54m44s | 6884 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-06 19:23:22] START corridor un_s4p0_base
+=== [2026-11-06 20:05:23] END   corridor un_s4p0_base | 0h42m01s | 2521 s | 5 shard(s) run, 0 skipped
+=== [2026-11-06 20:05:23] START timing ad_s1p0_base
+=== [2026-11-06 20:32:52] END   timing ad_s1p0_base | 0h27m29s | 1649 s | written results/tables/fp_timing_val_ad_s1p0_base_timing.json
+=== [2026-11-06 20:32:52] START timing ad_s0p5_base
+=== [2026-11-06 20:58:14] END   timing ad_s0p5_base | 0h25m22s | 1522 s | written results/tables/fp_timing_val_ad_s0p5_base_timing.json
+=== [2026-11-06 20:58:14] START timing ad_s2p0_base
+=== [2026-11-06 21:28:44] END   timing ad_s2p0_base | 0h30m30s | 1830 s | written results/tables/fp_timing_val_ad_s2p0_base_timing.json
+=== [2026-11-06 21:28:44] START timing ad_s3p0_base
+=== [2026-11-06 22:02:32] END   timing ad_s3p0_base | 0h33m48s | 2028 s | written results/tables/fp_timing_val_ad_s3p0_base_timing.json
+=== [2026-11-06 22:02:33] START timing ad_s4p0_base
+=== [2026-11-06 22:39:52] END   timing ad_s4p0_base | 0h37m19s | 2239 s | written results/tables/fp_timing_val_ad_s4p0_base_timing.json
+=== [2026-11-06 22:39:52] START timing un_s0p5_base
+=== [2026-11-06 23:07:53] END   timing un_s0p5_base | 0h28m01s | 1681 s | written results/tables/fp_timing_val_un_s0p5_base_timing.json
+=== [2026-11-06 23:07:53] START timing un_s1p0_base
+=== [2026-11-06 23:37:57] END   timing un_s1p0_base | 0h30m04s | 1804 s | written results/tables/fp_timing_val_un_s1p0_base_timing.json
+=== [2026-11-06 23:37:57] START timing un_s2p0_base
+=== [2026-11-07 00:14:43] END   timing un_s2p0_base | 0h36m46s | 2206 s | written results/tables/fp_timing_val_un_s2p0_base_timing.json
+=== [2026-11-07 00:14:43] START timing un_s3p0_base
+=== [2026-11-07 00:57:11] END   timing un_s3p0_base | 0h42m28s | 2548 s | written results/tables/fp_timing_val_un_s3p0_base_timing.json
+=== [2026-11-07 00:57:11] START timing un_s4p0_base
+=== [2026-11-07 01:45:00] END   timing un_s4p0_base | 0h47m49s | 2869 s | written results/tables/fp_timing_val_un_s4p0_base_timing.json
+=== [2026-11-07 01:45:00] START timing ad_s1p0_dist
+=== [2026-11-07 02:10:32] END   timing ad_s1p0_dist | 0h25m32s | 1532 s | written results/tables/fp_timing_val_ad_s1p0_dist_timing.json
+=== [2026-11-07 02:10:32] START timing ad_s1p0_safe
+=== [2026-11-07 02:38:58] END   timing ad_s1p0_safe | 0h28m26s | 1706 s | written results/tables/fp_timing_val_ad_s1p0_safe_timing.json
+=== [2026-11-07 02:38:59] START timing ad_s1p0_unc
+=== [2026-11-07 03:07:53] END   timing ad_s1p0_unc | 0h28m55s | 1735 s | written results/tables/fp_timing_val_ad_s1p0_unc_timing.json
+=== [2026-11-07 03:07:53] START readout settings
+=== [2026-11-07 03:08:16] END   readout settings | 0h00m23s | 23 s | written results/tables/fp_readout_val_settings_{summary,per_location,cost}.csv + _readout.json
+=== [2026-11-07 03:08:17] START readout sweep
+=== [2026-11-07 03:09:00] END   readout sweep | 0h00m43s | 43 s | written results/tables/fp_readout_val_sweep_{summary,per_location,cost}.csv + _readout.json
+=== [2026-11-07 03:09:00] START readout match_s0p5
+=== [2026-11-07 03:09:14] END   readout match_s0p5 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s0p5_{summary,per_location,cost}.csv + _readout.json
+=== [2026-11-07 03:09:15] START readout match_s1p0
+=== [2026-11-07 03:09:29] END   readout match_s1p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s1p0_{summary,per_location,cost}.csv + _readout.json
+=== [2026-11-07 03:09:29] START readout match_s2p0
+=== [2026-11-07 03:09:43] END   readout match_s2p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s2p0_{summary,per_location,cost}.csv + _readout.json
+=== [2026-11-07 03:09:44] START readout match_s3p0
+=== [2026-11-07 03:09:58] END   readout match_s3p0 | 0h00m15s | 15 s | written results/tables/fp_readout_val_match_s3p0_{summary,per_location,cost}.csv + _readout.json
+=== [2026-11-07 03:09:58] START readout match_s4p0
+=== [2026-11-07 03:10:13] END   readout match_s4p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s4p0_{summary,per_location,cost}.csv + _readout.json
+final-pipeline val runner done 2026-11-07 03:10:13, total 25h54m01s
+stage | duration | seconds | note
+preflight | 0h00m04s | 4 s | ckpt sha256 ok; machine not busy
+graphs ad_s1p0 | 0h33m21s | 2001 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor ad_s1p0_dist | 0h40m18s | 2418 s | 5 shard(s) run, 0 skipped
+corridor ad_s1p0_base | 0h40m38s | 2438 s | 5 shard(s) run, 0 skipped
+corridor ad_s1p0_safe | 0h41m59s | 2519 s | 5 shard(s) run, 0 skipped
+corridor ad_s1p0_unc | 0h42m28s | 2548 s | 5 shard(s) run, 0 skipped
+graphs ad_s0p5 | 0h24m40s | 1480 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor ad_s0p5_base | 0h40m47s | 2447 s | 5 shard(s) run, 0 skipped
+graphs ad_s2p0 | 0h46m56s | 2816 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor ad_s2p0_base | 0h39m02s | 2342 s | 5 shard(s) run, 0 skipped
+graphs ad_s3p0 | 1h01m31s | 3691 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor ad_s3p0_base | 0h39m14s | 2354 s | 5 shard(s) run, 0 skipped
+graphs ad_s4p0 | 1h13m52s | 4432 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor ad_s4p0_base | 0h39m39s | 2379 s | 5 shard(s) run, 0 skipped
+graphs un_s0p5 | 0h35m50s | 2150 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor un_s0p5_base | 0h41m10s | 2470 s | 5 shard(s) run, 0 skipped
+graphs un_s1p0 | 0h46m11s | 2771 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor un_s1p0_base | 0h41m03s | 2463 s | 5 shard(s) run, 0 skipped
+graphs un_s2p0 | 1h10m58s | 4258 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor un_s2p0_base | 0h39m25s | 2365 s | 5 shard(s) run, 0 skipped
+graphs un_s3p0 | 1h32m49s | 5569 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor un_s3p0_base | 0h40m26s | 2426 s | 5 shard(s) run, 0 skipped
+graphs un_s4p0 | 1h54m44s | 6884 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor un_s4p0_base | 0h42m01s | 2521 s | 5 shard(s) run, 0 skipped
+timing ad_s1p0_base | 0h27m29s | 1649 s | written results/tables/fp_timing_val_ad_s1p0_base_timing.json
+timing ad_s0p5_base | 0h25m22s | 1522 s | written results/tables/fp_timing_val_ad_s0p5_base_timing.json
+timing ad_s2p0_base | 0h30m30s | 1830 s | written results/tables/fp_timing_val_ad_s2p0_base_timing.json
+timing ad_s3p0_base | 0h33m48s | 2028 s | written results/tables/fp_timing_val_ad_s3p0_base_timing.json
+timing ad_s4p0_base | 0h37m19s | 2239 s | written results/tables/fp_timing_val_ad_s4p0_base_timing.json
+timing un_s0p5_base | 0h28m01s | 1681 s | written results/tables/fp_timing_val_un_s0p5_base_timing.json
+timing un_s1p0_base | 0h30m04s | 1804 s | written results/tables/fp_timing_val_un_s1p0_base_timing.json
+timing un_s2p0_base | 0h36m46s | 2206 s | written results/tables/fp_timing_val_un_s2p0_base_timing.json
+timing un_s3p0_base | 0h42m28s | 2548 s | written results/tables/fp_timing_val_un_s3p0_base_timing.json
+timing un_s4p0_base | 0h47m49s | 2869 s | written results/tables/fp_timing_val_un_s4p0_base_timing.json
+timing ad_s1p0_dist | 0h25m32s | 1532 s | written results/tables/fp_timing_val_ad_s1p0_dist_timing.json
+timing ad_s1p0_safe | 0h28m26s | 1706 s | written results/tables/fp_timing_val_ad_s1p0_safe_timing.json
+timing ad_s1p0_unc | 0h28m55s | 1735 s | written results/tables/fp_timing_val_ad_s1p0_unc_timing.json
+readout settings | 0h00m23s | 23 s | written results/tables/fp_readout_val_settings_{summary,per_location,cost}.csv + _readout.json
+readout sweep | 0h00m43s | 43 s | written results/tables/fp_readout_val_sweep_{summary,per_location,cost}.csv + _readout.json
+readout match_s0p5 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s0p5_{summary,per_location,cost}.csv + _readout.json
+readout match_s1p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s1p0_{summary,per_location,cost}.csv + _readout.json
+readout match_s2p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s2p0_{summary,per_location,cost}.csv + _readout.json
+readout match_s3p0 | 0h00m15s | 15 s | written results/tables/fp_readout_val_match_s3p0_{summary,per_location,cost}.csv + _readout.json
+readout match_s4p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s4p0_{summary,per_location,cost}.csv + _readout.json

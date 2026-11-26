@@ -1,0 +1,422 @@
+{
+  "args": {
+    "step1_prefix": "results/tables/cnn_label_mismatch_val",
+    "train_manifest": "data/processed/tile_manifest.csv",
+    "val_manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "cnn_ckpt": "checkpoints/cnn_epoch_0007.pt",
+    "seeds": [
+      42,
+      123,
+      7
+    ],
+    "exclude_locations": [
+      "Volcanic_006712",
+      "Canyon Walls_067718",
+      "Canyon Walls_036307"
+    ],
+    "n_train_tiles": 800,
+    "train_px_per_tile": 1024,
+    "px_per_tile": 2048,
+    "pixel_seed": 0,
+    "max_epochs": 50,
+    "plateau_rel_tol": 0.01,
+    "plateau_window": 3,
+    "lbfgs_max_iter": 2000,
+    "l2_grid": [
+      0.0001,
+      0.001,
+      0.01,
+      0.1
+    ],
+    "holdout_frac": 0.2,
+    "n_holdout_tiles": 200,
+    "gap_tol": 0.01,
+    "lr": 0.001,
+    "batch": 8192,
+    "weight_decay": 0.0001,
+    "focal_alpha": 0.75,
+    "focal_gamma": 2.0,
+    "n_boot": 2000,
+    "boot_seed": 0,
+    "device": "auto",
+    "max_tiles_per_location": null,
+    "ckpt_dir": "checkpoints",
+    "ckpt_stem": "cnn_epoch_0007_headv3",
+    "smoke": false,
+    "out_prefix": "results/tables/cnn_label_mismatch_val_step2"
+  },
+  "step1_v3_auroc": 0.8373889315326091,
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_val_px": 7823360,
+  "n_val_tiles": 3820,
+  "n_val_dropped_nonfinite": 0,
+  "epochs": {
+    "42": 5,
+    "123": 5,
+    "7": 4
+  },
+  "checkpoints": {
+    "42": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\checkpoints\\cnn_epoch_0007_headv3_s42.pt",
+    "123": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\checkpoints\\cnn_epoch_0007_headv3_s123.pt",
+    "7": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\checkpoints\\cnn_epoch_0007_headv3_s7.pt"
+  },
+  "checkpoints_lbfgs": {
+    "42": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\checkpoints\\cnn_epoch_0007_headv3_lbfgs_s42.pt",
+    "123": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\checkpoints\\cnn_epoch_0007_headv3_lbfgs_s123.pt",
+    "7": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\checkpoints\\cnn_epoch_0007_headv3_lbfgs_s7.pt"
+  },
+  "convergence_check": {
+    "rule": "any seed rel gap > 1% -> L-BFGS heads decide (pre-set, train only, D012)",
+    "guard": "L-BFGS may decide only if every seed converged AND held-out-train loss <= stopped head's; else owner_decides_full_retrain (D012)",
+    "gaps": {
+      "42": -0.00886831306259453,
+      "123": -0.009010703185756664,
+      "7": 0.003184310467767761
+    },
+    "deciding_heads": "stopped",
+    "guard_ok": true,
+    "guard_failures": [],
+    "warning": "",
+    "per_seed": {
+      "42": {
+        "holdout_locations": [
+          "Canyon Walls_088616",
+          "Gullies_012241",
+          "Gullies_014081",
+          "Polar_009980",
+          "Polar_048808"
+        ],
+        "n_fit_px": 819200,
+        "n_holdout_px": 204800,
+        "fit_prevalence": 0.147655029296875,
+        "holdout_prevalence": 0.2217724609375,
+        "train_loss_original": 0.029415942654013635,
+        "train_loss_stopped": 0.02851803965866566,
+        "train_loss_lbfgs": 0.028770946562290192,
+        "rel_gap": -0.00886831306259453,
+        "holdout_loss_original": 0.036985464468598364,
+        "holdout_loss_stopped": 0.037117869704961774,
+        "holdout_loss_lbfgs": 0.03692821092903614,
+        "stopped_epochs": 5,
+        "plateau_reached": true,
+        "lbfgs_l2_chosen": 0.001,
+        "lbfgs_converged": true,
+        "lbfgs_n_iter": 46,
+        "lbfgs_max_abs_grad": 3.6293878733301157e-07,
+        "lbfgs_grid": [
+          {
+            "l2": 0.0001,
+            "n_iter": 165,
+            "func_evals": 202,
+            "objective": 0.028594376492200684,
+            "max_abs_grad": 1.1898108713313891e-07,
+            "converged": true,
+            "train_loss": 0.028413582295179367,
+            "holdout_loss": 0.03735386535525322
+          },
+          {
+            "l2": 0.001,
+            "n_iter": 46,
+            "func_evals": 74,
+            "objective": 0.029203959285046238,
+            "max_abs_grad": 3.6293878733301157e-07,
+            "converged": true,
+            "train_loss": 0.028770946562290192,
+            "holdout_loss": 0.03692821092903614
+          },
+          {
+            "l2": 0.01,
+            "n_iter": 27,
+            "func_evals": 30,
+            "objective": 0.03148726868778447,
+            "max_abs_grad": 1.4622005882459176e-07,
+            "converged": true,
+            "train_loss": 0.029584702178835867,
+            "holdout_loss": 0.037484960108995435
+          },
+          {
+            "l2": 0.1,
+            "n_iter": 20,
+            "func_evals": 21,
+            "objective": 0.03943869304997457,
+            "max_abs_grad": 5.134106042577885e-07,
+            "converged": true,
+            "train_loss": 0.03464169129729271,
+            "holdout_loss": 0.04258201241493225
+          }
+        ]
+      },
+      "123": {
+        "holdout_locations": [
+          "Canyon Walls_082989",
+          "Canyon Walls_088616",
+          "Polar_005721",
+          "Polar_009980",
+          "Volcanic_024877"
+        ],
+        "n_fit_px": 819200,
+        "n_holdout_px": 204800,
+        "fit_prevalence": 0.1692578125,
+        "holdout_prevalence": 0.18271484375,
+        "train_loss_original": 0.03174023613333702,
+        "train_loss_stopped": 0.030453884974122047,
+        "train_loss_lbfgs": 0.030728295892477036,
+        "rel_gap": -0.009010703185756664,
+        "holdout_loss_original": 0.03467273838818073,
+        "holdout_loss_stopped": 0.03458113305270672,
+        "holdout_loss_lbfgs": 0.033882878720760345,
+        "stopped_epochs": 5,
+        "plateau_reached": true,
+        "lbfgs_l2_chosen": 0.001,
+        "lbfgs_converged": true,
+        "lbfgs_n_iter": 102,
+        "lbfgs_max_abs_grad": 2.2613523416710685e-07,
+        "lbfgs_grid": [
+          {
+            "l2": 0.0001,
+            "n_iter": 165,
+            "func_evals": 199,
+            "objective": 0.03057615610856143,
+            "max_abs_grad": 1.1962198745779327e-07,
+            "converged": true,
+            "train_loss": 0.03042265206575394,
+            "holdout_loss": 0.03460455387830734
+          },
+          {
+            "l2": 0.001,
+            "n_iter": 102,
+            "func_evals": 117,
+            "objective": 0.03118693927078567,
+            "max_abs_grad": 2.2613523416710685e-07,
+            "converged": true,
+            "train_loss": 0.030728295892477036,
+            "holdout_loss": 0.033882878720760345
+          },
+          {
+            "l2": 0.01,
+            "n_iter": 26,
+            "func_evals": 27,
+            "objective": 0.03345500830487151,
+            "max_abs_grad": 1.9663816539275923e-07,
+            "converged": true,
+            "train_loss": 0.031636777818202975,
+            "holdout_loss": 0.034766098707914354
+          },
+          {
+            "l2": 0.1,
+            "n_iter": 15,
+            "func_evals": 16,
+            "objective": 0.041285654632762854,
+            "max_abs_grad": 1.0511092027147562e-07,
+            "converged": true,
+            "train_loss": 0.036346810758113864,
+            "holdout_loss": 0.040285572856664655
+          }
+        ]
+      },
+      "7": {
+        "holdout_locations": [
+          "Polar_005721",
+          "Polar_009980",
+          "Polar_010109",
+          "Valleys_033682",
+          "Volcanic_002671"
+        ],
+        "n_fit_px": 819200,
+        "n_holdout_px": 204800,
+        "fit_prevalence": 0.19689453125,
+        "holdout_prevalence": 0.095009765625,
+        "train_loss_original": 0.03477744072675705,
+        "train_loss_stopped": 0.03378738164901733,
+        "train_loss_lbfgs": 0.0336797921359539,
+        "rel_gap": 0.003184310467767761,
+        "holdout_loss_original": 0.02188584715127945,
+        "holdout_loss_stopped": 0.021888893395662308,
+        "holdout_loss_lbfgs": 0.021824543848633766,
+        "stopped_epochs": 4,
+        "plateau_reached": true,
+        "lbfgs_l2_chosen": 0.0001,
+        "lbfgs_converged": true,
+        "lbfgs_n_iter": 280,
+        "lbfgs_max_abs_grad": 2.0158588564147102e-07,
+        "lbfgs_grid": [
+          {
+            "l2": 0.0001,
+            "n_iter": 280,
+            "func_evals": 343,
+            "objective": 0.03382451267901869,
+            "max_abs_grad": 2.0158588564147102e-07,
+            "converged": true,
+            "train_loss": 0.0336797921359539,
+            "holdout_loss": 0.021824543848633766
+          },
+          {
+            "l2": 0.001,
+            "n_iter": 53,
+            "func_evals": 57,
+            "objective": 0.03437225297884628,
+            "max_abs_grad": 2.663176553552063e-07,
+            "converged": true,
+            "train_loss": 0.033946872651577,
+            "holdout_loss": 0.021880363151431083
+          },
+          {
+            "l2": 0.01,
+            "n_iter": 18,
+            "func_evals": 21,
+            "objective": 0.03660600708348519,
+            "max_abs_grad": 4.4316406338238204e-08,
+            "converged": true,
+            "train_loss": 0.0347777459025383,
+            "holdout_loss": 0.023070757389068604
+          },
+          {
+            "l2": 0.1,
+            "n_iter": 19,
+            "func_evals": 20,
+            "objective": 0.04457755578059307,
+            "max_abs_grad": 1.513805971669474e-07,
+            "converged": true,
+            "train_loss": 0.03951582819223404,
+            "holdout_loss": 0.028370047509670256
+          }
+        ]
+      }
+    }
+  },
+  "train_exclusion": {
+    "excluded_locations": {
+      "Volcanic_006712": "K022 / D010: failed DTM (stereo noise, triangulation facets)",
+      "Canyon Walls_067718": "K022 / D010: failed DTM (flat interpolated triangles)",
+      "Canyon Walls_036307": "D011 (criterion D010 c): stereo-noise hillshade, 59 % hazard"
+    },
+    "excluded_tiles": {
+      "Canyon Walls_036307": 377,
+      "Canyon Walls_067718": 771,
+      "Volcanic_006712": 1582
+    },
+    "n_excluded_tiles": 2730,
+    "n_train_tiles_total": 19075,
+    "kept_locations": {
+      "Canyon Walls_082989": 100,
+      "Canyon Walls_088616": 170,
+      "Craters_003125": 812,
+      "Craters_003156": 867,
+      "Craters_033968": 810,
+      "Craters_076968": 237,
+      "Dunes_003101": 219,
+      "Dunes_017417": 914,
+      "Dunes_027216": 262,
+      "Dunes_039932": 362,
+      "Gullies_012241": 855,
+      "Gullies_014081": 424,
+      "Gullies_022986": 159,
+      "Gullies_048983": 615,
+      "Polar_005721": 776,
+      "Polar_009980": 1342,
+      "Polar_010109": 195,
+      "Polar_048808": 536,
+      "Valleys_003495": 1784,
+      "Valleys_009280": 1065,
+      "Valleys_033682": 253,
+      "Valleys_042725": 296,
+      "Volcanic_002671": 1791,
+      "Volcanic_024877": 336,
+      "Volcanic_035811": 402,
+      "Volcanic_046252": 763
+    },
+    "n_kept_tiles": 16345
+  },
+  "sampled_train_tiles_per_location": {
+    "42": {
+      "Canyon Walls_082989": 10,
+      "Craters_003125": 39,
+      "Craters_003156": 67,
+      "Craters_033968": 40,
+      "Craters_076968": 17,
+      "Dunes_003101": 19,
+      "Dunes_017417": 60,
+      "Dunes_027216": 16,
+      "Dunes_039932": 24,
+      "Gullies_022986": 14,
+      "Gullies_048983": 38,
+      "Polar_005721": 46,
+      "Polar_010109": 10,
+      "Valleys_003495": 97,
+      "Valleys_009280": 79,
+      "Valleys_033682": 21,
+      "Valleys_042725": 14,
+      "Volcanic_002671": 96,
+      "Volcanic_024877": 24,
+      "Volcanic_035811": 19,
+      "Volcanic_046252": 50
+    },
+    "123": {
+      "Craters_003125": 51,
+      "Craters_003156": 50,
+      "Craters_033968": 41,
+      "Craters_076968": 12,
+      "Dunes_003101": 10,
+      "Dunes_017417": 42,
+      "Dunes_027216": 15,
+      "Dunes_039932": 24,
+      "Gullies_012241": 58,
+      "Gullies_014081": 20,
+      "Gullies_022986": 7,
+      "Gullies_048983": 35,
+      "Polar_010109": 10,
+      "Polar_048808": 23,
+      "Valleys_003495": 122,
+      "Valleys_009280": 70,
+      "Valleys_033682": 12,
+      "Valleys_042725": 20,
+      "Volcanic_002671": 107,
+      "Volcanic_035811": 24,
+      "Volcanic_046252": 47
+    },
+    "7": {
+      "Canyon Walls_082989": 6,
+      "Canyon Walls_088616": 10,
+      "Craters_003125": 48,
+      "Craters_003156": 58,
+      "Craters_033968": 57,
+      "Craters_076968": 14,
+      "Dunes_003101": 16,
+      "Dunes_017417": 53,
+      "Dunes_027216": 18,
+      "Dunes_039932": 24,
+      "Gullies_012241": 57,
+      "Gullies_014081": 38,
+      "Gullies_022986": 4,
+      "Gullies_048983": 39,
+      "Polar_048808": 39,
+      "Valleys_003495": 116,
+      "Valleys_009280": 73,
+      "Valleys_042725": 21,
+      "Volcanic_024877": 15,
+      "Volcanic_035811": 35,
+      "Volcanic_046252": 59
+    }
+  },
+  "smoke": false,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "python": "3.12.13",
+  "runtime_s": 553.8,
+  "code": "uncommitted working tree",
+  "notes": [
+    "epoch count chosen on train loss only; val evaluated once",
+    "per-location CIs: approximate (tile bootstrap)",
+    "TV term of the training loss omitted (pixel samples)",
+    "head refit on the clean train set; the frozen CNN body (cnn_epoch_0007) was trained WITH the excluded locations (K022) \u2014 not undone by a head refit",
+    ""
+  ]
+}

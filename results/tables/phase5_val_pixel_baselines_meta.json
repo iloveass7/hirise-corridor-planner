@@ -1,0 +1,55 @@
+{
+  "args": {
+    "val_manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "train_manifest": "data/processed/tile_manifest.csv",
+    "cnn_ckpt": "checkpoints/cnn_epoch_0007.pt",
+    "px_per_tile": 2048,
+    "n_train_tiles": 600,
+    "seed": 0,
+    "n_boot": 2000,
+    "out_prefix": "results/tables/phase5_val_pixel_baselines",
+    "fig": "results/figures/phase5_val_cnn_per_location.png",
+    "overwrite": false
+  },
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_val_px": 7823360,
+  "n_train_px": 1228800,
+  "train_prevalence": 0.19400634765625,
+  "cnn_per_location_vs_prevalence_spearman": {
+    "auroc": {
+      "rho": 0.42857142857142866,
+      "p": 0.3373683110858243
+    },
+    "prauc": {
+      "rho": 0.8928571428571429,
+      "p": 0.006807187408935393
+    }
+  },
+  "lr_coef": {
+    "intensity": -0.0866,
+    "mean15": -0.0973,
+    "grad1": -0.0036,
+    "grad2": 0.0508,
+    "grad4": 0.2725,
+    "std7": -0.1291,
+    "std15": -0.4658,
+    "std31": 0.3102,
+    "log2": 0.0435,
+    "log4": 0.1283
+  },
+  "runtime_s": 695.8,
+  "code": "uncommitted working tree",
+  "notes": [
+    "prevalence baseline uses val labels (reference floor only)",
+    "coarse-DEM baseline skipped: no CTX/MOLA DEM in data/",
+    "no sun incidence/azimuth metadata in data/ (5.2)"
+  ]
+}

@@ -1,0 +1,38 @@
+25/700 tiles
+50/700 tiles
+75/700 tiles
+100/700 tiles
+125/700 tiles
+150/700 tiles
+175/700 tiles
+200/700 tiles
+225/700 tiles
+250/700 tiles
+275/700 tiles
+300/700 tiles
+325/700 tiles
+350/700 tiles
+375/700 tiles
+400/700 tiles
+425/700 tiles
+450/700 tiles
+475/700 tiles
+500/700 tiles
+525/700 tiles
+550/700 tiles
+575/700 tiles
+600/700 tiles
+625/700 tiles
+650/700 tiles
+675/700 tiles
+700/700 tiles
+       partition_s median    86.293 ms
+    coarse_graph_s median    23.945 ms
+   coarse_search_s median     0.096 ms
+            mask_s median     0.239 ms
+    c_astar_full_s median     9.990 ms
+      c_astar_k1_s median     6.021 ms
+      c_dij_full_s median    20.333 ms
+        c_dij_k1_s median     6.077 ms
+        mcp_full_s median    39.363 ms
+          mcp_k1_s median    11.871 ms

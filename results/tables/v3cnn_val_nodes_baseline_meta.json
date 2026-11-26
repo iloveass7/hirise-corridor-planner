@@ -1,0 +1,26 @@
+{
+  "args": {
+    "graph_dir": "data/processed/graphs_v3cnn",
+    "split": "val",
+    "models": [],
+    "n_boot": 2000,
+    "boot_seed": 0,
+    "n_bins": 4096,
+    "out_prefix": "results/tables/v3cnn_val_nodes_baseline",
+    "overwrite": false
+  },
+  "hazard_rule": "physical_v3",
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_nodes": 753446,
+  "prevalence": 0.2687558232441343,
+  "runtime_s": 4.8,
+  "code": "uncommitted working tree"
+}

@@ -1,0 +1,23 @@
+2026-11-07 14:19:24 | runner start | mode=fresh
+2026-11-07 14:19:29 | preflight ckpt + busy | 0h00m05s | 5 s | ckpt sha256 ok; machine not busy
+2026-11-07 14:46:37 | val lean timing ad_s0p5_base | 0h27m08s | 1628 s | written results/tables/fp_timing_val_ad_s0p5_base_lean_timing.json; partition equal 350/350
+2026-11-07 14:47:45 | preflight test inputs | 0h01m08s | 68 s | graphs ok; graph stats cover the manifest; pairs exist
+2026-11-07 16:34:51 | corridor ad_s0p5_dist | 1h47m06s | 6426 s | 5 shard(s) run, 0 skipped
+2026-11-07 18:21:47 | corridor ad_s0p5_base | 1h46m56s | 6416 s | 5 shard(s) run, 0 skipped
+2026-11-07 20:15:20 | corridor ad_s0p5_safe | 1h53m33s | 6813 s | 5 shard(s) run, 0 skipped
+2026-11-07 22:17:06 | STOPPED | corridor ad_s0p5_unc | failed: shard 4 (results/logs/fp_test_corridor_ad_s0p5_unc_shard4.log) | log results/logs/fp_test_corridor_ad_s0p5_unc_shard4.log
+2026-11-08 09:07:12 | runner start | mode=resume
+2026-11-08 09:07:19 | preflight ckpt + busy | 0h00m07s | 7 s | ckpt sha256 ok; machine not busy
+2026-11-08 09:07:19 | val lean timing ad_s0p5_base | 0h00m00s | 0 s | skipped (results/tables/fp_timing_val_ad_s0p5_base_lean_timing.json exists); partition equal 350/350
+2026-11-08 09:09:13 | preflight test inputs | 0h01m54s | 114 s | graphs ok; graph stats cover the manifest; pairs exist
+2026-11-08 09:09:14 | corridor ad_s0p5_dist | 0h00m01s | 1 s | 0 shard(s) run, 5 skipped
+2026-11-08 09:09:14 | corridor ad_s0p5_base | 0h00m00s | 0 s | 0 shard(s) run, 5 skipped
+2026-11-08 09:09:14 | corridor ad_s0p5_safe | 0h00m00s | 0 s | 0 shard(s) run, 5 skipped
+2026-11-08 10:36:30 | corridor ad_s0p5_unc | 1h27m14s | 5234 s | 1 shard(s) run, 4 skipped
+2026-11-08 11:30:57 | timing ad_s0p5_dist | 0h54m27s | 3267 s | written results/tables/fp_timing_test_ad_s0p5_dist_timing.json; partition equal 700/700
+2026-11-08 12:26:25 | timing ad_s0p5_base | 0h55m28s | 3328 s | written results/tables/fp_timing_test_ad_s0p5_base_timing.json; partition equal 700/700
+2026-11-08 13:26:12 | timing ad_s0p5_safe | 0h59m47s | 3587 s | written results/tables/fp_timing_test_ad_s0p5_safe_timing.json; partition equal 700/700
+2026-11-08 14:27:34 | timing ad_s0p5_unc | 1h01m22s | 3682 s | written results/tables/fp_timing_test_ad_s0p5_unc_timing.json; partition equal 700/700
+2026-11-08 14:35:59 | map metrics bennu | 0h08m24s | 504 s | written results/tables/fp_test_bennu_{per_location,summary}.csv + _meta.json
+2026-11-08 14:36:48 | readout settings | 0h00m48s | 48 s | written results/tables/fp_readout_test_settings_{summary,per_location,cost}.csv + _readout.json
+2026-11-08 14:36:48 | runner done | total 5h29m36s (19776 s)

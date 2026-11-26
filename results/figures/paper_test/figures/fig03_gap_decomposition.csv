@@ -1,0 +1,7 @@
+method,success_pooled
+straight line,0.2736782671183657
+ours: superpixel corridor,0.3291807822605482
+full-map pixel search,0.3308284570372651
+oracle (true map),0.7164972795400882
+abstraction loss (px - ours),0.0016476747767169009
+map error (oracle - px),0.38566882250282314

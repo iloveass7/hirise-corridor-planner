@@ -1,0 +1,47 @@
+kind,name,n_seeds,mean,std
+node/all,gnn/auc_pooled,3,0.8353668599175128,0.0009843643571392688
+node/all,baseline/auc_pooled,1,0.8438398346158767,0.0
+node/all,gnn/mae_pooled,3,0.26602397584701976,0.012302850553639218
+node/all,baseline/mae_pooled,1,0.17282115157038053,0.0
+node/valid_ge_0.5,gnn/auc_pooled,3,0.8358022408996849,0.000923026366685953
+node/valid_ge_0.5,baseline/auc_pooled,1,0.8444443819084954,0.0
+node/valid_ge_0.5,gnn/mae_pooled,3,0.26600146166077676,0.012340317021083253
+node/valid_ge_0.5,baseline/mae_pooled,1,0.17216638443627308,0.0
+path,gnn_unc/path_found,3,1.0,0.0
+path,gnn_nounc/path_found,3,1.0,0.0
+path,baseline/path_found,1,1.0,0.0
+path,gnn_unc/hcr,3,0.11656886379822406,7.967180729483942e-05
+path,gnn_nounc/hcr,3,0.11656886379822406,7.967180729483942e-05
+path,baseline/hcr,1,0.11737058128368817,0.0
+path,gnn_unc/plr,3,1.3537351282723187,0.0002425403732588549
+path,gnn_nounc/plr,3,1.3537351282723187,0.0002425403732588549
+path,baseline/plr,1,1.3525890838337034,0.0
+path,gnn_unc/hcr_model,3,0.018900490819518025,0.010893736095391328
+path,gnn_nounc/hcr_model,3,0.018900490819518025,0.010893736095391328
+path,baseline/hcr_model,1,0.012918150607375462,0.0
+path,gnn_unc/tier_hcr_dem_flat,3,0.026061845561569163,0.0002665514572074559
+path,gnn_nounc/tier_hcr_dem_flat,3,0.026061845561569163,0.0002665514572074559
+path,baseline/tier_hcr_dem_flat,1,0.026184531071075656,0.0
+path,gnn_unc/tier_hcr_dem_complex,3,0.13505245170289082,0.00042915008914396136
+path,gnn_nounc/tier_hcr_dem_complex,3,0.13505245170289082,0.00042915008914396136
+path,baseline/tier_hcr_dem_complex,1,0.13483914840239636,0.0
+path,gnn_unc/tier_hcr_dem_hazard,3,0.39225597779806365,0.001520730924521786
+path,gnn_nounc/tier_hcr_dem_hazard,3,0.39225597779806365,0.001520730924521786
+path,baseline/tier_hcr_dem_hazard,1,0.39964759345883305,0.0
+paired_delta,gnn_s* - baseline/node_auc,3,-0.00847297469836387,0.0009843643571392688
+paired_delta,gnn_s* - baseline/node_mae,3,0.09320282427663923,0.012302850553639218
+paired_delta,gnn_s*_nounc - baseline/path_found,3,0.0,0.0
+paired_delta,gnn_s*_unc - gnn_s*_nounc/path_found,3,0.0,0.0
+paired_delta,gnn_s*_nounc - baseline/hcr,3,-0.0008017174854640861,7.967180729483426e-05
+paired_delta,gnn_s*_unc - gnn_s*_nounc/hcr,3,0.0,0.0
+paired_delta,gnn_s*_nounc - baseline/plr,3,0.0011460444386153796,0.00024254037325890354
+paired_delta,gnn_s*_unc - gnn_s*_nounc/plr,3,0.0,0.0
+diagnostic,gnn_s42/unc_same_path_rate,1,1.0,0.0
+diagnostic,gnn_s42/max_node_var,1,0.020022263750433922,0.0
+diagnostic,gnn_s42/nodes_unc_penalised_total,1,0.0,0.0
+diagnostic,gnn_s123/unc_same_path_rate,1,1.0,0.0
+diagnostic,gnn_s123/max_node_var,1,0.017973802983760834,0.0
+diagnostic,gnn_s123/nodes_unc_penalised_total,1,0.0,0.0
+diagnostic,gnn_s7/unc_same_path_rate,1,1.0,0.0
+diagnostic,gnn_s7/max_node_var,1,0.02390187978744507,0.0
+diagnostic,gnn_s7/nodes_unc_penalised_total,1,0.0,0.0

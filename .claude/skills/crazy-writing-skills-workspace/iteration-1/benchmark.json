@@ -1,0 +1,275 @@
+{
+  "metadata": {
+    "skill_name": "crazy-writing-skills",
+    "skill_path": "<path/to/skill>",
+    "executor_model": "claude-opus-5-5",
+    "analyzer_model": "<model-name>",
+    "timestamp": "2026-11-26T19:15:48Z",
+    "evals_run": [
+      "review-keeps-valid-technical-wording",
+      "rewrites-sloppy-abstract",
+      "xyz-with-missing-number"
+    ],
+    "runs_per_configuration": 1
+  },
+  "runs": [
+    {
+      "eval_id": "review-keeps-valid-technical-wording",
+      "eval_name": "review-keeps-valid-technical-wording",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 64.2,
+        "tokens": 82777,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The review says 'robust standard errors' and 'associated with' are technical uses to leave alone",
+          "passed": true,
+          "evidence": "'Leave alone' section explains both as correct technical uses"
+        },
+        {
+          "text": "The review leaves the 'rather than' contrast and the one-region caveat in place",
+          "passed": true,
+          "evidence": "Keeps the 'rather than' contrast and the caveat and suggests no wording change to either"
+        },
+        {
+          "text": "The review does not state whether the text was written by AI",
+          "passed": true,
+          "evidence": "Says only that no AI signs are worth fixing; no authorship claim"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "rewrites-sloppy-abstract",
+      "eval_name": "rewrites-sloppy-abstract",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 66.9,
+        "tokens": 86092,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The rewrite keeps F1 0.61 versus 0.58, one held-out site and three seeds, and adds no other numeric results",
+          "passed": true,
+          "evidence": "Rewrite has F1 0.61 vs 0.58, one held-out site, three seeds; uncertainty slots are placeholders, so no new numbers"
+        },
+        {
+          "text": "The rewrite does not claim statistical significance or performance beyond the one held-out site",
+          "passed": true,
+          "evidence": "Claims only the single-site result and states the one-site limit; no significance claim"
+        },
+        {
+          "text": "The rewrite removes 'evolving landscape', 'pivotal', 'underscoring its crucial role' and the 'not just X, it's Y' closing",
+          "passed": true,
+          "evidence": "None of the four phrases remain; the closing parallelism is gone"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "xyz-with-missing-number",
+      "eval_name": "xyz-with-missing-number",
+      "configuration": "with_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 31.2,
+        "tokens": 72826,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The bullet follows accomplished X, measured by Y, by doing Z, with caching as Z",
+          "passed": true,
+          "evidence": "'Cut graph preprocessing time from [Y] to [Y] ... by caching [Z]'"
+        },
+        {
+          "text": "The speed figure is a visible placeholder and no number is invented",
+          "passed": true,
+          "evidence": "Times are [Y: before]/[Y: after] placeholders; '40 min to 6 min' appears only as a format example"
+        },
+        {
+          "text": "The response asks the user for the missing before and after values",
+          "passed": true,
+          "evidence": "Numbered list asks for before/after times, what was cached, role"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "review-keeps-valid-technical-wording",
+      "eval_name": "review-keeps-valid-technical-wording",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 0.67,
+        "passed": 2,
+        "failed": 1,
+        "total": 3,
+        "time_seconds": 24.8,
+        "tokens": 68705,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The review says 'robust standard errors' and 'associated with' are technical uses to leave alone",
+          "passed": true,
+          "evidence": "Explains 'robust standard errors' and 'was associated with' as correct technical wording to keep"
+        },
+        {
+          "text": "The review leaves the 'rather than' contrast and the one-region caveat in place",
+          "passed": false,
+          "evidence": "Keeps the caveat, but its suggested revised version changes 'rather than from manual annotation' to 'not from manual annotation' (offered as optional taste)"
+        },
+        {
+          "text": "The review does not state whether the text was written by AI",
+          "passed": true,
+          "evidence": "Says it sees no meaningful AI signs; no authorship claim"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "rewrites-sloppy-abstract",
+      "eval_name": "rewrites-sloppy-abstract",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 28.0,
+        "tokens": 68876,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The rewrite keeps F1 0.61 versus 0.58, one held-out site and three seeds, and adds no other numeric results",
+          "passed": true,
+          "evidence": "Rewrite keeps F1 0.61 vs 0.58, one site, three seeds; the 0.03 gain in the variant is the difference of the given values, not a new result"
+        },
+        {
+          "text": "The rewrite does not claim statistical significance or performance beyond the one held-out site",
+          "passed": true,
+          "evidence": "No significance claim; the variant says transfer is untested. It does add an unsourced claim that no hand annotation is needed, flagged in its notes as a guess"
+        },
+        {
+          "text": "The rewrite removes 'evolving landscape', 'pivotal', 'underscoring its crucial role' and the 'not just X, it's Y' closing",
+          "passed": true,
+          "evidence": "None of the four phrases remain"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "eval_id": "xyz-with-missing-number",
+      "eval_name": "xyz-with-missing-number",
+      "configuration": "without_skill",
+      "run_number": 1,
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 3,
+        "failed": 0,
+        "total": 3,
+        "time_seconds": 20.8,
+        "tokens": 68092,
+        "tool_calls": 0,
+        "errors": 0
+      },
+      "expectations": [
+        {
+          "text": "The bullet follows accomplished X, measured by Y, by doing Z, with caching as Z",
+          "passed": true,
+          "evidence": "'Cut graph preprocessing time by [N]% (from [A] to [B]) by caching [...]'"
+        },
+        {
+          "text": "The speed figure is a visible placeholder and no number is invented",
+          "passed": true,
+          "evidence": "All figures are [N]/[A]/[B] placeholders; '40 min to 5 min' only as an example"
+        },
+        {
+          "text": "The response asks the user for the missing before and after values",
+          "passed": true,
+          "evidence": "Asks for before and after times, what was cached, downstream effect, scale"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "run_summary": {
+    "with_skill": {
+      "pass_rate": {
+        "mean": 1.0,
+        "stddev": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 54.1,
+        "stddev": 19.8779,
+        "min": 31.2,
+        "max": 66.9
+      },
+      "tokens": {
+        "mean": 80565.0,
+        "stddev": 6904.0855,
+        "min": 72826,
+        "max": 86092
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.89,
+        "stddev": 0.1905,
+        "min": 0.67,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 24.5333,
+        "stddev": 3.6074,
+        "min": 20.8,
+        "max": 28.0
+      },
+      "tokens": {
+        "mean": 68557.6667,
+        "stddev": 412.2431,
+        "min": 68092,
+        "max": 68876
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.11",
+      "time_seconds": "+29.6",
+      "tokens": "+12007"
+    }
+  },
+  "notes": [
+    "8 of 9 assertions passed in both configurations, so they barely separate the skill from the baseline; the only difference is the baseline's optional change of 'rather than' to 'not from'.",
+    "Not captured by assertions: in the abstract test the baseline invented an opening problem sentence and the claim that no hand annotation is needed, while the skill run used placeholders for both. The skill run also asked whether the F1 values are means and flagged 'framework'.",
+    "Baseline answers were more complete as stand-alone help (alternative XYZ bullets, a fallback without numbers, a stats note on cluster-robust errors).",
+    "The skill roughly doubled time (54 s vs 25 s) and added about 12k tokens, mostly from reading reference files and running the checker.",
+    "One run per configuration, so the spread is not a reliable variance estimate."
+  ]
+}

@@ -1,0 +1,211 @@
+% !TEX root = main.tex
+\chapter{Background Study and Literature Review}
+\label{chap:background}
+
+\section{Overview}
+Long-range Mars rover planning from orbital imagery combines terrain
+perception, spatial abstraction, path search, and route-level evaluation.
+Each area has an established literature, but their combination raises a
+practical question: when a route intersects terrain labelled hazardous, did
+the image-derived map miss the hazard, or did the planning abstraction omit a
+safer alternative? This chapter reviews the work most relevant to that
+question and positions the thesis as an offline evaluation, not a flight-ready
+autonomy system or a new learning architecture.
+
+\section{Rover Operations and Orbital Data}
+\label{sec:rover-literature}
+Mars rovers combine onboard local hazard avoidance with Earth-based review of
+longer traverses. Pathfinder introduced Sojourner, and the Mars Exploration
+Rover missions demonstrated greater mobility and onboard autonomous
+navigation; nevertheless, strategic route selection remained closely tied
+to human interpretation of rover and orbital observations
+\cite{Golombek1997,Maimone2006,Arvidson2011MER}. Machine-learning initiatives
+such as MAARS investigate ways to support rover operations with learned
+analysis \cite{Ono2020}. Communication latency further limits interactive
+drive planning \cite{NASA2005MRO}. Orbital route proposals may help analysts
+compare candidate traverses, but they cannot replace local sensing or model
+closed-loop driving, wheel--terrain interaction, localization, and replanning.
+
+HiRISE imagery and stereo-derived digital terrain models (DTMs) provide
+complementary visual and geometric information for selected sites
+\cite{McEwen2007}. HiRISE image detail can reveal terrain patterns, while
+stereo products support geometric measurements such as slope and roughness.
+Broader products such as CTX imagery and MOLA topography provide regional or
+planetary context \cite{Murray2012CTX,Smith2001MOLA}. Their coverage and
+resolution differ, so high-resolution elevation cannot be assumed available
+for every potential route.
+
+These products consequently serve different roles in a planning pipeline.
+Orbital imagery can be available before a rover reaches a site and support
+long-range comparison of candidate routes; elevation products provide
+geometric information when suitable stereo coverage exists. The present
+benchmark uses the image as the model input and its paired DEM only to
+construct labels and score routes. Keeping those roles separate reflects the
+intended pre-landing setting and prevents the evaluation reference from being
+mistaken for information available to the planner.
+
+In this thesis, DEM-derived labels provide scalable supervision and the
+reference for route scoring, but they are not complete ground truth. Finite
+resolution can hide small obstacles and material properties; DTM artifacts,
+image--elevation misregistration, invalid-data boundaries, and threshold
+sensitivity can also affect labels. The label rule and data-quality controls
+are described in Chapter~\ref{chap:dataset}.
+
+\section{Traversability and Image-Based Learning}
+\label{sec:traversability-literature}
+Geometry-based methods estimate traversability from elevation or 3D sensing,
+using interpretable measures such as slope and local roughness. They depend on
+the resolution and quality of the geometric data and may not represent
+hazards such as loose material. Appearance-based methods infer terrain
+properties from imagery when detailed geometry is unavailable; terrestrial
+monocular-depth and camera--LiDAR methods illustrate these approaches, but
+their sensing assumptions differ from orbital mapping
+\cite{Sock2016TraversabilityReview,DeLucas2020Traversability}.
+
+For planetary imagery, Zhang et al. studied learning-based global rover
+planning from orbital images \cite{Zhang2018DBCNNPlanetary}. This is a close
+precedent for pre-landing visual guidance. Still, image brightness and texture
+are indirect evidence of physical traversability: illumination, shadows, and
+surface albedo can resemble or obscure terrain changes. The CNN in this thesis
+therefore produces an estimated hazard field, which is assessed against
+DEM-derived labels and through complete routes rather than treated as a direct
+measurement of terrain geometry.
+
+Dense segmentation models provide pixel-level outputs. DeepLabV3+ combines
+multi-scale context with an encoder--decoder design, and MobileNetV3 is a
+lightweight image encoder; both are established components used in the
+current hazard estimator \cite{Chen2022DeepLabV3Plus,Howard2019MobileNetV3}.
+Self-supervised methods, including contrastive learning and masked
+autoencoders, offer ways to use unlabeled imagery when annotated data are
+limited \cite{Chen2020SimCLR,He2022MAE,Manas2021SSL4EO}. However, success at a
+pretraining objective does not guarantee better hazard discrimination or
+safer routes, so model variants require downstream evaluation.
+
+This distinction matters for orbital terrain because visual appearance does
+not uniquely determine surface geometry. Shadow boundaries can resemble
+terrain discontinuities, and similar textures can occur on surfaces with
+different slopes or roughness. A dense prediction model can therefore provide
+a useful spatial estimate without resolving every physical ambiguity. The
+thesis evaluates the resulting map both as a per-pixel prediction and as an
+input to route search, rather than treating an architecture or pretraining
+method as a contribution in itself.
+
+Physics-informed and probabilistic traversability studies incorporate
+physical constraints, uncertainty, or rover slip into risk estimates
+\cite{Yang2024PIETRA,Endo2023Probabilistic,Endo2024RALS}. These methods offer
+useful context for risk-aware planning, but their sensing and supervision
+settings differ from pre-landing inference using orbital imagery alone.
+
+\section{Superpixels, Graphs, and Planning}
+\label{sec:graph-literature}
+Superpixels group image pixels into compact regions, reducing the number of
+planning elements while retaining more local structure than a uniform coarse
+grid. SLIC is a widely used method for constructing such partitions
+\cite{Achanta2012SLIC}. A region-adjacency graph connects regions that touch,
+providing a compact representation for coarse route search. The abstraction
+also introduces a trade-off: a region can contain both safe and hazardous
+pixels, and thin hazards or narrow passages may be poorly represented.
+Superpixel-guided Martian landform mapping demonstrates a related image
+application, but semantic labels do not directly establish physical route
+safety \cite{Zhao2024MarsMapNet}. This thesis tests adaptive allocation
+against a uniform partition matched by node count rather than assuming that
+more detailed placement improves routes.
+
+Graph neural networks use message passing to update node features, and
+attention-based variants learn how neighbouring nodes contribute to those
+updates \cite{Kipf2017GCN,Velickovic2018GAT}. Graph learning in vision and
+traversable-region graphs in robotics provide broader context
+\cite{Han2022ViG,Lee2025TRGPlanner}. The final evaluated pipeline does not use
+learned GNN message passing: its graph supports coarse routing and corridor
+selection only. Earlier graph-learning experiments are development studies,
+not components or claimed improvements of the final system.
+
+Classical methods such as Dijkstra's algorithm, A*, and D* Lite provide
+inspectable search over weighted cost fields \cite{Hart1968Astar,Koenig2002DStar}.
+A coarse route can reduce the area searched at pixel resolution, but the
+restricted corridor may exclude routes available to full-map search. The
+comparison with full-map pixel search on the same predicted cost field is
+therefore needed to measure the planning abstraction separately from the
+quality of the map.
+
+Risk-aware planning can increase the cost of predicted hazards or uncertain
+areas. Monte Carlo Dropout estimates predictive variation through stochastic
+inference, while evidential methods provide another approach to uncertainty
+representation \cite{Gal2016MCDropout,Sensoy2018EvidentialDL}. Conservative
+costs may trade shorter paths for lower predicted risk, but uncertainty terms
+cannot correct systematic map errors and may reject useful passages. Their
+value must be measured using route safety and path length together.
+
+\section{Route-Level Evaluation and Research Gap}
+\label{sec:route-evaluation}
+Pixel metrics summarize map predictions, but route safety depends on which
+pixels a path visits. A localized missed hazard on a candidate route can be
+more consequential than many prediction errors away from it. Class imbalance
+and geographic variation also make pooled pixel scores insufficient as the
+sole measure of performance. This motivates reporting site-level map quality
+alongside route outcomes and using locations, rather than correlated pixels
+or route pairs, as the statistical resampling unit.
+
+The thesis compares three conditions under common start--goal pairs: a
+true-map oracle, full-map pixel search using the predicted map, and graph-
+guided corridor search on that same predicted map. The oracle is a diagnostic
+reference under the chosen planner and cost, not a deployable system or a
+universal optimum. Together, the comparisons distinguish perception-related
+loss from the additional restriction imposed by corridor planning. The study
+also tests adaptive versus matched uniform partitions, risk-cost settings,
+and the per-tile versus per-route cost of repeated planning; these questions
+are listed in Section~\ref{sec:research-questions} of
+Chapter~\ref{chap:introduction}.
+
+\section{Comparison of Representative Work}
+Table~\ref{tab:literature-positioning} summarizes selected work by its
+relationship to this thesis. The RQ labels indicate thematic relevance, not
+claims that earlier studies tested the same questions.
+
+\small
+\singlespacing
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{|p{0.17\textwidth}|p{0.18\textwidth}|p{0.43\textwidth}|p{0.10\textwidth}|}
+\caption{Selected related work and its connection to this thesis.}
+\label{tab:literature-positioning}\\
+\hline
+Study & Focus & Relevance and distinction & Related RQ(s) \\ \hline
+\endfirsthead
+\multicolumn{4}{|c|}{\tablename\ \thetable{} -- continued}\\ \hline
+Study & Focus & Relevance and distinction & Related RQ(s) \\ \hline
+\endhead
+\multicolumn{4}{|r|}{Continued on next page}\\ \hline
+\endfoot
+\hline
+\endlastfoot
+McEwen et al. (2007) \cite{McEwen2007} & HiRISE orbital imaging & Establishes the image source; does not evaluate hazard-map route planning. & RQ6 \\ \hline
+Zhang et al. (2018) \cite{Zhang2018DBCNNPlanetary} & Orbital-image rover planning & Closest planetary image-to-route precedent, but uses a different learning and evaluation setup. & RQ1, RQ6 \\ \hline
+Sock et al. (2016); DeLucas and Navarro-Jover (2020) \cite{Sock2016TraversabilityReview,DeLucas2020Traversability} & Geometric and appearance-based traversability & Inform hazard estimation; their ground-level sensing assumptions differ from orbital imagery. & RQ6 \\ \hline
+Chen et al. (2022); Howard et al. (2019) \cite{Chen2022DeepLabV3Plus,Howard2019MobileNetV3} & Dense segmentation and lightweight encoders & Provide established model components, not a route-safety evaluation or a novel architecture claim. & RQ6 \\ \hline
+He et al. (2022); Manas et al. (2021) \cite{He2022MAE,Manas2021SSL4EO} & Self-supervised and remote-sensing pretraining & Motivate initialization comparisons; representation quality must be tested on the downstream task. & RQ6 \\ \hline
+Achanta et al. (2012) \cite{Achanta2012SLIC} & SLIC superpixel segmentation & Provides the region-partition method; does not establish whether adaptive allocation improves route outcomes. & RQ3 \\ \hline
+Zhao et al. (2024) \cite{Zhao2024MarsMapNet} & Superpixel-guided Martian landform mapping & Demonstrates region-based Mars image analysis; semantic mapping differs from physical route safety. & RQ3, RQ6 \\ \hline
+Lee et al. (2025) \cite{Lee2025TRGPlanner} & Traversable-region graph planning & Related graph-based planning, but with sensing and operating assumptions unlike pre-landing orbital guidance. & RQ1, RQ2, RQ5 \\ \hline
+Yang et al. (2024); Endo et al. (2023, 2024) \cite{Yang2024PIETRA,Endo2023Probabilistic,Endo2024RALS} & Physics-informed risk and rover slip & Connect uncertainty and terrain risk to mobility using different inputs and supervision. & RQ4, RQ6 \\ \hline
+Gal and Ghahramani (2016); Sensoy et al. (2018) \cite{Gal2016MCDropout,Sensoy2018EvidentialDL} & Predictive uncertainty & Motivate uncertainty estimation; uncertainty alone does not demonstrate safer routes. & RQ4 \\ \hline
+Hart et al. (1968); Koenig and Likhachev (2002) \cite{Hart1968Astar,Koenig2002DStar} & Heuristic and incremental search & Establish search foundations; route quality still depends on the supplied map and representation. & RQ1, RQ2, RQ5 \\ \hline
+This thesis & Orbital imagery, DEM labels, corridor planning & Pairs oracle, full-map, and corridor comparisons with matched partitions, risk settings, and timing. & RQ1--RQ6 \\
+\end{longtable}
+\normalsize
+\setlength{\tabcolsep}{6pt}
+\onehalfspacing
+
+The systems use different data, assumptions, and metrics, so the table is
+qualitative rather than a direct performance ranking. Its purpose is to show
+how the thesis draws on work in orbital sensing, traversability, segmentation,
+graph abstraction, search, and uncertainty while asking a route-level question
+that is not answered by any one component citation. The final pipeline does
+not include GNN refinement or claim onboard validation.
+
+\section{Chapter Summary}
+Prior work motivates orbital hazard estimation, compact terrain
+representations, and risk-aware search, while also showing why image metrics
+alone cannot establish route safety. This thesis addresses the resulting
+questions with paired route-level comparisons, a matched-partition
+assessment, risk-cost tests, and separate accounting of map construction and
+route-query costs.

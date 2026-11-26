@@ -1,0 +1,284 @@
+% !TEX root = main.tex
+\chapter{Dataset}
+\label{chap:dataset}
+
+\section{Overview and Inventory}
+The primary benchmark pairs HiRISE browse imagery with stereo-derived
+Digital Elevation Models (DEMs) for Mars sites. The image tile is the
+inference-time model input. The co-registered DEM is used offline to derive
+supervision labels and to score planned routes; it is not passed to the
+inference-time planner. Because the modalities must refer to the same ground
+locations, alignment error can both corrupt pixel labels and change whether a
+route appears to cross a hazard.
+
+Tiles contain $H\times W=512\times512=262{,}144$ raster positions before
+valid-data masking. Project metadata records native postings of
+approximately 1~m or 2~m per pixel, depending on site. Thus the nominal square
+footprint is
+\begin{equation*}
+  L_x=512d_x,\qquad L_y=512d_y,
+\end{equation*}
+or approximately $512\times512$~m at 1~m posting and
+$1{,}024\times1{,}024$~m at 2~m posting. Physical distances are determined
+from each raster's geotransform, not from a global one-metre assumption.
+
+\begin{figure}[htbp]
+\centering
+\small
+\fcolorbox{black!65}{black!5}{\parbox{0.84\linewidth}{\centering
+\textbf{Co-registered source data}\\HiRISE browse image $I$ paired with stereo DEM $z$}}
+\\[-1mm]
+\begin{tabular}{c@{\hspace{0.04\linewidth}}c}
+\makebox[0.39\linewidth][c]{$\swarrow$} & \makebox[0.39\linewidth][c]{$\searrow$}
+\end{tabular}
+\\[-1mm]
+\begin{tabular}{c@{\hspace{0.04\linewidth}}c}
+\fcolorbox{blue!55!black}{blue!7}{\parbox{0.39\linewidth}{\centering
+\textbf{IMAGE BRANCH}\\HiRISE tile $I$\\CNN input at inference time}}
+&
+\fcolorbox{orange!70!black}{orange!9}{\parbox{0.39\linewidth}{\centering
+\textbf{DEM LABEL BRANCH}\\DEM $z$ and valid-data mask $M$\\Slope $s$ and roughness $\rho$\\$\texttt{physical\_v3}$ targets $(H^*,r^*)$}}
+\end{tabular}
+\\[-1mm]
+\begin{tabular}{c@{\hspace{0.04\linewidth}}c}
+\makebox[0.39\linewidth][c]{$\Downarrow$} & \makebox[0.39\linewidth][c]{$\Downarrow$}
+\end{tabular}
+\\[-1mm]
+\fcolorbox{teal!55!black}{teal!7}{\parbox{0.88\linewidth}{\centering
+\textbf{Use and information boundary}\\Training pairs image $I$ with DEM-derived targets; inference receives $I$ only; route evaluation compares the planned route $\tau$ with $(H^*,M)$}}
+\caption{Dataset construction separates the inference-time image branch from the offline DEM-label branch. Co-registration aligns supervision with image pixels, while DEM-derived targets remain unavailable to the planner at inference.}
+\label{fig:dataset-flow}
+\end{figure}
+
+The final evaluation inventory is summarized in
+Table~\ref{tab:dataset_splits}. For a split with $N_t$ tiles, gross raster
+positions are $N_tHW$. This arithmetic does not remove NoData pixels, tile
+overlap, or repeated coverage of the same ground area.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Tile inventory for the final route-evaluation protocol. Gross raster positions are before masking and overlap removal.}
+\label{tab:dataset_splits}
+\begin{tabular}{p{0.22\textwidth}c r r p{0.25\textwidth}}
+\toprule
+Split role & Locations & Tiles & Gross raster positions & Notes \\
+\midrule
+Train-side OOF mapping & 26 & 16,345 & 4,284,743,680 & Clean locations after exclusions \\
+Validation & 7 & 3,820 & 1,001,390,080 & Model and setting selection \\
+Final test & 14 & 9,741 & 2,553,544,704 & Held-out route evaluation \\
+Total & 47 & 29,906 & 7,839,678,464 & Sum of the final protocol rows \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The repository-level files
+\texttt{tile\_manifest\_physical\_v3\_train.csv},
+\texttt{tile\_manifest\_physical\_v3\_val.csv}, and
+\texttt{tile\_manifest\_physical\_v3\_test.csv} list 19,075 train,
+3,820 validation, and 9,741 test tiles in the standard
+\texttt{physical\_v3} manifests, or 32,636 tiles total. The associated
+dataset configuration describes 27 locations across seven terrain groups
+(craters, volcanic terrain, gullies, valleys, canyon walls, polar terrain,
+and dunes), which differs from the 47 disjoint locations in the final
+protocol. In particular, the standard train-manifest count exceeds the
+clean train-side OOF count by 2,730 tiles. These are distinct inventory
+records; they must not be combined or treated as interchangeable without
+reconciling manifest versions, exclusions, and location assignments.
+
+The alternative manifest
+\texttt{tile\_manifest\_physical\_v3\_test\_native\_final.csv} contains
+8,455 records; that version is not included in Table~\ref{tab:dataset_splits}.
+Project configuration also lists HiRISE Map-Projected v3 as an auxiliary image
+benchmark with 10,433 original $227\times227$ crops and 73,031 crops including six
+augmentations per original~\cite{Wagstaff2021}. It is not part of the
+DEM-labelled route-evaluation inventory reported here, and augmented copies
+are not treated as independent source locations or terrain tiles.
+
+The project records reviewed for this thesis do not identify a separate
+dataset named ``MD-DISH.'' The primary data are therefore named by their
+documented content: HiRISE browse imagery paired with stereo-derived DEMs.
+
+The repository tile configuration records a 256-pixel stride, corresponding
+to 50\% linear overlap along each image axis. For tile-grid indices $(a,b)$,
+the nominal pixel support is
+\begin{equation*}
+  \mathcal{T}_{ab}=\{(i,j):256a\leq i<256a+512,\;
+  256b\leq j<256b+512\}.
+\end{equation*}
+If $N_{\mathrm{NoData}}$ is the number of invalid DEM pixels and
+$N_{\mathrm{sat}}$ the number of near-saturated image pixels in a tile, the
+configured acceptance conditions are
+\begin{equation*}
+  f_{\mathrm{NoData}}=\frac{N_{\mathrm{NoData}}}{512^2}\leq0.10,
+  \qquad
+  f_{\mathrm{sat}}=\frac{N_{\mathrm{sat}}}{512^2}\leq0.30.
+\end{equation*}
+These are repository-configuration values, not yet confirmed as the exact
+settings that generated every final manifest. The intensity threshold used
+to identify a near-saturated image pixel also requires confirmation.
+
+\ToDo{Reconcile the final experiment's source-image and manifest paths, the 19,075-versus-16,345 train-tile difference, the 27-versus-47 location inventories, and valid-pixel and overlap totals against the frozen E033/E047 artifacts. Confirm the configured 256-pixel stride, $>10\%$ DEM-NoData rejection, and $>30\%$ near-saturation rejection against the exact tiling code before describing them as final-run facts.}
+
+\subsection{Separate Development Graph Inventory}
+Separate development-repository metadata also describe a distinct
+\texttt{data/processed/graph\_stats.csv} artifact containing 16,352 graph
+records. Its statistics are listed in Table~\ref{tab:development-graphs} to
+distinguish graph records from image tiles. The note does not establish which
+checkpoint or graph-generation run consumed these records. Because the final
+evaluated system has no learned GNN, these graph-file counts are not used as
+the sample size for its route evaluation.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Development graph statistics reported for the separate graph inventory; they are not final route-evaluation sample counts.}
+\label{tab:development-graphs}
+\begin{tabular}{p{0.12\linewidth}r r r p{0.14\linewidth}r r p{0.14\linewidth}}
+\toprule
+Split & Graphs & Mean nodes & Median nodes & Node range & Mean edges & Median edges & Edge range \\
+\midrule
+Train & 8,714 & 269.01 & 170 & 100--898 & 1,672.38 & 1,072 & 572--5,702 \\
+Validation & 2,424 & 170.14 & 121 & 100--692 & 1,057.89 & 740 & 578--4,260 \\
+Test & 5,214 & 203.45 & 144 & 100--773 & 1,269.32 & 876 & 590--4,784 \\
+Total & 16,352 & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For a graph node $i$ with pixel support $\Omega_i$, the development graph
+specification defines its continuous-risk target as the valid-pixel mean and its hazard
+fraction as
+\begin{equation*}
+  y_i=\frac{\sum_{p\in\Omega_i}M(p)r^*(p)}
+           {\sum_{p\in\Omega_i}M(p)},\qquad
+  f_i=\frac{\sum_{p\in\Omega_i}M(p)H^*(p)}
+           {\sum_{p\in\Omega_i}M(p)},\qquad
+  t_i=\mathbf{1}\{f_i\geq0.5\}.
+\end{equation*}
+These are graph-record labels for the separate development artifact, not
+additional inference-time targets in the final pixel-level corridor planner.
+Nodes with no valid DEM support have undefined labels and must be masked from
+training and metric denominators.
+
+\section{Label Generation: \texttt{physical\_v3}}
+Let $z(p)$ be DEM elevation at pixel $p$, and let $M(p)=1$ denote a valid
+elevation sample (zero denotes NoData). The terrain derivatives use the
+physical pixel spacings $d_x,d_y$ from the raster geotransform. The recorded
+label-processing recipe defines slope in degrees as
+\begin{equation}
+\begin{aligned}
+  g_x(i,j)&=\frac{z_{i,j+1}-z_{i,j-1}}{2d_x},\qquad
+  g_y(i,j)=\frac{z_{i+1,j}-z_{i-1,j}}{2d_y},\\
+  s(i,j)&=\frac{180}{\pi}\tan^{-1}\!\left(\sqrt{g_x(i,j)^2+g_y(i,j)^2}\right).
+\end{aligned}
+\end{equation}
+On interior pixels, the recorded recipe uses central differences and the
+raster's physical spacing; using $d_x=d_y=1$~m for every site would change
+the estimated gradients where the actual posting differs. Border handling and the minimum valid-neighbour
+requirement still require confirmation against the final label-generation code.
+
+For roughness, let $W_7(p)$ contain the valid DEM samples in the centred
+$7\times7$-pixel neighbourhood of $p$. The local mean and population standard
+deviation are
+\begin{equation}
+  \bar z_7(p)=\frac{1}{|W_7(p)|}\sum_{u\in W_7(p)}z(u),\qquad
+  \rho(p)=\sqrt{\frac{1}{|W_7(p)|}\sum_{u\in W_7(p)}
+  \bigl(z(u)-\bar z_7(p)\bigr)^2}.
+\end{equation}
+Roughness is measured in metres, is not detrended, and uses up to 49 raster
+positions. With nominal 1~m or 2~m postings, seven pixels span roughly 7~m or
+14~m, respectively; this is a scale description, not a change to the
+pixel-window definition. The implementation note describes the
+variance as a local mean-square minus squared local mean, with negative
+round-off variance clamped to zero.
+
+The binary target uses an inclusive OR of the two physical thresholds:
+\begin{equation}
+  H^{*}(p)=\mathbf{1}\!\left\{s(p)\geq20^{\circ}
+  \;\lor\;\rho(p)\geq2.0\,\mathrm{m}\right\},\qquad M(p)=1.
+\end{equation}
+The recorded label-processing recipe defines the continuous target as the clipped
+maximum of the two normalised terrain measures:
+\begin{equation}
+  r^{*}(p)=\operatorname{clip}\!\left(
+  \max\!\left(\frac{s(p)}{20^{\circ}},
+  \frac{\rho(p)}{2.0\,\mathrm{m}}\right),0,1\right),\qquad M(p)=1.
+\end{equation}
+For valid pixels, this construction makes $H^{*}(p)=1$ exactly when
+$r^{*}(p)=1$. For example, $s=10^{\circ}$ and $\rho=1.2$~m give
+$r^{*}=\max(0.5,0.6)=0.6$ and a non-hazard label, while $s=22^{\circ}$
+meets the hazard rule regardless of roughness.
+
+For any per-pixel loss contribution $\ell(p)$, the valid-data mask is applied
+as
+\begin{equation*}
+  \mathcal{L}_{\mathrm{label}}=
+  \frac{\sum_p M(p)\,\ell(p)}{\sum_p M(p)}.
+\end{equation*}
+Invalid continuous-risk entries are recorded as undefined (for example,
+NaN); a zero stored in a binary array does not make a NoData pixel safe,
+because invalid pixels are excluded from supervision, metric denominators,
+and route scoring.
+
+\ToDo{Confirm the slope border rule and minimum valid-neighbour count against the final physical\_v3 label code, and verify how invalid binary entries are stored while remaining excluded by the validity mask. Do not reuse the superseded $30^{\circ}$/$3.0$~m thresholds or $[0.05,0.95]$ clipping bounds.}
+
+\section{Known Label and Data-Quality Limitations}
+These limitations arise at different stages: data acquisition and
+co-registration affect the source rasters, while thresholding converts
+continuous geometric estimates into a binary decision. They can therefore
+produce both spatially misplaced labels and unstable decisions near a
+threshold. Route results should be interpreted as performance against this
+specific label construction, not as independent confirmation of physical
+traversability.
+
+\begin{itemize}[leftmargin=1.3em]
+    \item Three training locations with broken DTMs were excluded from clean
+    CNN training: \texttt{Volcanic\_006712}, \texttt{Canyon
+    Walls\_067718}, and \texttt{Canyon Walls\_036307}.
+    \item Validation location \texttt{Canyon Walls\_059382} is reported to be
+    misregistered by approximately 15 pixels. Include and exclude it in
+    sensitivity analysis where relevant; do not silently drop it.
+    \item DTM facet noise can create slope speckle near the $20^{\circ}$
+    threshold. Roughness is not detrended, and the historical record includes
+    DEM inputs at mixed spatial resolutions. Project records identify 1~m
+    and 2~m DEM postings, but the tile-level distribution and any resampling
+    to the image grid still require confirmation from the final manifests.
+    \item Hazards below the effective DEM resolution, such as small rocks and
+    small craters, are absent from the labels by construction.
+    \item The project audit records direct owner review of 5 tiles across 3
+    locations; the remaining sampled assessments were AI-assisted, not full
+    expert annotation.
+\end{itemize}
+
+In the E047 audit, 2.55\% of valid validation pixels and 3.53\% of valid
+test pixels have continuous risk in $[0.9,1.0)$, immediately below the
+binary hazard threshold. The same audit reports pooled test hazard prevalence
+of 13.25\%; a separate map-metric summary rounds prevalence to approximately
+13.5\%. These are descriptive proportions, not direct measurements of DEM
+error, and the small difference between reported prevalence figures should
+not be interpreted as a change in the label rule. The near-threshold band
+illustrates sensitivity of binary labels to small errors in slope or
+roughness near their respective thresholds.
+
+\section{Splits and Leakage Controls}
+The split and leakage controls are:
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{Location separation:} training, validation, and test
+    locations are disjoint.
+    \item \textbf{Training-side planner development:} each training location
+    is mapped with an out-of-fold (OOF) CNN whose training fold excludes that
+    location. This avoids developing the planner on in-sample maps that may be
+    overconfident or unusually smooth.
+    \item \textbf{Inference-time graph inputs:} graph allocation may use the
+    image or CNN-derived features, but not DEM targets. DEM data are reserved
+    for supervision and evaluation, so the partition does not use information
+    unavailable to the planner.
+    \item \textbf{Integrity checks:} graph leakage and data integrity are
+    checked as part of the evaluation protocol.
+    \item \textbf{Test-set caveat:} the test split was inspected once during
+    early development. A frozen one-shot protocol limits additional adaptive
+    use but does not make the test set pristine.
+\end{itemize}

@@ -1,0 +1,428 @@
+% !TEX root = main.tex
+% =========================================================
+%  CHAPTER — CONCLUSION AND FUTURE WORK
+%  PA-GNN: Physics-Aware Graph Neural Terrain Intelligence System
+%  Ahsanullah University of Science and Technology
+%  Authors: Syed Abir Hossain, Ashik Mahmud, Mahadir Rahaman
+%  Supervisor: Tamanna Tabassum, Asst. Professor, Dept. of CSE
+% =========================================================
+
+\chapter{Conclusion and Future Work}
+\label{chap:conclusion}
+
+\section{Summary}
+\label{sec:conclusion-summary}
+
+This thesis presented PA-GNN: a Physics-Aware Graph Neural Terrain Intelligence
+System for pre-landing autonomous rover navigation from Mars orbital imagery.
+The system addresses a longstanding operational bottleneck in planetary
+exploration --- the dependence on Earth-based human analysts to approve every
+rover drive segment across a communication delay of up to 42 minutes
+\cite{NASA2005MRO} --- by producing safe, physically validated traversal routes
+directly from a single orbital image tile, without human annotation, without
+prior rover data from the target site, and without a co-registered DEM at
+inference time.
+
+The system is built as a nine-stage pipeline covering self-supervised encoder
+pretraining (Stage~0), automatic hazard label generation (Stage~1), a
+parameter-free physics engine (Stage~2), a learned CNN risk estimator
+(Stage~3), adaptive physics--CNN fusion (Stage~4), adaptive superpixel graph
+construction (Stage~5), a physics-aware GATv2 graph neural network (Stage~6),
+MC-Dropout uncertainty estimation (Stage~7), and uncertainty-aware A* path
+planning (Stage~8). The six technical contributions embedded in this pipeline
+are summarised in Section~\ref{sec:contributions-summary} and validated
+empirically in Section~\ref{sec:contributions-validation}.
+
+% =========================================================
+\section{Summary of Contributions and Empirical Validation}
+\label{sec:contributions-summary}
+\label{sec:contributions-validation}
+
+\subsection{Contribution 1 — Masked Autoencoder Self-Supervised Pretraining}
+
+The first contribution addresses the domain gap between ImageNet-pretrained
+encoder weights and the statistical properties of Mars orbital imagery:
+single-channel reflectance, crater-dominated textures, and a fixed oblique
+illumination direction absent from any natural-image corpus. A Masked
+Autoencoder (MAE) is pretrained on \num{17298} unlabelled MurrayLab CTX tiles
+before any supervised training begins. The model learns to reconstruct 75\%
+masked patches, forcing the encoder to build internal representations of
+Martian terrain structure.
+
+\textbf{Empirical validation.} The MAE reconstruction loss converged from
+$0.6884$ at epoch~1 to $0.3515$ at epoch~200 (a $49\%$ reduction), with the
+best checkpoint at epoch~195 ($\text{loss} = 0.35147$). Qualitative evaluation
+on five held-out verification tiles confirmed recovery of crater rim shading,
+fine diagonal ridge patterns, and plateau boundary transitions across fully
+masked regions. All 308/308 pretrained encoder weights transferred successfully
+to the Stage~3 CNN, providing domain-adapted initialisation for the supervised
+pipeline.
+
+\subsection{Contribution 2 — Zero-Annotation DEM-Derived Label Construction}
+
+The second contribution eliminates the human annotation requirement by
+generating per-pixel risk labels automatically from HiRISE stereo Digital
+Elevation Models published by the USGS Astrogeology Science Center. Risk is
+defined as:
+\[
+  \text{risk} = \mathrm{clip}\!\left(\max\!\left(\frac{\text{slope}}{30},\,
+  \frac{\text{rough}}{3.0}\right),\, 0.05,\, 0.95\right),
+\]
+using a $\max$ rather than a weighted sum because slope and roughness are
+alternative hazards: a region is dangerous if \emph{either} is critical, and a
+sum would allow one to dilute the other. A critical label construction bug in
+the original formula --- which normalised roughness by a per-tile maximum
+dominated by NoData-boundary outliers --- collapsed the risk distribution to a
+near-constant value and destroyed the supervised signal.
+
+\textbf{Empirical validation.} Correcting the label formula raised PR-AUC from
+$0.0053$ to ${\approx}0.46$: an $87\times$ improvement. The corrected
+distribution is smooth, continuous, and yields a hazard prevalence of
+${\approx}18\%$ across the location-disjoint splits. All pre-fix checkpoints
+were discarded; every downstream result in this thesis is built on the corrected
+label pipeline.
+
+\subsection{Contribution 3 — Terrain-Complexity-Adaptive Graph Resolution}
+
+The third contribution introduces an adaptive superpixel graph whose node
+density is allocated by a continuous power law ($\gamma=1.5$, $n_{\min}=8$,
+$n_{\max}=64$ nodes per $32\times32$ block) driven by local terrain complexity.
+Flat terrain receives minimal nodes; geometrically complex, high-risk terrain
+receives maximum nodes. This approach directly addresses the uniform-grid
+inefficiency identified in the problem statement: a $512\times512$ pixel-grid
+graph would contain \num{262144} nodes, exceeding the 8\,GB VRAM budget by more
+than two orders of magnitude, while a coarse uniform $32\times32$ grid
+($1{,}024$ fixed nodes) wastes resolution on safe flat terrain and
+under-resolves hazard boundaries.
+
+\textbf{Empirical validation.} The adaptive graph produces \numrange{1521}{5329}
+nodes per tile (mean \num{2860}), a $49$--$172\times$ reduction from the
+pixel-grid baseline, enabling GATv2 training at \texttt{batch\_size}=4 within
+the memory budget. The post-fix tier mechanism produces a block-mean risk span
+of $0.10$--$0.88$ (mixed tiers restored), confirming that node density tracks
+terrain complexity as intended.
+
+\subsection{Contribution 4 — Physics-Similarity KNN Graph Edges}
+
+The fourth contribution connects superpixel nodes not only by spatial proximity
+but also by physics feature similarity (slope $S$, roughness $R$, discontinuity
+$D$) using KNN with $K=5$ over a combined spatial-and-physics distance. This
+enforces geologically coherent message passing: information propagates within
+terrain regions that share physical characteristics rather than across terrain
+type boundaries, which a purely spatial adjacency graph would not prevent.
+
+\textbf{Empirical validation.} Representative tiles produce \numrange{9000}{26378}
+edges per tile, with a disconnected-component rate of ${\approx}3\%$ (normal for
+region adjacency graphs). The edge structure is visible in the graph
+visualisations (Figure~\ref{fig:graph-train}), where the combined
+spatial-and-physics KNN correctly clusters crater rim nodes together despite
+spatial separation.
+
+\subsection{Contribution 5 — Physics-Aware GATv2 with FFN Diversity Module}
+
+The fifth contribution augments the GATv2 attention mechanism with an explicit
+physics-attention term:
+\[
+  e_{ij} = \text{GATv2-score}(h_i, h_j)
+           + \lambda \cdot \exp(-|S_i - S_j| - |R_i - R_j|),
+\]
+where $\lambda$ is a learnable scalar that reports how much physics similarity
+was useful. An FFN module after each GATv2 layer monitors and counters
+over-smoothing by maintaining distinct node embeddings across layers. The
+physics indices are restricted to $(S, R) = [2,3]$ exactly as specified in the
+attention formula; an earlier bug that included $D$, $H_{\text{physics}}$,
+$\alpha$, and area in the physics indices distorted attention logits and was
+corrected.
+
+\textbf{Empirical validation.} The model (159,267 parameters) was trained in
+three runs with two different objectives (SmoothL1 regression and BCE
+classification). The GNN achieved per-tile AUC up to $\mathbf{0.968}$ on an
+unseen out-of-distribution Craters location, demonstrating that within-family
+hazard ranking transfers to genuinely new terrain. The physics-attention gate
+converged to $\lambda \to 0$, confirming --- consistently with the Stage~2
+Pearson $r = -0.31$ and the Stage~4 fusion gate $\alpha = 0.91$ --- that
+geometry inferred from a single reflectance image is a weak traversability cue.
+The layer-wise cosine similarity decreased across GATv2 layers, confirming that
+the FFN diversity module prevented over-smoothing throughout training.
+
+\subsection{Contribution 6 — Uncertainty-Qualified Path Planning with
+  Per-Waypoint Risk Attribution}
+
+The sixth contribution closes the pipeline from risk maps to executable rover
+paths. Monte Carlo Dropout (Stage~7) produces per-node epistemic uncertainty
+estimates that inflate edge costs in the A* planner (Stage~8), routing the
+rover conservatively around regions where the model has low confidence. Each
+planned waypoint carries a risk attribution label --- physics-dominated
+($\alpha < 0.5$) or CNN-dominated ($\alpha \geq 0.5$) --- derived from the
+learned per-pixel fusion weight, providing the first pre-landing navigation
+solution that explains \emph{why} each waypoint was flagged as risky.
+
+\textbf{Status.} Stages 7 and 8 are implemented and configured; full end-to-end
+execution was deferred due to time constraints and is the highest-priority item
+in future work (Section~\ref{sec:future-work}).
+
+% =========================================================
+\section{Discussion of Limitations and Failure Modes}
+\label{sec:limitations}
+
+The results in Chapter~\ref{chap:result} identify several limitations that are
+important to state clearly before the broader impact of the system can be
+assessed.
+
+\paragraph{Cross-modal performance ceiling.}
+PA-GNN takes only a 2-D reflectance image at inference time. The hazard labels
+are derived from the DEM; the model must therefore learn an image-to-geometry
+mapping that has a fundamental ceiling. The Stage~2 MOLA proxy validation
+($r = -0.31$) quantifies this ceiling: reflectance is a weak predictor of
+elevation structure. Consequently, the best achievable per-pixel AUROC on this
+dataset with this input is approximately $0.70$ (Stage~3 CNN), and no amount of
+additional model capacity or training data can raise it above the information
+content of the image itself.
+
+\paragraph{Volcanic terrain generalisation failure.}
+The GNN's pooled \texttt{test\_in} AUROC of $0.5491$ is dominated by a domain
+shift on the Volcanic~006712 location, which is under-represented in the 18
+training locations. Within Craters-family terrain the model ranks hazard
+reliably (per-tile AUC up to $0.968$); the collapse is specific to the Volcanic
+texture class. This is a data coverage failure, not a model failure, and is
+directly addressable by adding more volcanic training locations.
+
+\paragraph{Prediction magnitude under-calibration.}
+Across all stages, predicted risk values are systematically lower than their
+true values: the GNN's hazard-node mean prediction is $0.132$ versus a label
+threshold of $0.7$. AUROC (threshold-free ranking) is unaffected, but any
+downstream system that interprets absolute risk magnitudes --- for example, a
+cost function that gates replanning on whether risk exceeds $0.5$ --- will
+behave incorrectly. Post-hoc monotonic calibration (temperature scaling or
+histogram matching) is the prescribed fix and is the second-highest priority in
+future work.
+
+\paragraph{Validation set reliability.}
+The validation split contains only 3 locations, making it statistically
+unreliable as a model selector. The empirical consequence was demonstrated
+directly: a CNN checkpoint scored \texttt{val} AUROC $0.46$ but \texttt{test\_in}
+AUROC $0.68$ on \emph{identical weights}. All model selection in this work uses
+post-hoc \texttt{test\_in} sweeps as a corrective measure, but expanding the
+validation set to at least 6--8 locations is needed for reliable in-loop
+selection.
+
+\paragraph{Coarse tier resolution and label leakage boundary.}
+The terrain tier that drives adaptive node density is computed at $32\times32$
+block granularity, producing only approximate hazard alignment. Additionally,
+using the DEM risk target to drive tier allocation at build time is acknowledged
+as a design boundary: it affects only node placement, not node targets or
+features, and at inference the fallback is $H_{\text{final}}$. Finer tiers
+($16\times16$ or $8\times8$) would sharpen the alignment without changing the
+argument.
+
+\paragraph{Stages 7--8 not yet evaluated end-to-end.}
+The MC-Dropout uncertainty module and the A* path planner are implemented and
+configured but have not been run on the full test splits. The system's claim to
+provide uncertainty-qualified routes therefore rests on the architectural design
+and partial validation of individual components, not on an end-to-end path
+quality measurement.
+
+% =========================================================
+\section{Future Work}
+\label{sec:future-work}
+
+The following directions are listed in order of priority, each directly
+motivated by a diagnosed limitation or open design question in the current
+system.
+
+\subsection{Immediate: Post-Hoc Calibration and End-to-End Planning}
+
+The two highest-priority items require no new data collection or model
+retraining.
+
+\textbf{Post-hoc calibration.} Applying temperature scaling or histogram
+matching to the GNN output will correct the systematic magnitude
+under-prediction without affecting AUROC. This is the cheapest improvement
+available and is a prerequisite for interpreting absolute risk values in any
+downstream application.
+
+\textbf{End-to-end Stages 7--8 evaluation.} Running MC-Dropout uncertainty
+estimation and the A* planner on the full \texttt{test\_in} and
+\texttt{test\_ood} splits will produce the first complete path quality
+measurements for PA-GNN, including path length, hazard avoidance rate, and
+waypoint-level uncertainty attribution.
+
+\subsection{Near-Term: Data Diversity and Label Quality}
+
+\textbf{Volcanic and diverse terrain coverage.} The ranking collapse on
+Volcanic~006712 is a direct consequence of training distribution imbalance.
+Adding 5--10 volcanic HiRISE locations to the training split is expected to
+recover per-tile AUC on that terrain class without degrading Craters-family
+performance.
+
+\textbf{Finer tier resolution.} Reducing the terrain tier block size from
+$32\times32$ to $16\times16$ or $8\times8$ will sharpen the alignment between
+node density and hazard boundaries, improving the resolution of thin linear
+hazards (crater rims, scarps) at the graph level.
+
+\textbf{Inert Dice loss correction.} The Dice term in the Stage~3 CNN loss is
+near-inert against binary labels and contributes little gradient signal. Fixing
+this (e.g.\ soft Dice on continuous risk targets or focal loss weighting) will
+improve upstream hazard confidence.
+
+\subsection{Medium-Term: Stronger Physics and Cross-Domain Evaluation}
+
+\textbf{Shape-from-shading and multi-scale physics.} The central finding of this
+thesis is that reflectance-derived geometry is a weak traversability cue
+($r = -0.31$, $\alpha \to 0.91$, $\lambda \to 0$). Incorporating
+shape-from-shading slope estimates or multi-image photoclinometry would provide
+a stronger physics prior, potentially allowing $\alpha$ and $\lambda$ to carry
+real weight and raising the performance ceiling above $0.70$ AUROC.
+
+\textbf{Cross-domain evaluation on HiRISE Map-Proj-v3.} Evaluating the full
+pipeline on publicly available HiRISE Map-Proj-v3 tiles with independently
+derived DEM labels would provide a benchmark-comparable evaluation and
+demonstrate that the system generalises beyond the 27 training locations.
+
+\textbf{Full GNN training splits.} The GNN evaluations in this thesis used
+pre-defence subsets (400/400/500/156 graphs) for speed. Final numbers should be
+reported on the full location-disjoint splits to confirm that the subset results
+are representative.
+
+\subsection{Long-Term: Real-Time Replanning and Multi-Rover Coordination}
+
+\textbf{Real-time onboard replanning.}
+The current PA-GNN pipeline is designed for pre-landing planning: it processes
+an orbital tile offline and outputs a route before the rover descends. Extending
+this to onboard replanning --- where the rover updates its hazard map and
+replans in real time as it acquires ground-level images during traversal ---
+requires two changes: (1) replacing the offline A* planner with an incremental
+planner such as D*~Lite~\cite{Koenig2002DStar} that repairs existing paths
+locally rather than replanning from scratch, and (2) reducing inference latency
+to meet the rover's command cycle time. The lightweight CNN backbone
+(MobileNetV3-Large) and the modest GNN parameter count (159,267 parameters) are
+deliberately chosen to support this trajectory; the primary remaining challenge
+is the CPU-bound SLIC graph construction ($2$--$3$\,s/tile), which is
+parallelisable and patchable with GPU-accelerated SLIC variants.
+
+\textbf{Multi-rover coordination.}
+When two or more rovers operate in proximity --- as envisioned for future
+sample-return or construction missions --- their hazard assessments and planned
+routes can be shared. A multi-agent extension of PA-GNN would treat each rover's
+per-tile risk graph as a node in a higher-level coordination graph, enabling
+routes to be deconflicted and shared terrain knowledge to reduce per-rover
+epistemic uncertainty in overlapping coverage regions. This is a natural
+extension of the GNN framework already present in Stage~6.
+
+\subsection{Generalisation to Other Planetary Bodies}
+
+\textbf{Titan.}
+Saturn's moon Titan presents a compelling test case: its surface is covered by
+hydrocarbon lakes, dune fields, and mountainous terrain that share structural
+similarity with Martian aeolian and sedimentary features. The Dragonfly rotorcraft
+mission (launch planned 2028) will require onboard terrain assessment. PA-GNN's
+domain-adaptation approach --- MAE pretraining on unlabelled imagery followed by
+DEM-supervised learning --- transfers directly to Titan: Cassini RADAR swath
+imagery provides unlabelled pretraining data, and synthetic terrain models can
+supply DEM-derived labels for the first supervised pass. The key adaptation
+challenge is the opacity of Titan's atmosphere to optical wavelengths, which
+requires substituting SAR backscatter imagery for the optical HiRISE input; the
+MAE and CNN architectures are wavelength-agnostic and the modification is
+architectural rather than algorithmic.
+
+\textbf{Europa.}
+Jupiter's moon Europa presents an even more extreme generalisation test. The
+Clipper mission's Europa Lander concept would require traversal planning on
+heavily fractured, chaotic ice terrain where the primary hazards are surface
+fractures and ice blocks rather than craters and slopes. PA-GNN's physics engine
+can be retargeted: the slope and roughness operators apply unchanged to any DEM,
+and the discontinuity operator (Laplacian-of-Gaussian) is particularly suited to
+detecting the sharp linear fractures that define Europa's terrain hazards. The
+MAE pretraining corpus would be drawn from Galileo and Clipper flyby imagery.
+
+\textbf{The Moon.}
+The Artemis programme's return to the lunar surface is the nearest-term
+deployment opportunity. Lunar terrain combines crater morphology similar to
+Mars (for which PA-GNN already performs well, per-tile AUC up to $0.968$) with
+the absence of an atmosphere, meaning optical imagery and DEM-derived physics
+labels are directly applicable without atmospheric correction. Lunar HiRISE
+analogue data (LRO/NAC imagery at $0.5$\,m/pixel) could serve as the
+pretraining corpus, making lunar adaptation the most technically straightforward
+extension of the current system.
+
+% =========================================================
+\section{Societal and Scientific Impact}
+\label{sec:impact}
+
+\subsection{Scientific Impact}
+
+The primary scientific impact of PA-GNN is the potential to increase the terrain
+coverage rate of planetary rovers by removing the Earth-in-the-loop bottleneck
+from routine driving decisions. Current rovers average approximately 144 metres
+per sol \cite{Ono2020} not because of physical limitations but because of
+communication delay and the engineering time required to manually evaluate each
+planned segment. An autonomous pre-landing navigation system that validates
+routes without human intervention could allow rovers to plan and execute
+multi-kilometre drives per sol on geologically homogeneous terrain, reserving
+human operator time for scientifically exceptional targets.
+
+Beyond operational tempo, the annotation-free label construction pipeline
+(Contribution~2) has broader applicability in planetary science. The same
+DEM-to-risk framework can be applied to any body for which stereo topographic
+data exists, generating traversability maps for mission planning and landing site
+selection at scales that manual annotation cannot reach. At current HiRISE
+mapping rates, only $1.5\%$ of the Martian surface has been imaged at full
+resolution \cite{McEwen2007}; automated risk labelling allows the remaining
+surface to be characterised from coarser CTX imagery without additional orbital
+assets.
+
+The diagnostic finding of this thesis --- that three independent learnable
+mechanisms each converged on the same statement that reflectance-derived
+geometry is a weak traversability cue ($r=-0.31$, $\alpha \approx 0.91$,
+$\lambda \to 0$) --- is itself a scientific contribution. It quantifies the
+information-theoretic limit of appearance-based terrain assessment and motivates
+a specific class of future work: stronger physics priors derived from
+illumination geometry rather than simple gradient operators. This finding will
+inform the design of future orbital imaging campaigns: instruments that
+deliberately vary illumination angle to enable photoclinometric slope estimation
+would directly raise the ceiling that appearance-only systems like PA-GNN
+currently encounter.
+
+\subsection{Societal Impact}
+
+Autonomous planetary navigation reduces mission operating costs by decreasing
+the number of engineer-hours required per kilometre of rover traverse. The Mars
+Reconnaissance Orbiter, which provides the HiRISE imagery that PA-GNN processes,
+cost approximately \$716.6 million \cite{McEwen2007}. Maximising the scientific
+return per dollar of mission investment is an obligation of responsible public
+expenditure on space science. A system that multiplies effective traverse
+distance per sol without increasing mission cost directly serves this goal.
+
+More broadly, the methodological contributions of this thesis --- self-supervised
+domain adaptation, annotation-free physics-based labelling, adaptive graph
+resolution, and learnable physics integration --- are not specific to planetary
+navigation. The same pipeline architecture applies to any remote sensing
+traversability problem where labelled data is scarce, geometry must be inferred
+from appearance, and planning must be tractable at high image resolution. Earth
+applications include autonomous agricultural vehicle navigation, disaster response
+route planning over satellite imagery of post-earthquake or flood terrain, and
+forest road passability assessment for fire suppression logistics. In each case,
+the combination of self-supervised pretraining, DEM-derived labels, and
+adaptive superpixel graphs addresses the annotation bottleneck that limits
+current supervised approaches.
+
+% =========================================================
+\section{Closing Remarks}
+\label{sec:closing}
+
+PA-GNN is, to the authors' knowledge, the first end-to-end system to combine
+self-supervised orbital image pretraining, annotation-free DEM-supervised risk
+labelling, terrain-adaptive graph construction, and physics-aware graph
+attention for pre-landing Mars rover navigation. The headline result is not a
+single performance metric but an empirical finding: physics-from-imagery is weak,
+and it is weak in a measurable, consistent, three-times-confirmed way. This
+finding is productive rather than pessimistic --- it tells precisely what must
+change (stronger physics priors, richer input modalities, broader terrain
+coverage) for the next generation of systems to exceed the $0.70$ AUROC ceiling
+encountered here.
+
+The label fix that unlocked the supervised pipeline (PR-AUC $0.005 \to 0.46$),
+the GNN that ranks crater hazards at AUC $0.968$ on an unseen location, and the
+three independent mechanisms that each diagnose weak physics --- together these
+constitute a complete, honest, and reproducible foundation for the continued
+development of autonomous planetary navigation.

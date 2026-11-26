@@ -1,0 +1,36 @@
+{'split': 'train', 'alias': 'Canyon Walls_036307', 'planar_frac_median': 0.0, 'curv_median': 0.1672}
+{'split': 'train', 'alias': 'Canyon Walls_067718', 'planar_frac_median': 0.007, 'curv_median': 0.1345}
+{'split': 'train', 'alias': 'Canyon Walls_082989', 'planar_frac_median': 0.0, 'curv_median': 0.1571}
+{'split': 'train', 'alias': 'Canyon Walls_088616', 'planar_frac_median': 0.0, 'curv_median': 0.1307}
+{'split': 'train', 'alias': 'Craters_003125', 'planar_frac_median': 0.0, 'curv_median': 0.1659}
+{'split': 'train', 'alias': 'Craters_003156', 'planar_frac_median': 0.001, 'curv_median': 0.1244}
+{'split': 'train', 'alias': 'Craters_033968', 'planar_frac_median': 0.0, 'curv_median': 0.1142}
+{'split': 'train', 'alias': 'Craters_076968', 'planar_frac_median': 0.0, 'curv_median': 0.078}
+{'split': 'train', 'alias': 'Dunes_003101', 'planar_frac_median': 0.004, 'curv_median': 0.0161}
+{'split': 'train', 'alias': 'Dunes_017417', 'planar_frac_median': 0.002, 'curv_median': 0.0159}
+{'split': 'train', 'alias': 'Dunes_027216', 'planar_frac_median': 0.0, 'curv_median': 0.1751}
+{'split': 'train', 'alias': 'Dunes_039932', 'planar_frac_median': 0.0, 'curv_median': 0.1352}
+{'split': 'train', 'alias': 'Gullies_012241', 'planar_frac_median': 0.0, 'curv_median': 0.2428}
+{'split': 'train', 'alias': 'Gullies_014081', 'planar_frac_median': 0.001, 'curv_median': 0.0348}
+{'split': 'train', 'alias': 'Gullies_022986', 'planar_frac_median': 0.001, 'curv_median': 0.0256}
+{'split': 'train', 'alias': 'Gullies_048983', 'planar_frac_median': 0.001, 'curv_median': 0.0697}
+{'split': 'train', 'alias': 'Polar_005721', 'planar_frac_median': 0.0, 'curv_median': 0.5981}
+{'split': 'train', 'alias': 'Polar_009980', 'planar_frac_median': 0.001, 'curv_median': 0.0493}
+{'split': 'train', 'alias': 'Polar_010109', 'planar_frac_median': 0.0, 'curv_median': 0.1509}
+{'split': 'train', 'alias': 'Polar_048808', 'planar_frac_median': 0.0, 'curv_median': 0.3014}
+{'split': 'train', 'alias': 'Valleys_003495', 'planar_frac_median': 0.001, 'curv_median': 0.1087}
+{'split': 'train', 'alias': 'Valleys_009280', 'planar_frac_median': 0.002, 'curv_median': 0.0528}
+{'split': 'train', 'alias': 'Valleys_033682', 'planar_frac_median': 0.001, 'curv_median': 0.0554}
+{'split': 'train', 'alias': 'Valleys_042725', 'planar_frac_median': 0.0, 'curv_median': 0.0845}
+{'split': 'train', 'alias': 'Volcanic_002671', 'planar_frac_median': 0.007, 'curv_median': 0.0405}
+{'split': 'train', 'alias': 'Volcanic_006712', 'planar_frac_median': 0.03, 'curv_median': 0.1641}
+{'split': 'train', 'alias': 'Volcanic_024877', 'planar_frac_median': 0.001, 'curv_median': 0.0289}
+{'split': 'train', 'alias': 'Volcanic_035811', 'planar_frac_median': 0.001, 'curv_median': 0.1361}
+{'split': 'train', 'alias': 'Volcanic_046252', 'planar_frac_median': 0.001, 'curv_median': 0.0324}
+{'split': 'val', 'alias': 'Canyon Walls_059382', 'planar_frac_median': 0.001, 'curv_median': 0.1367}
+{'split': 'val', 'alias': 'Craters_017719', 'planar_frac_median': 0.001, 'curv_median': 0.1144}
+{'split': 'val', 'alias': 'Dunes_022534', 'planar_frac_median': 0.001, 'curv_median': 0.0884}
+{'split': 'val', 'alias': 'Gullies_012459', 'planar_frac_median': 0.001, 'curv_median': 0.0293}
+{'split': 'val', 'alias': 'Polar_057851', 'planar_frac_median': 0.001, 'curv_median': 0.0934}
+{'split': 'val', 'alias': 'Valleys_042016', 'planar_frac_median': 0.001, 'curv_median': 0.0927}
+{'split': 'val', 'alias': 'Volcanic_046700', 'planar_frac_median': 0.0, 'curv_median': 0.0574}

@@ -1,0 +1,5 @@
+band,pair_id,alias,pixel_m,route_px,hazard_px,hazard_share,oracle_route_px,oracle_hazard_px,passes,fails
+no hazard pixel,Craters_010245_r1792_c2560#18,Craters_010245,1.9957,291,0,0.0,293,0,strict (0 px) ≤10 px ≤20 px ≤30 px ≤10 % ≤20 % ≤50 %,
+1 to 10 hazard pixels,Craters_089104_r1024_c1280#04,Craters_089104,2.0059,308,3,0.00974025974025974,326,0,≤10 px ≤20 px ≤30 px ≤10 % ≤20 % ≤50 %,strict (0 px)
+11 to 30 hazard pixels,Dunes_020135_r8704_c1792#17,Dunes_020135,1.0094,315,17,0.05396825396825397,424,0,≤20 px ≤30 px ≤10 % ≤20 % ≤50 %,strict (0 px) ≤10 px
+more than 30 hazard pixels,Canyon Walls_074396_r8704_c1024#03,Canyon Walls_074396,1.0034,324,98,0.30246913580246915,462,0,≤50 %,strict (0 px) ≤10 px ≤20 px ≤30 px ≤10 % ≤20 %

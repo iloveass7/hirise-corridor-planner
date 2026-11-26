@@ -1,0 +1,257 @@
+\begin{thebibliography}{10}
+
+\bibitem{Rankin2023}
+A.~Rankin, T.~Del~Sesto, P.~Hwang, H.~Justice, M.~Maimone, V.~Verma, and
+  E.~Graser, ``{Perseverance} rapid traverse campaign,'' in {\em 2023 IEEE
+  Aerospace Conference}, pp.~1--16, 2023.
+
+\bibitem{Maimone2006}
+M.~Maimone, A.~Johnson, Y.~Cheng, R.~Willson, and L.~Matthies, ``Autonomous
+  navigation results from the {Mars Exploration Rover (MER)} mission,'' in {\em
+  Springer Tracts in Advanced Robotics}, pp.~3--13, Springer, 2006.
+
+\bibitem{NASAPerseverance}
+{NASA}, ``Perseverance rover components.''
+  \url{https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/}.
+\newblock Accessed November 2026.
+
+\bibitem{McEwen2007}
+A.~S. McEwen {\em et~al.}, ``{Mars Reconnaissance Orbiter's High Resolution
+  Imaging Science Experiment (HiRISE)},'' {\em Journal of Geophysical Research:
+  Planets}, vol.~112, no.~E5, p.~E05S02, 2007.
+
+\bibitem{Kirk2008}
+R.~L. Kirk, E.~Howington-Kraus, M.~R. Rosiek, {\em et~al.}, ``Ultrahigh
+  resolution topographic mapping of {Mars} with {MRO HiRISE} stereo images:
+  Meter-scale slopes of candidate {Phoenix} landing sites,'' {\em Journal of
+  Geophysical Research: Planets}, vol.~113, 2008.
+
+\bibitem{Golombek1997}
+M.~P. Golombek {\em et~al.}, ``Overview of the {Mars Pathfinder} mission and
+  assessment of landing site predictions,'' {\em Science}, vol.~278, no.~5344,
+  pp.~1743--1748, 1997.
+
+\bibitem{Arvidson2011MER}
+R.~E. Arvidson {\em et~al.}, ``{Opportunity Mars Rover Mission: Overview and
+  Selected Results from Purgatory Ripple to Traverses to Endeavour Crater},''
+  {\em Journal of Geophysical Research: Planets}, vol.~116, no.~E7, p.~E00F15,
+  2011.
+
+\bibitem{Ono2020}
+M.~Ono, B.~Rothrock, K.~Otsu, {\em et~al.}, ``{MAARS}: Machine learning-based
+  analytics for automated rover systems,'' in {\em 2020 IEEE Aerospace
+  Conference}, pp.~1--17, 2020.
+
+\bibitem{Rothrock2016SPOC}
+B.~Rothrock, R.~Kennedy, C.~Cunningham, J.~Papon, M.~Heverly, and M.~Ono,
+  ``{SPOC}: Deep learning-based terrain classification for {Mars} rover
+  missions,'' in {\em AIAA SPACE 2016}, 2016.
+
+\bibitem{Barrett2022NOAHH}
+A.~M. Barrett, M.~R. Balme, M.~Woods, S.~Karachalios, D.~Petrocelli,
+  L.~Joudrier, and E.~Sefton-Nash, ``{NOAH-H}, a deep-learning, terrain
+  classification system for {Mars}: Results for the {ExoMars} rover candidate
+  landing sites,'' {\em Icarus}, vol.~371, p.~114701, 2022.
+
+\bibitem{Ono2016Traversability}
+M.~Ono, B.~Rothrock, E.~Almeida, A.~Ansar, R.~Otero, A.~Huertas, and
+  M.~Heverly, ``Data-driven surface traversability analysis for {Mars} 2020
+  landing site selection,'' in {\em 2016 IEEE Aerospace Conference}, pp.~1--12,
+  2016.
+
+\bibitem{Dickson2024CTX}
+J.~L. Dickson, B.~L. Ehlmann, L.~Kerber, and C.~I. Fassett, ``The global
+  context camera ({CTX}) mosaic of {Mars}: A product of information-preserving
+  image data processing,'' {\em Earth and Space Science}, vol.~11, no.~7,
+  p.~e2024EA003555, 2024.
+
+\bibitem{Smith2001MOLA}
+D.~E. Smith {\em et~al.}, ``{Mars Orbiter Laser Altimeter}: Experiment summary
+  after the first year of global mapping of {Mars},'' {\em Journal of
+  Geophysical Research: Planets}, vol.~106, no.~E10, pp.~23689--23722, 2001.
+
+\bibitem{Sock2016Traversability}
+J.~Sock, J.~Kim, J.~Min, and K.~Kwak, ``Probabilistic traversability map
+  generation using {3D-LIDAR} and camera,'' in {\em 2016 IEEE International
+  Conference on Robotics and Automation (ICRA)}, pp.~5631--5637, 2016.
+
+\bibitem{Moore2023URA}
+C.~Moore, S.~Mitra, N.~Pillai, M.~Moore, S.~Mittal, C.~Bethel, and J.~Chen,
+  ``{URA*}: Uncertainty-aware path planning using image-based aerial-to-ground
+  traversability estimation for off-road environments,'' {\em arXiv preprint
+  arXiv:2309.08814}, 2023.
+
+\bibitem{Zhang2018DBCNNPlanetary}
+J.~Zhang, Y.~Xia, and G.~Shen, ``A novel learning-based global path planning
+  algorithm for planetary rovers,'' {\em arXiv preprint arXiv:1811.10437},
+  2018.
+
+\bibitem{Driver2023}
+T.~Driver, K.~Tomita, K.~Ho, and P.~Tsiotras, ``Deep monocular hazard detection
+  for safe small body landing,'' {\em arXiv preprint arXiv:2301.13254}, 2023.
+
+\bibitem{Chen2022DeepLabV3Plus}
+L.-C. Chen, G.~Papandreou, I.~Kokkinos, K.~Murphy, and A.~L. Yuille,
+  ``Encoder-decoder with atrous separable convolution for semantic image
+  segmentation ({DeepLabV3+}),'' in {\em European Conference on Computer Vision
+  (ECCV)}, pp.~833--851, 2018.
+
+\bibitem{Howard2019MobileNetV3}
+A.~Howard {\em et~al.}, ``Searching for {MobileNetV3},'' in {\em IEEE/CVF
+  International Conference on Computer Vision (ICCV)}, pp.~1314--1324, 2019.
+
+\bibitem{Chen2020SimCLR}
+T.~Chen, S.~Kornblith, M.~Norouzi, and G.~Hinton, ``A simple framework for
+  contrastive learning of visual representations,'' in {\em Proceedings of the
+  37th International Conference on Machine Learning (ICML)}, pp.~1597--1607,
+  2020.
+
+\bibitem{He2022MAE}
+K.~He, X.~Chen, S.~Xie, Y.~Li, P.~Doll{\'a}r, and R.~Girshick, ``Masked
+  autoencoders are scalable vision learners,'' in {\em IEEE/CVF Conference on
+  Computer Vision and Pattern Recognition (CVPR)}, pp.~16000--16009, 2022.
+
+\bibitem{Manas2021SSL4EO}
+O.~Manas, A.~Lacoste, X.~Giro-i Nieto, D.~Vazquez, and P.~Rodriguez, ``Seasonal
+  contrast: Unsupervised pre-training from uncurated remote sensing data,'' in
+  {\em IEEE/CVF International Conference on Computer Vision (ICCV)},
+  pp.~9414--9423, 2021.
+
+\bibitem{Purohit2026MOMO}
+M.~Purohit, B.~Gajera, I.~Mehta, B.~Tokas, J.~Adler, S.~Lu, S.~Dickenshied,
+  S.~Diniega, B.~Bue, U.~Rebbapragada, and H.~Kerner, ``{MOMO}: {Mars} orbital
+  model foundation model for {Mars} orbital applications,'' {\em arXiv preprint
+  arXiv:2604.02719}, 2026.
+
+\bibitem{Yang2024PIETRA}
+X.~Cai, J.~Queeney, T.~Xu, A.~Datar, C.~Pan, M.~Miller, A.~Flather, P.~R.
+  Osteen, N.~Roy, X.~Xiao, and J.~P. How, ``{PIETRA}: Physics-informed
+  evidential learning for traversing out-of-distribution terrain,'' {\em IEEE
+  Robotics and Automation Letters}, vol.~10, no.~3, pp.~2359--2366, 2025.
+
+\bibitem{Endo2023Probabilistic}
+M.~Endo, T.~Taniai, R.~Yonetani, and G.~Ishigami, ``Risk-aware path planning
+  via probabilistic fusion of traversability prediction for planetary rovers on
+  heterogeneous terrains,'' in {\em 2023 IEEE International Conference on
+  Robotics and Automation (ICRA)}, pp.~11852--11858, 2023.
+
+\bibitem{Endo2026}
+M.~Endo, T.~Taniai, and G.~Ishigami, ``Deep probabilistic traversability with
+  test-time adaptation for uncertainty-aware planetary rover navigation,'' {\em
+  Scientific Reports}, vol.~16, p.~9499, 2026.
+
+\bibitem{Achanta2012SLIC}
+R.~Achanta, A.~Shaji, K.~Smith, A.~Lucchi, P.~Fua, and S.~S{\"u}sstrunk,
+  ``{SLIC} superpixels compared to state-of-the-art superpixel methods,'' {\em
+  IEEE Transactions on Pattern Analysis and Machine Intelligence}, vol.~34,
+  no.~11, pp.~2274--2282, 2012.
+
+\bibitem{Zhao2024MarsMapNet}
+H.~Zhao, S.~Liu, X.~Tong, Q.~Du, L.~Bruzzone, K.~Du, J.~Zhang, and X.~Lu,
+  ``{MarsMapNet}: A novel superpixel-guided multiview feature fusion network
+  for efficient {Martian} landform mapping,'' {\em IEEE Transactions on
+  Geoscience and Remote Sensing}, vol.~62, pp.~1--16, 2024.
+
+\bibitem{Koh2026SuReNav}
+K.~Koh, M.~Jung, S.~S. Lee, and D.~Park, ``{SuReNav}: Superpixel graph-based
+  constraint relaxation for navigation in over-constrained environments,'' in
+  {\em 2026 IEEE International Conference on Robotics and Automation (ICRA)},
+  pp.~10577--10584, 2026.
+
+\bibitem{Kipf2017GCN}
+T.~N. Kipf and M.~Welling, ``Semi-supervised classification with graph
+  convolutional networks,'' in {\em International Conference on Learning
+  Representations (ICLR)}, 2017.
+
+\bibitem{Velickovic2018GAT}
+P.~Veli{\v c}kovi{\'c}, G.~Cucurull, A.~Casanova, A.~Romero, P.~Li{\`o}, and
+  Y.~Bengio, ``Graph attention networks,'' in {\em International Conference on
+  Learning Representations (ICLR)}, 2018.
+
+\bibitem{Han2022ViG}
+K.~Han, Y.~Wang, J.~Guo, Y.~Tang, and E.~Wu, ``Vision {GNN}: An image is worth
+  graph of nodes,'' in {\em Advances in Neural Information Processing Systems
+  (NeurIPS)}, vol.~35, pp.~8291--8303, 2022.
+
+\bibitem{Lee2025TRGPlanner}
+D.~Lee, I.~M.~A. Nahrendra, M.~Oh, B.~Yu, and H.~Myung, ``{TRG-Planner}:
+  Traversal risk graph-based path planning in unstructured environments for
+  safe and efficient navigation,'' {\em IEEE Robotics and Automation Letters},
+  vol.~10, no.~2, pp.~1736--1743, 2025.
+
+\bibitem{Dijkstra1959}
+E.~W. Dijkstra, ``A note on two problems in connexion with graphs,'' {\em
+  Numerische Mathematik}, vol.~1, no.~1, pp.~269--271, 1959.
+
+\bibitem{Hart1968Astar}
+P.~E. Hart, N.~J. Nilsson, and B.~Raphael, ``A formal basis for the heuristic
+  determination of minimum cost paths,'' {\em IEEE Transactions on Systems
+  Science and Cybernetics}, vol.~4, no.~2, pp.~100--107, 1968.
+
+\bibitem{Koenig2002DStar}
+S.~Koenig and M.~Likhachev, ``Improved fast replanning for robot navigation in
+  unknown terrain,'' in {\em IEEE International Conference on Robotics and
+  Automation (ICRA)}, vol.~1, pp.~968--975, 2002.
+
+\bibitem{Meshram2026HOPHY}
+P.~Meshram, C.~Adhivarahan, P.~Poddar, E.~T. Esfahani, C.~Wang, S.~Chowdhury,
+  and K.~Dantu, ``{HOPHY}: A hierarchical hypergraph representation for
+  off-road path and mission planning,'' {\em arXiv preprint arXiv:2609.20694},
+  2026.
+
+\bibitem{Ji2025NNPP}
+Y.~Ji, Y.~Liu, G.~Xie, B.~Ma, Z.~Xie, and B.~Cao, ``{NNPP}: A learning-based
+  heuristic model for accelerating optimal path planning on uneven terrain,''
+  {\em Robotics and Autonomous Systems}, vol.~193, p.~105084, 2025.
+
+\bibitem{Hu2022}
+R.~Hu and Y.~Zhang, ``Fast path planning for long-range planetary roving based
+  on a hierarchical framework and deep reinforcement learning,'' {\em
+  Aerospace}, vol.~9, no.~2, p.~101, 2022.
+
+\bibitem{Gal2016MCDropout}
+Y.~Gal and Z.~Ghahramani, ``Dropout as a {Bayesian} approximation: Representing
+  model uncertainty in deep learning,'' in {\em Proceedings of the 33rd
+  International Conference on Machine Learning (ICML)}, pp.~1050--1059, 2016.
+
+\bibitem{Sensoy2018EvidentialDL}
+M.~Sensoy, L.~Kaplan, and M.~Kandemir, ``Evidential deep learning to quantify
+  classification uncertainty,'' in {\em Advances in Neural Information
+  Processing Systems (NeurIPS)}, vol.~31, 2018.
+
+\bibitem{Lamarre2026}
+O.~Lamarre and J.~Kelly, ``Risk-averse traversal of graphs with stochastic and
+  correlated edge costs for safe global planetary mobility,'' {\em Autonomous
+  Robots}, vol.~50, no.~2, p.~15, 2026.
+
+\bibitem{Philion2020}
+J.~Philion, A.~Kar, and S.~Fidler, ``Learning to evaluate perception models
+  using planner-centric metrics,'' in {\em 2020 IEEE/CVF Conference on Computer
+  Vision and Pattern Recognition (CVPR)}, pp.~14052--14061, 2020.
+
+\bibitem{Chancan2025MarsPlanBench}
+M.~Chanc{\'a}n, A.~Banerjee, and G.~Nikolakopoulos, ``Planetary terrain
+  datasets and benchmarks for rover path planning,'' {\em arXiv preprint
+  arXiv:2512.21438}, 2025.
+
+\bibitem{Munoz2023}
+P.~Mu{\~n}oz, P.~Bellutta, and M.~D. R-Moreno, ``Proposing new path-planning
+  metrics for operating rovers on {Mars},'' {\em Scientific Reports}, vol.~13,
+  no.~1, p.~22256, 2023.
+
+\bibitem{Wagstaff2021}
+G.~Doran, S.~Lu, L.~Mandrake, and K.~Wagstaff, ``Mars orbital image ({HiRISE})
+  labeled data set version 3,'' 2019.
+
+\bibitem{Lin2017Focal}
+T.-Y. Lin, P.~Goyal, R.~Girshick, K.~He, and P.~Doll{\'a}r, ``Focal loss for
+  dense object detection,'' in {\em 2017 IEEE International Conference on
+  Computer Vision (ICCV)}, pp.~2999--3007, 2017.
+
+\bibitem{Wang2022UNetFormer}
+L.~Wang, R.~Li, C.~Zhang, S.~Fang, C.~Duan, X.~Meng, and P.~M. Atkinson,
+  ``{UNetFormer}: A {UNet}-like transformer for efficient semantic segmentation
+  of remote sensing urban scene imagery,'' {\em ISPRS Journal of Photogrammetry
+  and Remote Sensing}, vol.~190, pp.~196--214, 2022.
+
+\end{thebibliography}

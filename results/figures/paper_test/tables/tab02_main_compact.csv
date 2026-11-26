@@ -1,0 +1,6 @@
+method,n_pairs,found_rate,success,length_ratio_median,path_len_median_m
+oracle (true map),194820,1.0,"0.716 [0.548, 0.866]",1.0,420.2560209705091
+full-map pixel search,194820,1.0,"0.331 [0.175, 0.461]",0.8880178553102165,364.1751594099519
+ours: superpixel corridor,194820,1.0,"0.329 [0.174, 0.460]",0.8923028677992441,365.800381205661
+uniform-grid corridor,194820,1.0,"0.329 [0.175, 0.460]",0.8929749515789251,366.01776019083
+straight line,194820,1.0,"0.274 [0.134, 0.398]",,

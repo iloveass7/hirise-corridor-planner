@@ -1,0 +1,71 @@
+02:38:04 [INFO] evaluate_dem_v2 — GNN gnn_v3_s42.pt: epoch=83 val_AUC=0.9180900838658376 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnn_v3_s123.pt: epoch=83 val_AUC=0.9193153602196511 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnn_v3_s7.pt: epoch=73 val_AUC=0.9185672326321783 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN mlp_v3_s42.pt: epoch=8 val_AUC=0.9195176390277707 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN mlp_v3_s123.pt: epoch=41 val_AUC=0.9203720414349539 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN mlp_v3_s7.pt: epoch=11 val_AUC=0.9191851684987968 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnres_v3_s42.pt: epoch=3 val_AUC=0.9188431591040904 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnres_v3_s123.pt: epoch=1 val_AUC=0.9192342290680224 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnres_v3_s7.pt: epoch=73 val_AUC=0.9187679758223114 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnas_v3_s42.pt: epoch=23 val_AUC=0.918310096394314 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnas_v3_s123.pt: epoch=86 val_AUC=0.9214268872926842 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnas_v3_s7.pt: epoch=62 val_AUC=0.9203626669384842 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnase_v3_s42.pt: epoch=97 val_AUC=0.9194653917445639 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnase_v3_s123.pt: epoch=47 val_AUC=0.9196977825574231 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnase_v3_s7.pt: epoch=58 val_AUC=0.9190306919923651 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnases_v3_s42.pt: epoch=2 val_AUC=0.917838545754058 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnases_v3_s123.pt: epoch=1 val_AUC=0.9187632315802481 graph_dir=data/processed/graphs_physical_v3
+02:38:05 [INFO] evaluate_dem_v2 — GNN gnnases_v3_s7.pt: epoch=7 val_AUC=0.9176927787620629 graph_dir=data/processed/graphs_physical_v3
+baseline       auroc  0.9208 [0.8234, 0.9798]
+baseline       prauc  0.8367 [0.4907, 0.9467]
+baseline       mae    0.2673 [0.2285, 0.3276]
+baseline       brier  0.1536 [0.1088, 0.1963]
+gnn_v3#0       auroc  0.9181 [0.8135, 0.9801]
+gnn_v3#0       prauc  0.8328 [0.4825, 0.9502]
+gnn_v3#0       mae    0.1401 [0.0692, 0.1969]
+gnn_v3#0       brier  0.0981 [0.0325, 0.1546]
+mlp_v3#0       auroc  0.9195 [0.8189, 0.9804]
+mlp_v3#0       prauc  0.8348 [0.4894, 0.9500]
+mlp_v3#0       mae    0.1386 [0.0694, 0.1930]
+mlp_v3#0       brier  0.0950 [0.0331, 0.1460]
+gnnres_v3#0    auroc  0.9188 [0.8181, 0.9793]
+gnnres_v3#0    prauc  0.8350 [0.4922, 0.9487]
+gnnres_v3#0    mae    0.1431 [0.0749, 0.1932]
+gnnres_v3#0    brier  0.0973 [0.0345, 0.1507]
+gnnas_v3#0     auroc  0.9183 [0.8168, 0.9819]
+gnnas_v3#0     prauc  0.8262 [0.4872, 0.9509]
+gnnas_v3#0     mae    0.1451 [0.0719, 0.2026]
+gnnas_v3#0     brier  0.1005 [0.0336, 0.1592]
+gnnase_v3#0    auroc  0.9195 [0.8144, 0.9831]
+gnnase_v3#0    prauc  0.8307 [0.4771, 0.9553]
+gnnase_v3#0    mae    0.1421 [0.0685, 0.2021]
+gnnase_v3#0    brier  0.0988 [0.0316, 0.1588]
+gnnases_v3#0   auroc  0.9178 [0.8186, 0.9801]
+gnnases_v3#0   prauc  0.8278 [0.5008, 0.9465]
+gnnases_v3#0   mae    0.1460 [0.0802, 0.1964]
+gnnases_v3#0   brier  0.0976 [0.0374, 0.1477]
+gnn_v3 auroc: 0.9187 ± 0.0006 (baseline 0.9208; delta -0.0021 ± 0.0006)
+gnn_v3 prauc: 0.8335 ± 0.0007 (baseline 0.8367; delta -0.0031 ± 0.0007)
+gnn_v3 mae: 0.1413 ± 0.0032 (baseline 0.2673; delta -0.1260 ± 0.0032)
+gnn_v3 brier: 0.0986 ± 0.0028 (baseline 0.1536; delta -0.0550 ± 0.0028)
+mlp_v3 auroc: 0.9197 ± 0.0006 (baseline 0.9208; delta -0.0011 ± 0.0006)
+mlp_v3 prauc: 0.8356 ± 0.0015 (baseline 0.8367; delta -0.0011 ± 0.0015)
+mlp_v3 mae: 0.1393 ± 0.0006 (baseline 0.2673; delta -0.1280 ± 0.0006)
+mlp_v3 brier: 0.0953 ± 0.0006 (baseline 0.1536; delta -0.0583 ± 0.0006)
+gnnres_v3 auroc: 0.9189 ± 0.0003 (baseline 0.9208; delta -0.0019 ± 0.0003)
+gnnres_v3 prauc: 0.8346 ± 0.0006 (baseline 0.8367; delta -0.0020 ± 0.0006)
+gnnres_v3 mae: 0.1425 ± 0.0023 (baseline 0.2673; delta -0.1248 ± 0.0023)
+gnnres_v3 brier: 0.0968 ± 0.0038 (baseline 0.1536; delta -0.0567 ± 0.0038)
+gnnas_v3 auroc: 0.9200 ± 0.0016 (baseline 0.9208; delta -0.0008 ± 0.0016)
+gnnas_v3 prauc: 0.8319 ± 0.0058 (baseline 0.8367; delta -0.0048 ± 0.0058)
+gnnas_v3 mae: 0.1422 ± 0.0026 (baseline 0.2673; delta -0.1251 ± 0.0026)
+gnnas_v3 brier: 0.0980 ± 0.0024 (baseline 0.1536; delta -0.0556 ± 0.0024)
+gnnase_v3 auroc: 0.9194 ± 0.0003 (baseline 0.9208; delta -0.0014 ± 0.0003)
+gnnase_v3 prauc: 0.8304 ± 0.0004 (baseline 0.8367; delta -0.0062 ± 0.0004)
+gnnase_v3 mae: 0.1431 ± 0.0021 (baseline 0.2673; delta -0.1241 ± 0.0021)
+gnnase_v3 brier: 0.0996 ± 0.0018 (baseline 0.1536; delta -0.0540 ± 0.0018)
+gnnases_v3 auroc: 0.9181 ± 0.0006 (baseline 0.9208; delta -0.0027 ± 0.0006)
+gnnases_v3 prauc: 0.8298 ± 0.0017 (baseline 0.8367; delta -0.0069 ± 0.0017)
+gnnases_v3 mae: 0.1491 ± 0.0030 (baseline 0.2673; delta -0.1182 ± 0.0030)
+gnnases_v3 brier: 0.0969 ± 0.0007 (baseline 0.1536; delta -0.0567 ± 0.0007)
+735447 nodes, prevalence 0.2572, 7 locations, 4.9 min

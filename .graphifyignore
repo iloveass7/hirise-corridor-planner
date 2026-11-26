@@ -1,0 +1,7 @@
+# Large/non-code folders excluded from the graphify knowledge graph
+data/
+checkpoints/
+results/
+_archive/
+graphify-out/
+.superpowers/

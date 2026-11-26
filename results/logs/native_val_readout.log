@@ -1,0 +1,23 @@
+----- [2026-11-21 23:59:04] readout: conda run --no-capture-output -n research python scripts/pipeline_readout.py --runs A=results/tables/fp_val_ad_s0p5_base,native=results/tables/fp_val_native_ad_s0p5_base --reference A --graph_stats A=data/processed/graphs_A_ad_s0p5/graph_stats_val_combined.csv,native=data/processed/graphs_N_ad_s0p5/graph_stats_val_combined.csv --timing A=results/tables/fp_timing_val_ad_s0p5_base_lean_timing.json,native=results/tables/fp_timing_val_native_ad_s0p5_base_timing.json --split val --drop_locations Canyon Walls_059382 --n_boot 2000 --boot_seed 0 --out_prefix results/tables/fp_readout_val_native_vs_A
+         run      key            scope     n  found S_pool [ci]          S_locm dS_pool [ci]
+           A   oracle              all 76400 1.000 0.715 [0.512,0.931] 0.771 0.000 [0.000,0.000]
+           A       px              all 76400 1.000 0.398 [0.205,0.659] 0.473 0.000 [0.000,0.000]
+           A    sp_k1              all 76400 1.000 0.397 [0.205,0.656] 0.471 0.000 [0.000,0.000]
+           A  grid_k1              all 76400 1.000 0.397 [0.205,0.656] 0.471 0.000 [0.000,0.000]
+      native   oracle              all 76400 1.000 0.715 [0.512,0.931] 0.771 0.000 [0.000,0.000]
+      native       px              all 76400 1.000 0.420 [0.223,0.681] 0.494 0.022 [0.012,0.029]
+      native    sp_k1              all 76400 1.000 0.418 [0.222,0.679] 0.492 0.022 [0.012,0.028]
+      native  grid_k1              all 76400 1.000 0.418 [0.222,0.679] 0.492 0.021 [0.011,0.028]
+           A   oracle  without_dropped 63140 1.000 0.818 [0.684,0.967] 0.861 0.000 [0.000,0.000]
+           A       px  without_dropped 63140 1.000 0.481 [0.297,0.714] 0.551 0.000 [0.000,0.000]
+           A    sp_k1  without_dropped 63140 1.000 0.479 [0.296,0.712] 0.549 0.000 [0.000,0.000]
+           A  grid_k1  without_dropped 63140 1.000 0.479 [0.296,0.711] 0.549 0.000 [0.000,0.000]
+      native   oracle  without_dropped 63140 1.000 0.818 [0.684,0.967] 0.861 0.000 [0.000,0.000]
+      native       px  without_dropped 63140 1.000 0.507 [0.327,0.736] 0.575 0.026 [0.020,0.030]
+      native    sp_k1  without_dropped 63140 1.000 0.505 [0.324,0.735] 0.573 0.026 [0.021,0.029]
+      native  grid_k1  without_dropped 63140 1.000 0.505 [0.324,0.734] 0.573 0.026 [0.021,0.029]
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_native_vs_A_summary.csv
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_native_vs_A_per_location.csv
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_native_vs_A_cost.csv
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_native_vs_A_readout.json
+----- [2026-11-21 23:59:22] readout: exit 0

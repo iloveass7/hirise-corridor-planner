@@ -1,0 +1,84 @@
+{
+  "args": {
+    "graph_dir": "data/processed/graphs_physical_v3",
+    "split": "val",
+    "gnn_ckpts": [
+      "checkpoints/gnn_v3_s42.pt",
+      "checkpoints/gnn_v3_s123.pt",
+      "checkpoints/gnn_v3_s7.pt"
+    ],
+    "mc_ckpt": "checkpoints/gnn_v3_s42.pt",
+    "mc_passes": 10,
+    "mc_seed": 0,
+    "n_bins": 15,
+    "out_prefix": "results/tables/phase3_val_uncertainty_gnn_v3",
+    "fig_prefix": "results/figures/phase3_val_uncertainty_gnn_v3",
+    "overwrite": false
+  },
+  "temperatures": {
+    "baseline": {
+      "full": 0.3775930438792211,
+      "loo": {
+        "Canyon Walls_059382": 0.3062554006044439,
+        "Craters_017719": 0.3844406894375155,
+        "Dunes_022534": 0.3983003241440624,
+        "Gullies_012459": 0.35897270637296197,
+        "Polar_057851": 0.39924835986360135,
+        "Valleys_042016": 0.4051230304251204,
+        "Volcanic_046700": 0.3849009704552624
+      }
+    },
+    "ensemble": {
+      "full": 1.3171479018332175,
+      "loo": {
+        "Canyon Walls_059382": 1.235148845315102,
+        "Craters_017719": 1.348125191990456,
+        "Dunes_022534": 1.4041761651048708,
+        "Gullies_012459": 1.1650964642581183,
+        "Polar_057851": 1.3565639039075255,
+        "Valleys_042016": 1.3647891202893148,
+        "Volcanic_046700": 1.332042866727655
+      }
+    },
+    "mc": {
+      "full": 1.325940181477883,
+      "loo": {
+        "Canyon Walls_059382": 1.2470314090002035,
+        "Craters_017719": 1.3694821055232846,
+        "Dunes_022534": 1.411839762253413,
+        "Gullies_012459": 1.1641257219425845,
+        "Polar_057851": 1.3642302051990474,
+        "Valleys_042016": 1.3725781889856494,
+        "Volcanic_046700": 1.3406864937412895
+      }
+    }
+  },
+  "uncertainty_scale_val": {
+    "ensemble_std_p99": 0.08119182967163324,
+    "mc_std_p99": 0.06362018256038546
+  },
+  "per_location_unc_vs_auroc": {
+    "ensemble": {
+      "spearman_rho": -0.642857142857143,
+      "p": 0.11939237342741109,
+      "n_locations": 7
+    },
+    "mc": {
+      "spearman_rho": -0.642857142857143,
+      "p": 0.11939237342741109,
+      "n_locations": 7
+    }
+  },
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_nodes": 735447,
+  "runtime_s": 151.7,
+  "code": "uncommitted working tree"
+}

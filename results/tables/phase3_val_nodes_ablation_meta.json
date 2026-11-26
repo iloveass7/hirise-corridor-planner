@@ -1,0 +1,33 @@
+{
+  "args": {
+    "graph_dir": "data/processed/graphs_physical_v3",
+    "split": "val",
+    "models": [
+      "gnn_v3=checkpoints/gnn_v3_s42.pt,checkpoints/gnn_v3_s123.pt,checkpoints/gnn_v3_s7.pt",
+      "mlp_v3=checkpoints/mlp_v3_s42.pt,checkpoints/mlp_v3_s123.pt,checkpoints/mlp_v3_s7.pt",
+      "gnnres_v3=checkpoints/gnnres_v3_s42.pt,checkpoints/gnnres_v3_s123.pt,checkpoints/gnnres_v3_s7.pt",
+      "gnnas_v3=checkpoints/gnnas_v3_s42.pt,checkpoints/gnnas_v3_s123.pt,checkpoints/gnnas_v3_s7.pt",
+      "gnnase_v3=checkpoints/gnnase_v3_s42.pt,checkpoints/gnnase_v3_s123.pt,checkpoints/gnnase_v3_s7.pt",
+      "gnnases_v3=checkpoints/gnnases_v3_s42.pt,checkpoints/gnnases_v3_s123.pt,checkpoints/gnnases_v3_s7.pt"
+    ],
+    "n_boot": 2000,
+    "boot_seed": 0,
+    "n_bins": 4096,
+    "out_prefix": "results/tables/phase3_val_nodes_ablation",
+    "overwrite": false
+  },
+  "hazard_rule": "physical_v3",
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_nodes": 735447,
+  "prevalence": 0.2571878055114781,
+  "runtime_s": 294.5,
+  "code": "uncommitted working tree"
+}

@@ -1,0 +1,125 @@
+04:35:41 [INFO] train_gnn — ============================================================
+04:35:41 [INFO] train_gnn — Stage 6 — Physics-Aware GATv2 + FFN Training
+04:35:41 [INFO] train_gnn — ============================================================
+04:35:41 [INFO] train_gnn — Device: cuda
+04:35:41 [INFO] train_gnn — Seed: 7
+04:35:41 [INFO] train_gnn — cudnn: deterministic=False benchmark=False
+04:35:41 [INFO] train_gnn — Graph dir: data/processed/graphs_physical_v3 | run_name: mlp_v3_s7
+04:35:41 [INFO] train_gnn — Model type=mlp residual_output=False edge_features=False | loss_mode=bce_binary
+04:35:41 [INFO] train_gnn — Excluded 2730 train graphs from locations ['Canyon Walls_036307', 'Canyon Walls_067718', 'Volcanic_006712']
+04:36:16 [INFO] train_gnn — Loaded 16345 graphs from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3\train
+04:36:16 [INFO] train_gnn — Excluded 0 val graphs from locations ['Canyon Walls_036307', 'Canyon Walls_067718', 'Volcanic_006712']
+04:36:24 [INFO] train_gnn — Loaded 3820 graphs from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3\val
+04:36:24 [INFO] train_gnn — Hazard rule of node labels: physical_v3
+04:36:24 [INFO] train_gnn — Train graphs: 16345 | Nodes: min=100, max=901, mean=204
+04:36:25 [INFO] train_gnn — Model parameters: 146081 (146.08 K)
+04:36:25 [INFO] train_gnn — Starting training: 100 epochs, batch_size=4, lr=1.0e-03
+04:36:25 [INFO] train_gnn — Freezing EdgeAffinityMLP and locking graph topology (Stage 2: Freeze).
+04:37:01 [INFO] train_gnn — Epoch   1/100 | Train: Loss=0.2564 MAE=0.2970 | Val: Loss=0.3177 MAE=0.2982 AUC=0.9149 | pred[0.001–0.995] \u03c3=0.3441 | CosSim L1/L2: 0.985/0.999
+04:37:01 [INFO] train_gnn —   \u2713 Best model saved (val_MAE=0.9149)
+04:37:38 [INFO] train_gnn — Epoch   2/100 | Train: Loss=0.2354 MAE=0.2933 | Val: Loss=0.3219 MAE=0.2999 AUC=0.9122 | pred[0.000–0.992] \u03c3=0.3385 | CosSim L1/L2: 0.989/1.000
+04:38:14 [INFO] train_gnn — Epoch   3/100 | Train: Loss=0.2310 MAE=0.2923 | Val: Loss=0.3329 MAE=0.2882 AUC=0.9156 | pred[0.000–0.996] \u03c3=0.3626 | CosSim L1/L2: 0.993/1.000
+04:38:14 [INFO] train_gnn —   \u2713 Best model saved (val_MAE=0.9156)
+04:38:51 [INFO] train_gnn — Epoch   4/100 | Train: Loss=0.2311 MAE=0.2922 | Val: Loss=0.3436 MAE=0.3255 AUC=0.9104 | pred[0.000–0.998] \u03c3=0.3413 | CosSim L1/L2: 0.994/1.000
+04:39:28 [INFO] train_gnn — Epoch   5/100 | Train: Loss=0.2288 MAE=0.2912 | Val: Loss=0.3391 MAE=0.2883 AUC=0.9131 | pred[0.000–0.999] \u03c3=0.3653 | CosSim L1/L2: 0.995/1.000
+04:40:04 [INFO] train_gnn — Epoch   6/100 | Train: Loss=0.2283 MAE=0.2916 | Val: Loss=0.3258 MAE=0.3170 AUC=0.9184 | pred[0.000–0.998] \u03c3=0.3482 | CosSim L1/L2: 0.997/1.000
+04:40:04 [INFO] train_gnn —   \u2713 Best model saved (val_MAE=0.9184)
+04:40:41 [INFO] train_gnn — Epoch   7/100 | Train: Loss=0.2280 MAE=0.2909 | Val: Loss=0.3651 MAE=0.2620 AUC=0.9177 | pred[0.000–0.999] \u03c3=0.3869 | CosSim L1/L2: 0.996/1.000
+04:41:17 [INFO] train_gnn — Epoch   8/100 | Train: Loss=0.2286 MAE=0.2910 | Val: Loss=0.3327 MAE=0.3081 AUC=0.9167 | pred[0.000–0.999] \u03c3=0.3582 | CosSim L1/L2: 0.998/1.000
+04:41:54 [INFO] train_gnn — Epoch   9/100 | Train: Loss=0.2283 MAE=0.2903 | Val: Loss=0.3406 MAE=0.3244 AUC=0.9155 | pred[0.000–0.998] \u03c3=0.3467 | CosSim L1/L2: 0.997/1.000
+04:42:30 [INFO] train_gnn — Epoch  10/100 | Train: Loss=0.2285 MAE=0.2916 | Val: Loss=0.3377 MAE=0.2906 AUC=0.9144 | pred[0.000–0.998] \u03c3=0.3648 | CosSim L1/L2: 0.996/1.000
+04:43:07 [INFO] train_gnn — Epoch  11/100 | Train: Loss=0.2278 MAE=0.2908 | Val: Loss=0.3329 MAE=0.3345 AUC=0.9192 | pred[0.000–0.998] \u03c3=0.3385 | CosSim L1/L2: 0.998/1.000
+04:43:07 [INFO] train_gnn —   \u2713 Best model saved (val_MAE=0.9192)
+04:43:43 [INFO] train_gnn — Epoch  12/100 | Train: Loss=0.2278 MAE=0.2902 | Val: Loss=0.3260 MAE=0.3183 AUC=0.9152 | pred[0.000–0.998] \u03c3=0.3420 | CosSim L1/L2: 0.998/1.000
+04:44:20 [INFO] train_gnn — Epoch  13/100 | Train: Loss=0.2283 MAE=0.2904 | Val: Loss=0.3343 MAE=0.2873 AUC=0.9151 | pred[0.000–0.998] \u03c3=0.3637 | CosSim L1/L2: 0.997/1.000
+04:44:56 [INFO] train_gnn — Epoch  14/100 | Train: Loss=0.2272 MAE=0.2900 | Val: Loss=0.3233 MAE=0.3067 AUC=0.9141 | pred[0.000–0.996] \u03c3=0.3412 | CosSim L1/L2: 0.998/1.000
+04:45:33 [INFO] train_gnn — Epoch  15/100 | Train: Loss=0.2279 MAE=0.2898 | Val: Loss=0.3322 MAE=0.3016 AUC=0.9148 | pred[0.000–0.998] \u03c3=0.3568 | CosSim L1/L2: 0.998/1.000
+04:46:09 [INFO] train_gnn — Epoch  16/100 | Train: Loss=0.2279 MAE=0.2900 | Val: Loss=0.3215 MAE=0.2963 AUC=0.9142 | pred[0.001–0.997] \u03c3=0.3480 | CosSim L1/L2: 0.998/1.000
+04:46:46 [INFO] train_gnn — Epoch  17/100 | Train: Loss=0.2282 MAE=0.2902 | Val: Loss=0.3254 MAE=0.3075 AUC=0.9146 | pred[0.000–0.998] \u03c3=0.3479 | CosSim L1/L2: 0.998/1.000
+04:47:22 [INFO] train_gnn — Epoch  18/100 | Train: Loss=0.2278 MAE=0.2901 | Val: Loss=0.3635 MAE=0.2716 AUC=0.9152 | pred[0.000–0.999] \u03c3=0.3855 | CosSim L1/L2: 0.996/1.000
+04:47:58 [INFO] train_gnn — Epoch  19/100 | Train: Loss=0.2280 MAE=0.2904 | Val: Loss=0.3372 MAE=0.3286 AUC=0.9161 | pred[0.000–0.998] \u03c3=0.3413 | CosSim L1/L2: 0.998/1.000
+04:48:35 [INFO] train_gnn — Epoch  20/100 | Train: Loss=0.2284 MAE=0.2899 | Val: Loss=0.3439 MAE=0.3028 AUC=0.9159 | pred[0.000–0.999] \u03c3=0.3686 | CosSim L1/L2: 0.998/1.000
+04:49:12 [INFO] train_gnn — Epoch  21/100 | Train: Loss=0.2274 MAE=0.2902 | Val: Loss=0.3426 MAE=0.3004 AUC=0.9134 | pred[0.000–0.999] \u03c3=0.3641 | CosSim L1/L2: 0.998/1.000
+04:49:48 [INFO] train_gnn — Epoch  22/100 | Train: Loss=0.2278 MAE=0.2905 | Val: Loss=0.3239 MAE=0.3066 AUC=0.9150 | pred[0.000–0.996] \u03c3=0.3457 | CosSim L1/L2: 0.997/1.000
+04:50:25 [INFO] train_gnn — Epoch  23/100 | Train: Loss=0.2273 MAE=0.2900 | Val: Loss=0.3301 MAE=0.2980 AUC=0.9156 | pred[0.000–0.998] \u03c3=0.3602 | CosSim L1/L2: 0.999/1.000
+04:51:02 [INFO] train_gnn — Epoch  24/100 | Train: Loss=0.2281 MAE=0.2901 | Val: Loss=0.3547 MAE=0.3056 AUC=0.9144 | pred[0.000–0.999] \u03c3=0.3709 | CosSim L1/L2: 0.998/1.000
+04:51:38 [INFO] train_gnn — Epoch  25/100 | Train: Loss=0.2271 MAE=0.2900 | Val: Loss=0.3321 MAE=0.3086 AUC=0.9148 | pred[0.000–0.998] \u03c3=0.3514 | CosSim L1/L2: 0.998/1.000
+04:52:15 [INFO] train_gnn — Epoch  26/100 | Train: Loss=0.2284 MAE=0.2901 | Val: Loss=0.3376 MAE=0.2967 AUC=0.9144 | pred[0.000–0.999] \u03c3=0.3645 | CosSim L1/L2: 0.999/1.000
+04:52:51 [INFO] train_gnn — Epoch  27/100 | Train: Loss=0.2270 MAE=0.2895 | Val: Loss=0.3293 MAE=0.2821 AUC=0.9149 | pred[0.000–0.998] \u03c3=0.3594 | CosSim L1/L2: 0.998/1.000
+04:53:28 [INFO] train_gnn — Epoch  28/100 | Train: Loss=0.2275 MAE=0.2903 | Val: Loss=0.3457 MAE=0.3031 AUC=0.9142 | pred[0.000–0.999] \u03c3=0.3675 | CosSim L1/L2: 0.998/1.000
+04:54:05 [INFO] train_gnn — Epoch  29/100 | Train: Loss=0.2292 MAE=0.2902 | Val: Loss=0.3249 MAE=0.3194 AUC=0.9151 | pred[0.000–0.998] \u03c3=0.3403 | CosSim L1/L2: 0.996/1.000
+04:54:42 [INFO] train_gnn — Epoch  30/100 | Train: Loss=0.2276 MAE=0.2902 | Val: Loss=0.3410 MAE=0.3112 AUC=0.9156 | pred[0.000–0.999] \u03c3=0.3590 | CosSim L1/L2: 0.997/1.000
+04:55:18 [INFO] train_gnn — Epoch  31/100 | Train: Loss=0.2282 MAE=0.2903 | Val: Loss=0.3374 MAE=0.3036 AUC=0.9154 | pred[0.000–0.999] \u03c3=0.3639 | CosSim L1/L2: 0.996/1.000
+04:55:54 [INFO] train_gnn — Epoch  32/100 | Train: Loss=0.2271 MAE=0.2897 | Val: Loss=0.3399 MAE=0.2890 AUC=0.9137 | pred[0.000–0.998] \u03c3=0.3660 | CosSim L1/L2: 0.998/1.000
+04:56:31 [INFO] train_gnn — Epoch  33/100 | Train: Loss=0.2284 MAE=0.2904 | Val: Loss=0.3429 MAE=0.3290 AUC=0.9150 | pred[0.000–0.998] \u03c3=0.3423 | CosSim L1/L2: 0.998/1.000
+04:57:07 [INFO] train_gnn — Epoch  34/100 | Train: Loss=0.2280 MAE=0.2902 | Val: Loss=0.3723 MAE=0.2644 AUC=0.9148 | pred[0.000–0.999] \u03c3=0.3874 | CosSim L1/L2: 0.996/1.000
+04:57:44 [INFO] train_gnn — Epoch  35/100 | Train: Loss=0.2283 MAE=0.2903 | Val: Loss=0.3343 MAE=0.3303 AUC=0.9139 | pred[0.000–0.996] \u03c3=0.3311 | CosSim L1/L2: 0.998/1.000
+04:58:20 [INFO] train_gnn — Epoch  36/100 | Train: Loss=0.2285 MAE=0.2904 | Val: Loss=0.3514 MAE=0.2930 AUC=0.9147 | pred[0.000–0.999] \u03c3=0.3764 | CosSim L1/L2: 0.999/1.000
+04:58:57 [INFO] train_gnn — Epoch  37/100 | Train: Loss=0.2269 MAE=0.2894 | Val: Loss=0.3341 MAE=0.3203 AUC=0.9133 | pred[0.000–0.998] \u03c3=0.3427 | CosSim L1/L2: 0.998/1.000
+04:59:33 [INFO] train_gnn — Epoch  38/100 | Train: Loss=0.2278 MAE=0.2905 | Val: Loss=0.3291 MAE=0.2932 AUC=0.9148 | pred[0.000–0.997] \u03c3=0.3577 | CosSim L1/L2: 0.998/1.000
+05:00:09 [INFO] train_gnn — Epoch  39/100 | Train: Loss=0.2285 MAE=0.2904 | Val: Loss=0.3438 MAE=0.2964 AUC=0.9159 | pred[0.000–0.999] \u03c3=0.3715 | CosSim L1/L2: 0.996/1.000
+05:00:45 [INFO] train_gnn — Epoch  40/100 | Train: Loss=0.2283 MAE=0.2893 | Val: Loss=0.3250 MAE=0.3028 AUC=0.9144 | pred[0.000–0.998] \u03c3=0.3497 | CosSim L1/L2: 0.998/1.000
+05:01:22 [INFO] train_gnn — Epoch  41/100 | Train: Loss=0.2283 MAE=0.2901 | Val: Loss=0.3196 MAE=0.3192 AUC=0.9152 | pred[0.000–0.995] \u03c3=0.3308 | CosSim L1/L2: 0.997/1.000
+05:01:58 [INFO] train_gnn — Epoch  42/100 | Train: Loss=0.2275 MAE=0.2908 | Val: Loss=0.3334 MAE=0.3231 AUC=0.9157 | pred[0.000–0.997] \u03c3=0.3430 | CosSim L1/L2: 0.997/1.000
+05:02:35 [INFO] train_gnn — Epoch  43/100 | Train: Loss=0.2273 MAE=0.2891 | Val: Loss=0.3299 MAE=0.2904 AUC=0.9158 | pred[0.000–0.998] \u03c3=0.3613 | CosSim L1/L2: 0.997/1.000
+05:03:12 [INFO] train_gnn — Epoch  44/100 | Train: Loss=0.2272 MAE=0.2895 | Val: Loss=0.3281 MAE=0.2982 AUC=0.9151 | pred[0.000–0.998] \u03c3=0.3564 | CosSim L1/L2: 0.997/1.000
+05:03:48 [INFO] train_gnn — Epoch  45/100 | Train: Loss=0.2279 MAE=0.2898 | Val: Loss=0.3240 MAE=0.3069 AUC=0.9142 | pred[0.000–0.997] \u03c3=0.3435 | CosSim L1/L2: 0.998/1.000
+05:04:25 [INFO] train_gnn — Epoch  46/100 | Train: Loss=0.2288 MAE=0.2902 | Val: Loss=0.3328 MAE=0.2886 AUC=0.9133 | pred[0.000–0.997] \u03c3=0.3590 | CosSim L1/L2: 0.995/1.000
+05:05:01 [INFO] train_gnn — Epoch  47/100 | Train: Loss=0.2277 MAE=0.2907 | Val: Loss=0.3381 MAE=0.3012 AUC=0.9131 | pred[0.000–0.999] \u03c3=0.3595 | CosSim L1/L2: 0.997/1.000
+05:05:38 [INFO] train_gnn — Epoch  48/100 | Train: Loss=0.2272 MAE=0.2900 | Val: Loss=0.3483 MAE=0.2831 AUC=0.9162 | pred[0.000–0.999] \u03c3=0.3790 | CosSim L1/L2: 0.997/1.000
+05:06:14 [INFO] train_gnn — Epoch  49/100 | Train: Loss=0.2272 MAE=0.2908 | Val: Loss=0.3643 MAE=0.2766 AUC=0.9138 | pred[0.000–0.999] \u03c3=0.3843 | CosSim L1/L2: 0.998/1.000
+05:06:51 [INFO] train_gnn — Epoch  50/100 | Train: Loss=0.2271 MAE=0.2902 | Val: Loss=0.3621 MAE=0.3505 AUC=0.9147 | pred[0.000–0.998] \u03c3=0.3255 | CosSim L1/L2: 0.999/1.000
+05:07:26 [INFO] train_gnn — Epoch  51/100 | Train: Loss=0.2279 MAE=0.2899 | Val: Loss=0.3406 MAE=0.3141 AUC=0.9142 | pred[0.000–0.999] \u03c3=0.3562 | CosSim L1/L2: 0.997/1.000
+05:08:04 [INFO] train_gnn — Epoch  52/100 | Train: Loss=0.2282 MAE=0.2901 | Val: Loss=0.3211 MAE=0.2914 AUC=0.9156 | pred[0.001–0.997] \u03c3=0.3510 | CosSim L1/L2: 0.997/1.000
+05:08:40 [INFO] train_gnn — Epoch  53/100 | Train: Loss=0.2275 MAE=0.2898 | Val: Loss=0.3311 MAE=0.3056 AUC=0.9146 | pred[0.000–0.999] \u03c3=0.3519 | CosSim L1/L2: 0.998/1.000
+05:09:17 [INFO] train_gnn — Epoch  54/100 | Train: Loss=0.2276 MAE=0.2899 | Val: Loss=0.3661 MAE=0.2795 AUC=0.9141 | pred[0.000–0.999] \u03c3=0.3863 | CosSim L1/L2: 0.995/1.000
+05:09:53 [INFO] train_gnn — Epoch  55/100 | Train: Loss=0.2281 MAE=0.2903 | Val: Loss=0.3314 MAE=0.2876 AUC=0.9142 | pred[0.000–0.997] \u03c3=0.3592 | CosSim L1/L2: 0.997/1.000
+05:10:30 [INFO] train_gnn — Epoch  56/100 | Train: Loss=0.2282 MAE=0.2902 | Val: Loss=0.3352 MAE=0.3377 AUC=0.9142 | pred[0.000–0.996] \u03c3=0.3236 | CosSim L1/L2: 0.997/1.000
+05:11:06 [INFO] train_gnn — Epoch  57/100 | Train: Loss=0.2270 MAE=0.2902 | Val: Loss=0.3319 MAE=0.3138 AUC=0.9145 | pred[0.000–0.999] \u03c3=0.3496 | CosSim L1/L2: 0.998/1.000
+05:11:42 [INFO] train_gnn — Epoch  58/100 | Train: Loss=0.2270 MAE=0.2900 | Val: Loss=0.3488 MAE=0.2918 AUC=0.9155 | pred[0.000–0.999] \u03c3=0.3768 | CosSim L1/L2: 0.999/1.000
+05:12:19 [INFO] train_gnn — Epoch  59/100 | Train: Loss=0.2286 MAE=0.2899 | Val: Loss=0.3398 MAE=0.2948 AUC=0.9145 | pred[0.000–0.999] \u03c3=0.3664 | CosSim L1/L2: 0.996/1.000
+05:12:55 [INFO] train_gnn — Epoch  60/100 | Train: Loss=0.2277 MAE=0.2905 | Val: Loss=0.3481 MAE=0.3166 AUC=0.9151 | pred[0.000–0.999] \u03c3=0.3582 | CosSim L1/L2: 0.998/1.000
+05:13:31 [INFO] train_gnn — Epoch  61/100 | Train: Loss=0.2273 MAE=0.2897 | Val: Loss=0.3338 MAE=0.3172 AUC=0.9133 | pred[0.000–0.999] \u03c3=0.3461 | CosSim L1/L2: 0.998/1.000
+05:14:07 [INFO] train_gnn — Epoch  62/100 | Train: Loss=0.2283 MAE=0.2901 | Val: Loss=0.3345 MAE=0.3090 AUC=0.9149 | pred[0.000–0.998] \u03c3=0.3541 | CosSim L1/L2: 0.998/1.000
+05:14:44 [INFO] train_gnn — Epoch  63/100 | Train: Loss=0.2283 MAE=0.2899 | Val: Loss=0.3317 MAE=0.3149 AUC=0.9146 | pred[0.000–0.998] \u03c3=0.3467 | CosSim L1/L2: 0.998/1.000
+05:15:20 [INFO] train_gnn — Epoch  64/100 | Train: Loss=0.2269 MAE=0.2893 | Val: Loss=0.3226 MAE=0.3035 AUC=0.9147 | pred[0.000–0.997] \u03c3=0.3464 | CosSim L1/L2: 0.996/1.000
+05:15:57 [INFO] train_gnn — Epoch  65/100 | Train: Loss=0.2286 MAE=0.2901 | Val: Loss=0.3300 MAE=0.3123 AUC=0.9155 | pred[0.000–0.998] \u03c3=0.3502 | CosSim L1/L2: 0.998/1.000
+05:16:33 [INFO] train_gnn — Epoch  66/100 | Train: Loss=0.2274 MAE=0.2899 | Val: Loss=0.3581 MAE=0.2874 AUC=0.9151 | pred[0.000–0.999] \u03c3=0.3826 | CosSim L1/L2: 0.996/1.000
+05:17:10 [INFO] train_gnn — Epoch  67/100 | Train: Loss=0.2272 MAE=0.2893 | Val: Loss=0.3265 MAE=0.3013 AUC=0.9149 | pred[0.000–0.997] \u03c3=0.3506 | CosSim L1/L2: 0.998/1.000
+05:17:46 [INFO] train_gnn — Epoch  68/100 | Train: Loss=0.2276 MAE=0.2901 | Val: Loss=0.3354 MAE=0.3051 AUC=0.9153 | pred[0.000–0.998] \u03c3=0.3600 | CosSim L1/L2: 0.996/1.000
+05:18:23 [INFO] train_gnn — Epoch  69/100 | Train: Loss=0.2273 MAE=0.2900 | Val: Loss=0.3348 MAE=0.2987 AUC=0.9144 | pred[0.000–0.999] \u03c3=0.3608 | CosSim L1/L2: 0.999/1.000
+05:18:59 [INFO] train_gnn — Epoch  70/100 | Train: Loss=0.2278 MAE=0.2904 | Val: Loss=0.3339 MAE=0.2906 AUC=0.9160 | pred[0.000–0.999] \u03c3=0.3659 | CosSim L1/L2: 0.997/1.000
+05:19:36 [INFO] train_gnn — Epoch  71/100 | Train: Loss=0.2273 MAE=0.2899 | Val: Loss=0.3315 MAE=0.3037 AUC=0.9154 | pred[0.000–0.999] \u03c3=0.3585 | CosSim L1/L2: 0.997/1.000
+05:20:13 [INFO] train_gnn — Epoch  72/100 | Train: Loss=0.2273 MAE=0.2895 | Val: Loss=0.3341 MAE=0.3277 AUC=0.9153 | pred[0.000–0.997] \u03c3=0.3380 | CosSim L1/L2: 0.997/1.000
+05:20:49 [INFO] train_gnn — Epoch  73/100 | Train: Loss=0.2279 MAE=0.2908 | Val: Loss=0.3237 MAE=0.3205 AUC=0.9146 | pred[0.000–0.996] \u03c3=0.3337 | CosSim L1/L2: 0.997/1.000
+05:21:26 [INFO] train_gnn — Epoch  74/100 | Train: Loss=0.2279 MAE=0.2904 | Val: Loss=0.3443 MAE=0.2975 AUC=0.9137 | pred[0.000–0.999] \u03c3=0.3678 | CosSim L1/L2: 0.997/1.000
+05:22:02 [INFO] train_gnn — Epoch  75/100 | Train: Loss=0.2274 MAE=0.2901 | Val: Loss=0.3263 MAE=0.3135 AUC=0.9145 | pred[0.000–0.997] \u03c3=0.3432 | CosSim L1/L2: 0.998/1.000
+05:22:39 [INFO] train_gnn — Epoch  76/100 | Train: Loss=0.2274 MAE=0.2904 | Val: Loss=0.3447 MAE=0.2895 AUC=0.9155 | pred[0.000–0.999] \u03c3=0.3742 | CosSim L1/L2: 0.998/1.000
+05:23:15 [INFO] train_gnn — Epoch  77/100 | Train: Loss=0.2281 MAE=0.2897 | Val: Loss=0.3411 MAE=0.2794 AUC=0.9142 | pred[0.000–0.999] \u03c3=0.3697 | CosSim L1/L2: 0.997/1.000
+05:23:52 [INFO] train_gnn — Epoch  78/100 | Train: Loss=0.2270 MAE=0.2901 | Val: Loss=0.3560 MAE=0.2828 AUC=0.9157 | pred[0.000–0.999] \u03c3=0.3827 | CosSim L1/L2: 0.998/1.000
+05:24:28 [INFO] train_gnn — Epoch  79/100 | Train: Loss=0.2275 MAE=0.2903 | Val: Loss=0.3234 MAE=0.3162 AUC=0.9140 | pred[0.000–0.995] \u03c3=0.3318 | CosSim L1/L2: 0.998/1.000
+05:25:05 [INFO] train_gnn — Epoch  80/100 | Train: Loss=0.2278 MAE=0.2904 | Val: Loss=0.3330 MAE=0.2914 AUC=0.9145 | pred[0.000–0.998] \u03c3=0.3619 | CosSim L1/L2: 0.996/1.000
+05:25:41 [INFO] train_gnn — Epoch  81/100 | Train: Loss=0.2275 MAE=0.2894 | Val: Loss=0.3403 MAE=0.3347 AUC=0.9135 | pred[0.000–0.996] \u03c3=0.3291 | CosSim L1/L2: 0.998/1.000
+05:26:17 [INFO] train_gnn — Epoch  82/100 | Train: Loss=0.2280 MAE=0.2899 | Val: Loss=0.3316 MAE=0.3207 AUC=0.9147 | pred[0.000–0.997] \u03c3=0.3415 | CosSim L1/L2: 0.997/1.000
+05:26:54 [INFO] train_gnn — Epoch  83/100 | Train: Loss=0.2273 MAE=0.2895 | Val: Loss=0.3351 MAE=0.3204 AUC=0.9137 | pred[0.000–0.998] \u03c3=0.3440 | CosSim L1/L2: 0.996/1.000
+05:27:30 [INFO] train_gnn — Epoch  84/100 | Train: Loss=0.2278 MAE=0.2900 | Val: Loss=0.3384 MAE=0.2838 AUC=0.9138 | pred[0.000–0.999] \u03c3=0.3665 | CosSim L1/L2: 0.997/1.000
+05:28:07 [INFO] train_gnn — Epoch  85/100 | Train: Loss=0.2273 MAE=0.2900 | Val: Loss=0.3408 MAE=0.2965 AUC=0.9143 | pred[0.000–0.999] \u03c3=0.3665 | CosSim L1/L2: 0.998/1.000
+05:28:43 [INFO] train_gnn — Epoch  86/100 | Train: Loss=0.2278 MAE=0.2894 | Val: Loss=0.3260 MAE=0.3039 AUC=0.9153 | pred[0.000–0.998] \u03c3=0.3511 | CosSim L1/L2: 0.997/1.000
+05:29:21 [INFO] train_gnn — Epoch  87/100 | Train: Loss=0.2278 MAE=0.2898 | Val: Loss=0.3384 MAE=0.3048 AUC=0.9153 | pred[0.000–0.999] \u03c3=0.3629 | CosSim L1/L2: 0.999/1.000
+05:29:56 [INFO] train_gnn — Epoch  88/100 | Train: Loss=0.2273 MAE=0.2897 | Val: Loss=0.3284 MAE=0.2936 AUC=0.9161 | pred[0.000–0.998] \u03c3=0.3597 | CosSim L1/L2: 0.999/1.000
+05:30:33 [INFO] train_gnn — Epoch  89/100 | Train: Loss=0.2275 MAE=0.2898 | Val: Loss=0.3357 MAE=0.2955 AUC=0.9143 | pred[0.000–0.999] \u03c3=0.3633 | CosSim L1/L2: 0.998/1.000
+05:31:10 [INFO] train_gnn — Epoch  90/100 | Train: Loss=0.2278 MAE=0.2903 | Val: Loss=0.3377 MAE=0.3306 AUC=0.9158 | pred[0.000–0.998] \u03c3=0.3397 | CosSim L1/L2: 0.995/1.000
+05:31:46 [INFO] train_gnn — Epoch  91/100 | Train: Loss=0.2279 MAE=0.2904 | Val: Loss=0.3256 MAE=0.3031 AUC=0.9140 | pred[0.000–0.998] \u03c3=0.3496 | CosSim L1/L2: 0.999/1.000
+05:32:23 [INFO] train_gnn — Epoch  92/100 | Train: Loss=0.2279 MAE=0.2898 | Val: Loss=0.3307 MAE=0.3097 AUC=0.9133 | pred[0.000–0.998] \u03c3=0.3472 | CosSim L1/L2: 0.996/1.000
+05:32:59 [INFO] train_gnn — Epoch  93/100 | Train: Loss=0.2277 MAE=0.2891 | Val: Loss=0.3366 MAE=0.3246 AUC=0.9138 | pred[0.000–0.999] \u03c3=0.3437 | CosSim L1/L2: 0.997/1.000
+05:33:36 [INFO] train_gnn — Epoch  94/100 | Train: Loss=0.2275 MAE=0.2898 | Val: Loss=0.3531 MAE=0.2937 AUC=0.9140 | pred[0.000–0.999] \u03c3=0.3752 | CosSim L1/L2: 0.998/1.000
+05:34:12 [INFO] train_gnn — Epoch  95/100 | Train: Loss=0.2279 MAE=0.2896 | Val: Loss=0.3321 MAE=0.2944 AUC=0.9153 | pred[0.000–0.999] \u03c3=0.3630 | CosSim L1/L2: 0.998/1.000
+05:34:49 [INFO] train_gnn — Epoch  96/100 | Train: Loss=0.2279 MAE=0.2903 | Val: Loss=0.3334 MAE=0.2912 AUC=0.9146 | pred[0.000–0.998] \u03c3=0.3621 | CosSim L1/L2: 0.997/1.000
+05:35:25 [INFO] train_gnn — Epoch  97/100 | Train: Loss=0.2278 MAE=0.2899 | Val: Loss=0.3493 MAE=0.2792 AUC=0.9152 | pred[0.000–0.999] \u03c3=0.3775 | CosSim L1/L2: 0.998/1.000
+05:36:01 [INFO] train_gnn — Epoch  98/100 | Train: Loss=0.2279 MAE=0.2899 | Val: Loss=0.3408 MAE=0.3179 AUC=0.9139 | pred[0.000–0.999] \u03c3=0.3523 | CosSim L1/L2: 0.998/1.000
+05:36:37 [INFO] train_gnn — Epoch  99/100 | Train: Loss=0.2270 MAE=0.2897 | Val: Loss=0.3299 MAE=0.3122 AUC=0.9152 | pred[0.000–0.998] \u03c3=0.3481 | CosSim L1/L2: 0.997/1.000
+05:37:14 [INFO] train_gnn — Epoch 100/100 | Train: Loss=0.2278 MAE=0.2900 | Val: Loss=0.3464 MAE=0.2876 AUC=0.9136 | pred[0.000–0.999] \u03c3=0.3710 | CosSim L1/L2: 0.997/1.000
+05:37:14 [INFO] train_gnn — Training log saved: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\mlp_v3_s7_train_log.csv
+05:37:14 [INFO] train_gnn — ============================================================
+05:37:14 [INFO] train_gnn — Training complete. Best val_MAE: 0.9192
+05:37:14 [INFO] train_gnn — ============================================================

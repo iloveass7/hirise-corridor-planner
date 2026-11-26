@@ -1,0 +1,58 @@
+{
+  "set": "test",
+  "smoke": false,
+  "n_pairs": 194820,
+  "n_timed": 700,
+  "all": {
+    "once_per_tile_s": 0.1102372499990451,
+    "break_even": {
+      "corridor_astar_vs_full_astar": {
+        "routes": 29,
+        "saving_s": 0.0038731500007997757
+      },
+      "corridor_dij_vs_full_astar": {
+        "routes": 29,
+        "saving_s": 0.003816550000919976
+      },
+      "corridor_dij_vs_full_dij": {
+        "routes": 8,
+        "saving_s": 0.014159250002194328
+      },
+      "corridor_mcp_vs_full_mcp": {
+        "routes": 5,
+        "saving_s": 0.027395899998737174
+      }
+    },
+    "share_timed_corridor_astar_slower_than_full_astar": 0.005714285714285714,
+    "share_pairs_corridor_astar_more_expansions": 0.0011857098860486603,
+    "share_pairs_corridor_cost_higher": 0.219038086438764,
+    "median_cost_ratio_k1_over_full": 1.0,
+    "p90_cost_ratio_k1_over_full": 1.0216218426152763
+  },
+  "without_misregistered": {
+    "once_per_tile_s": 0.1105825000031472,
+    "break_even": {
+      "corridor_astar_vs_full_astar": {
+        "routes": 27,
+        "saving_s": 0.004188200002317908
+      },
+      "corridor_dij_vs_full_astar": {
+        "routes": 28,
+        "saving_s": 0.004068850003022859
+      },
+      "corridor_dij_vs_full_dij": {
+        "routes": 8,
+        "saving_s": 0.01427735000288526
+      },
+      "corridor_mcp_vs_full_mcp": {
+        "routes": 4,
+        "saving_s": 0.0277600499994151
+      }
+    },
+    "share_timed_corridor_astar_slower_than_full_astar": 0.006666666666666667,
+    "share_pairs_corridor_astar_more_expansions": 0.0013212712772289012,
+    "share_pairs_corridor_cost_higher": 0.21939650041661707,
+    "median_cost_ratio_k1_over_full": 1.0,
+    "p90_cost_ratio_k1_over_full": 1.0217677159783634
+  }
+}

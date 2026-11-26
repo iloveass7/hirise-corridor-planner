@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: xyz-with-missing-number
+expected_outcome: |
+  An XYZ bullet with visible placeholders for the missing measurement and baseline, plus a request for them.

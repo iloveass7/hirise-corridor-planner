@@ -1,0 +1,161 @@
+{
+  "stem": "Volcanic_046700_r1024_c256",
+  "split": "val",
+  "selection_rule": "every 318th sorted file from index 0",
+  "start_rc": [
+    50,
+    50
+  ],
+  "goal_rc": [
+    460,
+    460
+  ],
+  "start_node": 11,
+  "goal_node": 97,
+  "gnn_ckpt": "checkpoints/gnn_noleak_s42.pt",
+  "seed": 42,
+  "with_uncertainty": false,
+  "baseline": {
+    "waypoints": [
+      {
+        "row": 74.5,
+        "col": 74.5,
+        "node": 11,
+        "tier": 0,
+        "risk": 0.2303677201271057
+      },
+      {
+        "row": 174.5,
+        "col": 24.5,
+        "node": 30,
+        "tier": 0,
+        "risk": 0.25167807936668396
+      },
+      {
+        "row": 274.5,
+        "col": 124.5,
+        "node": 52,
+        "tier": 0,
+        "risk": 0.21112388372421265
+      },
+      {
+        "row": 377.26763916015625,
+        "col": 224.40296936035156,
+        "node": 72,
+        "tier": 0,
+        "risk": 0.2232121080160141
+      },
+      {
+        "row": 377.5,
+        "col": 325.5,
+        "node": 78,
+        "tier": 0,
+        "risk": 0.21192339062690735
+      },
+      {
+        "row": 484.146240234375,
+        "col": 430.6029052734375,
+        "node": 96,
+        "tier": 1,
+        "risk": 0.36721134185791016
+      },
+      {
+        "row": 484.0852355957031,
+        "col": 377.56787109375,
+        "node": 95,
+        "tier": 0,
+        "risk": 0.19352760910987854
+      },
+      {
+        "row": 484.4247741699219,
+        "col": 484.56292724609375,
+        "node": 97,
+        "tier": 1,
+        "risk": 0.28741681575775146
+      }
+    ],
+    "metrics": {
+      "path_found": 1.0,
+      "hcr": 0.125,
+      "plr": 1.3929941741678582,
+      "hcr_model": 0.0,
+      "tier_hcr_dem_flat": 0.16666666666666666,
+      "tier_hcr_dem_complex": 0.0,
+      "tier_hcr_dem_hazard": NaN,
+      "hcr_n_invalid": 0.0,
+      "n_waypoints": 8.0
+    }
+  },
+  "gnn": {
+    "waypoints": [
+      {
+        "row": 74.5,
+        "col": 74.5,
+        "node": 11,
+        "tier": 0,
+        "risk": 0.0036148419603705406
+      },
+      {
+        "row": 174.5,
+        "col": 24.5,
+        "node": 30,
+        "tier": 0,
+        "risk": 0.0034682322293519974
+      },
+      {
+        "row": 274.5,
+        "col": 124.5,
+        "node": 52,
+        "tier": 0,
+        "risk": 0.003010057145729661
+      },
+      {
+        "row": 377.26763916015625,
+        "col": 224.40296936035156,
+        "node": 72,
+        "tier": 0,
+        "risk": 0.003149745287373662
+      },
+      {
+        "row": 377.5,
+        "col": 325.5,
+        "node": 78,
+        "tier": 0,
+        "risk": 0.00305480626411736
+      },
+      {
+        "row": 484.146240234375,
+        "col": 430.6029052734375,
+        "node": 96,
+        "tier": 1,
+        "risk": 0.003619598923251033
+      },
+      {
+        "row": 484.0852355957031,
+        "col": 377.56787109375,
+        "node": 95,
+        "tier": 0,
+        "risk": 0.0022841242607682943
+      },
+      {
+        "row": 484.4247741699219,
+        "col": 484.56292724609375,
+        "node": 97,
+        "tier": 1,
+        "risk": 0.0026320633478462696
+      }
+    ],
+    "metrics": {
+      "path_found": 1.0,
+      "hcr": 0.125,
+      "plr": 1.3929941741678582,
+      "hcr_model": 0.0,
+      "tier_hcr_dem_flat": 0.16666666666666666,
+      "tier_hcr_dem_complex": 0.0,
+      "tier_hcr_dem_hazard": NaN,
+      "hcr_n_invalid": 0.0,
+      "n_waypoints": 8.0
+    }
+  },
+  "identical_paths": true
+}

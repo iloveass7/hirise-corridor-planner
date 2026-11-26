@@ -1,0 +1,203 @@
+{
+  "stem": "Valleys_029246_r8960_c1280",
+  "split": "test",
+  "selection_rule": "every 695th sorted file from index 0",
+  "start_rc": [
+    50,
+    50
+  ],
+  "goal_rc": [
+    460,
+    460
+  ],
+  "start_node": 0,
+  "goal_node": 99,
+  "gnn_ckpt": "checkpoints/gnn_noleak_s42.pt",
+  "seed": 42,
+  "with_uncertainty": false,
+  "baseline": {
+    "waypoints": [
+      {
+        "row": 25.0,
+        "col": 25.0,
+        "node": 0,
+        "tier": 0,
+        "risk": 0.2051389515399933
+      },
+      {
+        "row": 178.0,
+        "col": 76.0,
+        "node": 31,
+        "tier": 0,
+        "risk": 0.17355851829051971
+      },
+      {
+        "row": 229.0,
+        "col": 127.0,
+        "node": 42,
+        "tier": 0,
+        "risk": 0.1791050285100937
+      },
+      {
+        "row": 331.0,
+        "col": 178.0,
+        "node": 63,
+        "tier": 0,
+        "risk": 0.1933373361825943
+      },
+      {
+        "row": 433.5,
+        "col": 229.0,
+        "node": 84,
+        "tier": 0,
+        "risk": 0.18218567967414856
+      },
+      {
+        "row": 382.0,
+        "col": 331.0,
+        "node": 76,
+        "tier": 0,
+        "risk": 0.172264963388443
+      },
+      {
+        "row": 382.0,
+        "col": 433.5,
+        "node": 78,
+        "tier": 0,
+        "risk": 0.15857039391994476
+      },
+      {
+        "row": 433.5,
+        "col": 433.5,
+        "node": 88,
+        "tier": 0,
+        "risk": 0.14413835108280182
+      },
+      {
+        "row": 433.5,
+        "col": 485.5,
+        "node": 89,
+        "tier": 0,
+        "risk": 0.1522289216518402
+      },
+      {
+        "row": 485.5,
+        "col": 485.5,
+        "node": 99,
+        "tier": 0,
+        "risk": 0.17429906129837036
+      }
+    ],
+    "metrics": {
+      "path_found": 1.0,
+      "hcr": 0.0,
+      "plr": 1.2797394578702457,
+      "hcr_model": 0.0,
+      "tier_hcr_dem_flat": 0.0,
+      "tier_hcr_dem_complex": NaN,
+      "tier_hcr_dem_hazard": NaN,
+      "hcr_n_invalid": 0.0,
+      "n_waypoints": 10.0
+    }
+  },
+  "gnn": {
+    "waypoints": [
+      {
+        "row": 25.0,
+        "col": 25.0,
+        "node": 0,
+        "tier": 0,
+        "risk": 0.0021710877772420645
+      },
+      {
+        "row": 76.0,
+        "col": 178.0,
+        "node": 13,
+        "tier": 0,
+        "risk": 0.0021619084291160107
+      },
+      {
+        "row": 76.0,
+        "col": 229.0,
+        "node": 14,
+        "tier": 0,
+        "risk": 0.0019368401262909174
+      },
+      {
+        "row": 127.0,
+        "col": 178.0,
+        "node": 23,
+        "tier": 0,
+        "risk": 0.0019669001922011375
+      },
+      {
+        "row": 229.0,
+        "col": 127.0,
+        "node": 42,
+        "tier": 0,
+        "risk": 0.0018323769327253103
+      },
+      {
+        "row": 331.0,
+        "col": 178.0,
+        "node": 63,
+        "tier": 0,
+        "risk": 0.001818670192733407
+      },
+      {
+        "row": 433.5,
+        "col": 229.0,
+        "node": 84,
+        "tier": 0,
+        "risk": 0.001772078569047153
+      },
+      {
+        "row": 382.0,
+        "col": 331.0,
+        "node": 76,
+        "tier": 0,
+        "risk": 0.0016881057526916265
+      },
+      {
+        "row": 382.0,
+        "col": 433.5,
+        "node": 78,
+        "tier": 0,
+        "risk": 0.0014975799713283777
+      },
+      {
+        "row": 433.5,
+        "col": 433.5,
+        "node": 88,
+        "tier": 0,
+        "risk": 0.0013946999097242951
+      },
+      {
+        "row": 433.5,
+        "col": 485.5,
+        "node": 89,
+        "tier": 0,
+        "risk": 0.0013874188298359513
+      },
+      {
+        "row": 485.5,
+        "col": 485.5,
+        "node": 99,
+        "tier": 0,
+        "risk": 0.0013660906115546823
+      }
+    ],
+    "metrics": {
+      "path_found": 1.0,
+      "hcr": 0.0,
+      "plr": 1.5334362539024358,
+      "hcr_model": 0.0,
+      "tier_hcr_dem_flat": 0.0,
+      "tier_hcr_dem_complex": NaN,
+      "tier_hcr_dem_hazard": NaN,
+      "hcr_n_invalid": 0.0,
+      "n_waypoints": 12.0
+    }
+  },
+  "identical_paths": false
+}

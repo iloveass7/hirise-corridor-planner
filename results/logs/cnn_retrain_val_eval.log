@@ -1,0 +1,65 @@
+09:57:44 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+09:57:45 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+3820/3820 val tiles | device cuda | new ckpt epoch 15
+500/3820 tiles | 0.3 min
+1000/3820 tiles | 0.6 min
+1500/3820 tiles | 1.0 min
+2000/3820 tiles | 1.3 min
+2500/3820 tiles | 1.6 min
+3000/3820 tiles | 1.9 min
+3500/3820 tiles | 2.2 min
+7823360 px | 2.4 min
+{'scope': 'all_locations', 'model': 'old', 'auroc': 0.8374, 'prauc': 0.5819, 'prevalence': 0.1535, 'n_px': 7823360, 'n_pos': 1201026, 'recall_fpr05': 0.4392, 'recall_fpr10': 0.5732, 'brier': 0.1409, 'ece15': 0.2068, 'auroc_ci_lo': 0.742, 'auroc_ci_hi': 0.8717, 'prauc_ci_lo': 0.3148, 'prauc_ci_hi': 0.7112, 'mean_location_auroc': 0.6911, 'n_locations': 7}
+{'scope': 'all_locations', 'model': 'new', 'auroc': 0.8333, 'prauc': 0.5731, 'prevalence': 0.1535, 'n_px': 7823360, 'n_pos': 1201026, 'recall_fpr05': 0.4369, 'recall_fpr10': 0.5671, 'brier': 0.1351, 'ece15': 0.1891, 'auroc_ci_lo': 0.7222, 'auroc_ci_hi': 0.9028, 'prauc_ci_lo': 0.2898, 'prauc_ci_hi': 0.7354, 'mean_location_auroc': 0.7221, 'n_locations': 7}
+{'scope': 'without_Canyon Walls_059382', 'model': 'old', 'auroc': 0.8495, 'prauc': 0.6208, 'prevalence': 0.1171, 'n_px': 6465536, 'n_pos': 757062, 'recall_fpr05': 0.5651, 'recall_fpr10': 0.6571, 'brier': 0.1215, 'ece15': 0.2212, 'auroc_ci_lo': 0.6173, 'auroc_ci_hi': 0.8816, 'prauc_ci_lo': 0.0305, 'prauc_ci_hi': 0.7344, 'mean_location_auroc': 0.7001, 'n_locations': 6}
+{'scope': 'without_Canyon Walls_059382', 'model': 'new', 'auroc': 0.8546, 'prauc': 0.6241, 'prevalence': 0.1171, 'n_px': 6465536, 'n_pos': 757062, 'recall_fpr05': 0.571, 'recall_fpr10': 0.6538, 'brier': 0.1141, 'ece15': 0.2001, 'auroc_ci_lo': 0.7145, 'auroc_ci_hi': 0.9116, 'prauc_ci_lo': 0.0661, 'prauc_ci_hi': 0.7634, 'mean_location_auroc': 0.7388, 'n_locations': 6}
+{'scope': 'pooled_all_locations', 'd_mean_location_auroc': 0.0311, 'd_mean_location_auroc_ci_lo': -0.0428, 'd_mean_location_auroc_ci_hi': 0.1123, 'd_auroc': -0.0041, 'd_prauc': -0.0088, 'd_recall_fpr05': -0.0023, 'd_recall_fpr10': -0.0061, 'd_brier': -0.0058, 'd_ece15': -0.0177, 'd_auroc_ci_lo': -0.062, 'd_auroc_ci_hi': 0.0518, 'd_prauc_ci_lo': -0.088, 'd_prauc_ci_hi': 0.055, 'wilcoxon_p_location_auroc': 0.2969, 'n_locations': 7, 'n_locations_auroc_higher': 5, 'wilcoxon_p_location_prauc': 0.9375, 'n_locations_prauc_higher': 4}
+{'scope': 'pooled_without_Canyon Walls_059382', 'd_mean_location_auroc': 0.0387, 'd_mean_location_auroc_ci_lo': -0.0514, 'd_mean_location_auroc_ci_hi': 0.1348, 'd_auroc': 0.0051, 'd_prauc': 0.0033, 'd_recall_fpr05': 0.0059, 'd_recall_fpr10': -0.0033, 'd_brier': -0.0074, 'd_ece15': -0.0211, 'd_auroc_ci_lo': -0.077, 'd_auroc_ci_hi': 0.1181, 'd_prauc_ci_lo': -0.1161, 'd_prauc_ci_hi': 0.0672, 'wilcoxon_p_location_auroc': 0.3125, 'n_locations': 6, 'n_locations_auroc_higher': 5, 'wilcoxon_p_location_prauc': 0.8438, 'n_locations_prauc_higher': 4}
+{'scope': 'Canyon Walls_059382', 'd_auroc': -0.0146, 'd_prauc': -0.0246, 'prevalence': 0.327, 'auroc_new_minus_head_refit': -0.0145, 'auroc_head_refit_minus_old': -0.0001}
+{'scope': 'Craters_017719', 'd_auroc': 0.0159, 'd_prauc': 0.0233, 'prevalence': 0.2549, 'auroc_new_minus_head_refit': 0.0184, 'auroc_head_refit_minus_old': -0.0025}
+{'scope': 'Dunes_022534', 'd_auroc': 0.0205, 'd_prauc': 0.0008, 'prevalence': 0.0056, 'auroc_new_minus_head_refit': -0.0007, 'auroc_head_refit_minus_old': 0.0212}
+{'scope': 'Gullies_012459', 'd_auroc': -0.1438, 'd_prauc': -0.1306, 'prevalence': 0.2132, 'auroc_new_minus_head_refit': -0.1448, 'auroc_head_refit_minus_old': 0.001}
+{'scope': 'Polar_057851', 'd_auroc': 0.2322, 'd_prauc': 0.005, 'prevalence': 0.0056, 'auroc_new_minus_head_refit': 0.166, 'auroc_head_refit_minus_old': 0.0662}
+{'scope': 'Valleys_042016', 'd_auroc': 0.0268, 'd_prauc': -0.0112, 'prevalence': 0.0407, 'auroc_new_minus_head_refit': 0.0048, 'auroc_head_refit_minus_old': 0.0221}
+{'scope': 'Volcanic_046700', 'd_auroc': 0.0805, 'd_prauc': 0.1085, 'prevalence': 0.0221, 'auroc_new_minus_head_refit': 0.0555, 'auroc_head_refit_minus_old': 0.025}
+DECISION: {
+ "verdict": "accept_new_cnn",
+ "mean_location_auroc_old": 0.6910743375146817,
+ "mean_location_auroc_new": 0.7221438695469339,
+ "delta_mean_location_auroc": 0.031069532032252156,
+ "tie_margin": 0.002,
+ "rule": "accept iff mean_new - mean_old >= 0.002 (D013 a/b)",
+ "decision_id": "D014 (to be written from this file)",
+ "new_ckpt": "checkpoints/cnn_v3clean_s42_best.pt",
+ "new_ckpt_epoch": 15,
+ "old_ckpt": "checkpoints/cnn_epoch_0007.pt",
+ "secondary_not_deciding": {
+  "without_canyon_walls_d_mean_location_auroc": 0.03868553988639167,
+  "pooled_d_auroc": -0.0040514830620070885,
+  "pooled_d_prauc": -0.008773232417128352,
+  "wilcoxon_p_location_auroc": 0.296875,
+  "n_locations_auroc_higher": 5,
+  "polar": {
+   "old": {
+    "auroc": 0.3245935608790811,
+    "prauc": 0.005052514093121985,
+    "prevalence": 0.005577480670103093
+   },
+   "new": {
+    "auroc": 0.5568094461036552,
+    "prauc": 0.010038311823191821,
+    "prevalence": 0.005577480670103093
+   }
+  },
+  "new_beats_head_refit_at": [
+   "Craters_017719",
+   "Polar_057851",
+   "Valleys_042016",
+   "Volcanic_046700"
+  ]
+ },
+ "selection_caveat": "both CNNs selected their epoch on val PR-AUC and are compared on val (D013 f)",
+ "smoke": false,
+ "note": ""
+}
+done in 3.2 min

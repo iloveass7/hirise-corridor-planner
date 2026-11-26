@@ -1,0 +1,4 @@
+started 2026-11-07 14:47:45
+protocol D040 (frozen 2026-11-07), result E033
+cnn_ckpt checkpoints/cnn_recipe2_s42_best.pt sha256 f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42
+pid 845 host AssLovingPc

@@ -1,0 +1,24 @@
+25/350 tiles
+50/350 tiles
+75/350 tiles
+100/350 tiles
+125/350 tiles
+150/350 tiles
+175/350 tiles
+200/350 tiles
+225/350 tiles
+250/350 tiles
+275/350 tiles
+300/350 tiles
+325/350 tiles
+350/350 tiles
+       partition_s median    89.150 ms
+    coarse_graph_s median    25.486 ms
+   coarse_search_s median     0.095 ms
+            mask_s median     0.245 ms
+    c_astar_full_s median     9.948 ms
+      c_astar_k1_s median     6.212 ms
+      c_dij_full_s median    21.109 ms
+        c_dij_k1_s median     6.270 ms
+        mcp_full_s median    41.513 ms
+          mcp_k1_s median    12.753 ms

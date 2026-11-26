@@ -1,0 +1,426 @@
+\RequirePackage{graphicx}
+%\RequirePackage{algorithmic}
+%\RequirePackage{algorithm}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage[ruled,vlined,linesnumbered,lined,boxed,commentsnumbered]{algorithm2e}
+\newcommand\mycommfont[1]{\footnotesize\ttfamily\textcolor{blue}{#1}}
+\SetCommentSty{mycommfont}
+
+\SetKwInput{KwInput}{Input}                % Set the Input
+\SetKwInput{KwOutput}{Output}              % set the Output
+%\SetKwInput{KwOutput}{Output}      
+\newcounter{func}
+\newenvironment{func}[1][htb]
+  {\renewcommand{\algorithmcfname}{Function}% Update algorithm name
+   \let\c@algocf\c@func% Update algorithm counter
+   \begin{algorithm}[#1]%
+  }{\end{algorithm}}
+
+
+
+
+\RequirePackage{amsthm}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage[a4paper,left=25.0mm, right=25.0mm, top=25.0mm, bottom=25.0mm]{geometry}
+\RequirePackage{times}
+\RequirePackage{svg}
+\RequirePackage{cite}
+\RequirePackage{url}
+\RequirePackage{listings}
+\RequirePackage[final, colorlinks, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+% Prevent math from being upcased
+% http://tex.stackexchange.com/questions/46525/preventing-makeuppercase-from-affecting-mathematics
+\RequirePackage{textcase}
+
+% Definition macros
+\def\cse{Department of Computer Science and Engineering}
+\def\aust{Ahsanullah University of Science and Technology}
+
+% sets spacing between paragraphs
+\parskip 2.5mm           
+%chapter style
+%Sonny, Lenny, Glenn, Conny, Rejne, Bjarne, Bjornstrup
+%better than rejne
+%\usepackage[Sonny]{fncychap}
+%\usepackage[Lenny]{fncychap}
+%OK
+%\usepackage[Glenn]{fncychap}
+%\usepackage[Conny]{fncychap}
+%Ok
+%\usepackage[Rejne]{fncychap}
+%better than sonny and rejne
+%\usepackage[Bjarne]{fncychap}
+
+%\usepackage[Bjornstrup]{fncychap}
+
+% Clever referencing
+\RequirePackage{cleveref}
+
+\crefname{func}{function}{functions}
+\Crefname{func}{function}{functions}
+% Caption setup
+\RequirePackage{caption} 
+\captionsetup[table]{skip=2.50mm}
+
+
+% 1.5 spacing
+\RequirePackage{setspace}
+\onehalfspacing
+\setlength{\emergencystretch}{3em}
+\hbadness=10000
+\vbadness=10000
+\hfuzz=10pt
+\vfuzz=10pt
+\RequirePackage{xspace}
+% sets leading space for paragraphs
+\parindent 0.0mm		  
+
+%font
+
+\usepackage[T1]{fontenc}
+\usepackage{charter}
+%\usepackage[demo]{graphicx}
+%Table of contents styling%
+
+
+% Read and store student names in DB
+\RequirePackage{datatool}
+\DTLloaddb[noheader]{ThesisStudents}{parameters/students.txt}
+\DTLloaddb[noheader]{Supervisor}{parameters/supervisor.txt}
+\DTLloaddb[noheader]{Head}{parameters/head.txt}
+
+
+% Thesis parameters
+\def\thesistitle{Where Does Route Safety Fail? Evaluating Orbital Hazard Maps and Coarse-to-Fine Rover Planning on Mars HiRISE Imagery}
+\def\thesisdate{November 2026}
+\def\worktype{Thesis}
+% Thesis title page
+
+\def\thesistitlepage{
+   \thispagestyle{empty}
+  \begin{center}
+  \vspace*{2cm}
+    \textbf{{\Large\thesistitle}}
+    \vspace{0.5cm}
+    {\large Pre-Defense Draft\par}
+    \vspace*{\stretch{2}}
+%      \begin{center}
+%      A \worktype\\
+%     Submitted in partial fulfillment of the requirements for the Degree of\\
+% Bachelor of Science in Computer Science and Engineering
+    
+%              \end{center}
+%          \vspace*{\stretch{5}}
+    {\large Submitted by}\\\ \\
+    \begin{table}[!htp]
+      \centering
+\begin{tabular}{lc}
+ \DTLforeach{ThesisStudents}{\StudentName=Column1,\StudentID=Column2}{\textbf{\StudentName}&\ \ \ \textbf{\StudentID}\tabularnewline}
+     
+ 
+ 
+ \end{tabular}
+\end{table}
+
+\vspace*{\stretch{3}}
+    {\large Supervised by}\\
+    \vspace*{\stretch{1}}
+    \DTLforeach{Supervisor}{\SupervisorName=Column1,\SupervisorDesignation=Column2}%
+    {\textbf{\SupervisorName}\\\SupervisorDesignation}\par
+    \vspace*{\stretch{4}}{\tiny.}\vspace*{\stretch{2}}
+    \includegraphics[width=30mm]{inputs/austlogo}\\
+    \textbf{\large\cse}\\
+    \textbf{\aust}\\
+    \medskip
+    Dhaka, Bangladesh\\
+    \bigskip
+    \vspace*{\stretch{1}}
+    \thesisdate
+  
+   
+      \end{center}
+
+}
+
+% Thesis certification page
+\def\thesiscertificationpage{
+  \begin{center}
+    \textbf{{\Large CERTIFICATION}}
+  \end{center}
+  \addcontentsline{toc}{chapter}{\textbf{\normalsize{\emph{CERTIFICATION}}}}
+  \bigskip\bigskip
+  
+
+  This \worktype \ titled, \textbf{\lq\lq\thesistitle\rq\rq}, submitted by
+  the group as mentioned below has been accepted as satisfactory in
+  partial fulfillment of the requirements for the degree B.Sc.\ in
+  Computer Science and Engineering in \thesisdate.
+
+  %\vspace{\stretch{1}}
+      
+      
+      
+    
+
+ \subsubsection*{Group Members:}
+  
+      \begin{table}[!htp]
+      \centering
+\begin{tabular}{lc}
+ \DTLforeach{ThesisStudents}{\StudentName=Column1,\StudentID=Column2}{\textbf{\StudentName}&\ \ \ \textbf{\StudentID}\tabularnewline}
+     
+ 
+ 
+ \end{tabular}
+\end{table}
+
+  %\vspace{\stretch{1}}
+  
+ %\subsubsection*{Supervisor:}
+  \vspace*{42.0mm}
+
+  %\hspace*{15.0mm}
+    \begin{minipage}[t]{0.6\textwidth}
+    \hrule\medskip
+    \DTLforeach{Supervisor}{\SupervisorName=Column1,\SupervisorDesignation=Column2}{\SupervisorName\par\SupervisorDesignation\ \&\ Supervisor}\par
+    \cse\par
+    \aust
+  \end{minipage}
+
+ \vspace*{42.0mm}
+
+  %\hspace*{15.0mm}
+  \begin{minipage}[t]{0.6\textwidth}
+    \hrule\medskip
+    \DTLforeach{Head}{\HeadName=Column1}{\HeadName\par Professor\ \&\ Head}\par
+    \cse\par
+    \aust
+  \end{minipage}
+
+
+  %\vspace{\stretch{2}}
+    
+    
+    
+}
+
+% Thesis candidates' declaration
+% \def\thesiscandidatesdeclaration{
+%   \begingroup
+%   \begin{center}
+%     \textbf{{\Large CANDIDATES' DECLARATION}}
+%   \end{center}
+%   \addcontentsline{toc}{chapter}{\textbf{\normalsize{\emph{CANDIDATES' DECLARATION}}}}
+%   \vspace*{\stretch{1}}
+% We, hereby, declare that the \worktype presented in this report is the outcome of the investigation performed by us under the supervision of 
+%   \DTLforeach{Supervisor}{\SupervisorName=Column1,\SupervisorDesignation=Column2}{\SupervisorName}, Department of Computer Science and Engineering, Ahsanullah University of Science and Technology, Dhaka, Bangladesh. The work was spread over two final year courses, CSE400: Project and Thesis I and CSE450: Project and Thesis II, in accordance with the course curriculum of the Department for the Bachelor of Science in Computer Science and Engineering program.     
+%   \bigskip
+
+%   It is also declared that neither this \worktype\ nor any part thereof
+%   has been submitted anywhere else for the award of any degree,
+%   diploma or other qualifications.
+
+
+%   \DTLforeach{ThesisStudents}{\StudentName=Column1,\StudentID=Column2}{
+%     \vspace*{20.0mm}
+%     \begin{minipage}[t]{0.4\textwidth}
+%       \hrule\medskip
+%       \StudentName\par
+%       \StudentID
+%     \end{minipage}\par}
+  
+%   \vspace*{\stretch{2}}
+%   \endgroup
+    
+% }
+
+% Acknowledgement
+% \def\thesisacknowledgement{%
+%   \begin{center}
+%     \textbf{{\Large ACKNOWLEDGEMENT}}\\[60pt]
+%   \end{center}
+%   \addcontentsline{toc}{chapter}{\textbf{\normalsize{\emph{ACKNOWLEDGEMENT}}}}
+
+%   \@input {inputs/acknowledgement.tex}
+
+%   \vspace*{20.0mm}
+
+%   \begin{minipage}[t]{0.2\textwidth}
+%     Dhaka\par
+%     \thesisdate
+%   \end{minipage}%
+%   \hfill
+%   \begin{minipage}[t]{0.45\textwidth}
+%     \begin{enumerate}
+%       \vspace{-0.75\baselineskip}
+%       \DTLforeach{ThesisStudents}{\StudentName=Column1}{\item[]\StudentName}
+%     \end{enumerate}
+%   \end{minipage}}
+
+\def\thesisacknowledgement{%
+  \chapter*{Acknowledgement}%
+  \addcontentsline{toc}{chapter}{\textbf{\normalsize{\emph{ACKNOWLEDGEMENT}}}}%
+  \input{inputs/acknowledgement.tex}%
+}
+
+% Abstract
+\def\thesisabstract{%
+  \chapter*{Abstract}%
+  \thispagestyle{plain}%
+  \addcontentsline{toc}{chapter}{\textbf{\normalsize{\emph{ABSTRACT}}}}%
+  \normalsize
+  \input{inputs/abstract.tex}%
+}
+% Inclusion of lof and lot in toc
+\RequirePackage[nottoc,notbib]{tocbibind}
+
+%--------------------
+%Page header style
+\makeatletter
+    \let\stdchapter\chapter
+    \renewcommand*\chapter{%
+    \@ifstar{\starchapter}{\@dblarg\nostarchapter}}
+    \newcommand*\starchapter[1]{%
+        \stdchapter*{#1}
+        \thispagestyle{fancy}
+        \markboth{\MakeUppercase{#1}}{}
+    }
+    \def\nostarchapter[#1]#2{%
+        \stdchapter[{#1}]{#2}
+        \thispagestyle{fancy}
+    }
+\makeatother
+ 
+\setlength{\headheight}{15pt} 
+%------------------
+%Table of content font
+\RequirePackage{tocloft}
+%\RequirePackage{subfigure}
+%\usepackage[subfigure]{tocloft}
+\RequirePackage{subcaption}
+
+\renewcommand{\cfttoctitlefont} % ToC title
+             {\usefont{T1}{qhv}{b}{n}\selectfont\huge}
+\renewcommand{\cftchapfont} % chapter titles
+             {\usefont{T1}{qhv}{b}{n}\selectfont}
+\renewcommand{\cftsecfont} % section titles
+             {\usefont{T1}{bch}{m}{n}\selectfont}
+\renewcommand{\cftsubsecfont} % subsection titles
+             {\usefont{T1}{bch}{m}{n}\selectfont} 
+\renewcommand{\cftchappagefont} % chapter page numbers
+             {\usefont{T1}{bch}{b}{n}\selectfont}
+\renewcommand{\cftsecpagefont} % section page numbers
+             {\cftsecfont} 
+\renewcommand{\cftsubsecpagefont} % subsection page numbers
+             {\cftsubsecfont}
+\RequirePackage{etoolbox}
+\newtoggle{suppress@lof}
+\newtoggle{suppress@lot}
+\newtoggle{suppress@lo@}
+
+\def\suppresslistoffigures{\global\toggletrue{suppress@lof}}
+\def\suppresslistoftables{\global\toggletrue{suppress@lot}}
+\def\suppresslistofalgorithms{\global\toggletrue{suppress@lo@}}
+
+%TOC STYLE%
+
+%__________________________
+
+\def\listsandtoc{
+  % Table of contents
+  \tableofcontents
+
+  % List of figures, if not suppressed
+  \iftoggle{suppress@lof}{\relax}{\cleardoublepage
+    
+  \listoffigures}
+
+  % List of tables, if not suppressed
+  \iftoggle{suppress@lot}{\relax}{\cleardoublepage
+    
+  \listoftables}
+
+  % List of algorithms, if not suppressed
+  %\iftoggle{suppress@lo@}{\relax}{\cleardoublepage
+  %  \addcontentsline{toc}{chapter}{\listalgorithmname}
+  %  \listofalgorithms}
+}
+
+\def\mystartingmaterials{
+
+  \pagenumbering{Alph}
+  \thesistitlepage
+
+  \cleardoublepage
+  \pagenumbering{roman}
+  \setcounter{page}{1}
+ 
+  % \thesiscandidatesdeclaration
+
+  % \cleardoublepage
+  % \thesiscertificationpage
+
+  \cleardoublepage
+  \thesisacknowledgement
+
+  \cleardoublepage
+  \thesisabstract
+  
+  \cleardoublepage
+     \listsandtoc
+  \cleardoublepage
+
+  \pagenumbering{arabic}
+  \setcounter{page}{1}
+  \pagestyle{fancy}
+  
+}
+
+\RequirePackage{fancyhdr}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.250mm}
+\renewcommand{\footrulewidth}{0.0mm}
+\fancyheadoffset[R]{0.075\textwidth}
+\fancyhead[L]{\slshape \rightmark}
+\fancyhead[R]{\textbf{\thepage}}
+
+
+% For index creation
+\RequirePackage{imakeidx}
+
+% Version information at the end
+\RequirePackage[nofancy,notoday]{rcsinfo}
+\rcsInfo $Id: austcseugthesis.sty,v 2.0.1 2024/10/20 17:06:11 Raihan Exp $
+\RequirePackage{datetime}
+
+\AtEndDocument{%
+  \clearpage
+  \pagestyle{plain}
+  
+  \begingroup
+  
+  \flushright
+
+  \vspace*{0.0mm}
+  \vfill\vfill\vfill\vfill\vfill
+  \sffamily
+
+  Generated using Undergraduate Thesis \LaTeX\xspace Template,
+  Version~\rcsInfoRevision. \cse, \aust, Dhaka, Bangladesh.
+
+  \bigskip
+
+  \settimeformat{ampmtime}
+
+  This thesis was generated on~\today\xspace at~\currenttime.
+
+  \vfill
+
+  \endgroup}
+
+
+
+\endinput

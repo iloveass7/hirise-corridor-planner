@@ -1,0 +1,29 @@
+{
+  "verdict": "no_retrain",
+  "governing_metric": "auroc (point differences)",
+  "role": "informative only \u2014 Step 2 runs regardless and makes the final decision",
+  "auroc": {
+    "verdict": "no_retrain",
+    "pooled_drop": 0.0055449096383037855,
+    "worst_location": "Valleys_042016",
+    "worst_location_drop": 0.009998854272141644,
+    "locations_over_tol": [],
+    "locations_nan": [],
+    "tol_pooled": 0.01,
+    "tol_loc": 0.03,
+    "tol_full": 0.03
+  },
+  "prauc_informative_only": {
+    "verdict": "no_retrain",
+    "pooled_drop": -0.010116170950334347,
+    "worst_location": "Polar_057851",
+    "worst_location_drop": -0.0004740650197391956,
+    "locations_over_tol": [],
+    "locations_nan": [],
+    "tol_pooled": 0.01,
+    "tol_loc": 0.03,
+    "tol_full": 0.03
+  },
+  "smoke": false,
+  "note": ""
+}

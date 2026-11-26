@@ -1,0 +1,10 @@
+----- [2026-11-07 14:46:37] check_graphs ad_s0p5: conda run --no-capture-output -n research python scripts/check_graphs.py data/processed/graphs_A_ad_s0p5
+counts: {'test': 9741, 'val': 3820} (expected train 19075, val 3820, test 9741)
+bad: 0
+use_target_for_slic not False: 0
+----- [2026-11-07 14:47:43] check_graphs ad_s0p5: exit 0
+----- [2026-11-08 09:07:19] check_graphs ad_s0p5: conda run --no-capture-output -n research python scripts/check_graphs.py data/processed/graphs_A_ad_s0p5
+counts: {'test': 9741, 'val': 3820} (expected train 19075, val 3820, test 9741)
+bad: 0
+use_target_for_slic not False: 0
+----- [2026-11-08 09:09:11] check_graphs ad_s0p5: exit 0

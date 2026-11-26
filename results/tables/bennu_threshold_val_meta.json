@@ -1,0 +1,14 @@
+{
+  "rule": "D030",
+  "threshold": 0.5,
+  "positive_class": "safe",
+  "ckpt": "checkpoints/cnn_v3clean_s42_best.pt",
+  "manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+  "partial": false,
+  "n_tiles": 3820,
+  "n_locations": 7,
+  "d014_auroc_max_abs_diff": 0.0,
+  "minutes": 3.9932862281799317,
+  "torch": "2.5.1+cu121",
+  "device": "cuda"
+}

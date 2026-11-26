@@ -1,0 +1,59 @@
+{
+  "args": {
+    "graph_dir": "data/processed/graphs_physical_v3",
+    "manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "pairs": "results/pairs/pairs_val.csv",
+    "split": "val",
+    "gnn_ckpts": [
+      "checkpoints/gnn_noleak_s42.pt",
+      "checkpoints/gnn_noleak_s123.pt",
+      "checkpoints/gnn_noleak_s7.pt"
+    ],
+    "seeds": [
+      42,
+      123,
+      7
+    ],
+    "max_tiles": null,
+    "n_boot": 2000,
+    "boot_seed": 0,
+    "out_prefix": "results/tables/phase1_val",
+    "overwrite": false
+  },
+  "n_pairs": 76400,
+  "n_tiles": 3820,
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "heuristics": {
+    "legacy": [
+      "physics_weighted_legacy",
+      1.5
+    ],
+    "admissible": [
+      "admissible",
+      1.0
+    ]
+  },
+  "runtime_s": 1011.9,
+  "code": "uncommitted working tree",
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.5.1+cu121",
+    "pyg": "2.7.0",
+    "networkx": "3.6.1",
+    "numpy": "2.4.4",
+    "device": "cuda"
+  },
+  "notes": [
+    "GNN = deterministic eval forward, no MC dropout, no uncertainty penalty.",
+    "GNN checkpoints were trained on legacy_v2 labels; truth here is the graph dir's rule.",
+    "Location bootstrap over 7 val locations: CIs are wide."
+  ]
+}

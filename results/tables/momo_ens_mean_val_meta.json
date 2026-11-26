@@ -1,0 +1,158 @@
+{
+  "args": {
+    "val_manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "old_ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+    "new_ckpt": "ens:checkpoints/cnn_recipe2_s42_best.pt+checkpoints/momo_vitb16_s42_best.pt",
+    "px_per_tile": 2048,
+    "seed": 0,
+    "n_boot": 2000,
+    "boot_seed": 0,
+    "device": "auto",
+    "max_tiles_per_location": null,
+    "smoke": false,
+    "panel_dir": "results/diagnostics/momo_ens_mean_panels",
+    "no_panels": false,
+    "old_expected": "results/tables/cnn_recipe2_val_per_location.csv",
+    "old_expected_model": "new",
+    "tie_margin": 0.0,
+    "out_prefix": "results/tables/momo_ens_mean_val"
+  },
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_tiles": 3820,
+  "n_px": 7823360,
+  "old_expected": {
+    "path": "results/tables/cnn_recipe2_val_per_location.csv",
+    "model": "new"
+  },
+  "old_ckpt_reproduces_e016_step1": {
+    "max_abs_diff_auroc": 0.0,
+    "per_location": {
+      "Canyon Walls_059382": 0.0,
+      "Craters_017719": 0.0,
+      "Dunes_022534": 0.0,
+      "Gullies_012459": 0.0,
+      "Polar_057851": 0.0,
+      "Valleys_042016": 0.0,
+      "Volcanic_046700": 0.0
+    }
+  },
+  "old_ckpt": {
+    "epoch": 23,
+    "monitor": "val_pr_auc_loc_mean",
+    "best_metric": 0.34567999811946465,
+    "run_meta": {
+      "run_name": "cnn_recipe2_s42",
+      "target": "v3",
+      "seed": 42,
+      "init_mode": "imagenet",
+      "exclude_locations": [
+        "Volcanic_006712",
+        "Canyon Walls_067718",
+        "Canyon Walls_036307"
+      ],
+      "manifest_train": "data\\processed\\tile_manifest_physical_v3_train.csv",
+      "manifest_val": "data\\processed\\tile_manifest_physical_v3_val.csv",
+      "max_train_tiles": null,
+      "max_val_tiles": null,
+      "max_epochs": null,
+      "encoder_lr": 0.0001,
+      "loss_on_logits": true,
+      "aux_risk_weight": 0.1,
+      "select_on": "per_location_pr_auc",
+      "mae_checkpoint": null,
+      "arch": "deeplab_mbv3",
+      "periodic_every": 1
+    }
+  },
+  "new_ckpt": {
+    "kind": "ens_mean",
+    "members": [
+      {
+        "epoch": 23,
+        "monitor": "val_pr_auc_loc_mean",
+        "best_metric": 0.34567999811946465,
+        "run_meta": {
+          "run_name": "cnn_recipe2_s42",
+          "target": "v3",
+          "seed": 42,
+          "init_mode": "imagenet",
+          "exclude_locations": [
+            "Volcanic_006712",
+            "Canyon Walls_067718",
+            "Canyon Walls_036307"
+          ],
+          "manifest_train": "data\\processed\\tile_manifest_physical_v3_train.csv",
+          "manifest_val": "data\\processed\\tile_manifest_physical_v3_val.csv",
+          "max_train_tiles": null,
+          "max_val_tiles": null,
+          "max_epochs": null,
+          "encoder_lr": 0.0001,
+          "loss_on_logits": true,
+          "aux_risk_weight": 0.1,
+          "select_on": "per_location_pr_auc",
+          "mae_checkpoint": null,
+          "arch": "deeplab_mbv3",
+          "periodic_every": 1
+        }
+      },
+      {
+        "epoch": 30,
+        "monitor": "val_pr_auc_loc_mean",
+        "best_metric": 0.3199589605661876,
+        "run_meta": {
+          "run_name": "momo_vitb16_s42",
+          "target": "v3",
+          "seed": 42,
+          "init_mode": "momo_weights",
+          "exclude_locations": [
+            "Volcanic_006712",
+            "Canyon Walls_067718",
+            "Canyon Walls_036307"
+          ],
+          "manifest_train": "data\\processed\\tile_manifest_physical_v3_train.csv",
+          "manifest_val": "data\\processed\\tile_manifest_physical_v3_val.csv",
+          "max_train_tiles": null,
+          "max_val_tiles": null,
+          "max_epochs": null,
+          "encoder_lr": 0.0001,
+          "loss_on_logits": true,
+          "aux_risk_weight": 0.0,
+          "select_on": "per_location_pr_auc",
+          "mae_checkpoint": null,
+          "arch": "momo_vitb16",
+          "momo_weights": "checkpoints/external/momo_vitb16_tensors.pt",
+          "decoder_lr": 0.001,
+          "layer_decay": 0.65,
+          "batch_size": 4,
+          "grad_accum": 2,
+          "periodic_every": 0
+        }
+      }
+    ]
+  },
+  "panels": [
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\diagnostics\\momo_ens_mean_panels\\Valleys_042016_r00768_c02560.png",
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\diagnostics\\momo_ens_mean_panels\\Gullies_012459_r07424_c02560.png",
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\diagnostics\\momo_ens_mean_panels\\Gullies_012459_r05376_c01536.png",
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\diagnostics\\momo_ens_mean_panels\\Craters_017719_r08192_c02816.png",
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\diagnostics\\momo_ens_mean_panels\\Craters_017719_r06400_c03584.png"
+  ],
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "python": "3.12.13",
+  "runtime_s": 339.0,
+  "code": "uncommitted working tree",
+  "notes": [
+    "deciding metric: unweighted mean of 7 per-location AUROCs (D013)",
+    "pooled metrics mix between-location prevalence (K018)",
+    "Wilcoxon over 7 locations: p floor 0.0156 (K019)"
+  ]
+}

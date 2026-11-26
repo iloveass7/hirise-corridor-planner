@@ -1,0 +1,36 @@
+{
+  "fires": true,
+  "a_auroc_gap": 0.1318110699155045,
+  "a_fires": true,
+  "b_ece_train": 0.16580860779669898,
+  "b_ece_val": 0.18907847206656386,
+  "b_ratio": 0.8769301231624461,
+  "b_fires": false,
+  "rule": "fires iff mean-loc AUROC(train) - (val) > 0.03 OR pooled ECE(train) < 0.5 * ECE(val) (D018)",
+  "partial": false,
+  "ckpt": "checkpoints/cnn_v3clean_s42_best.pt",
+  "minutes": 22.349801671504974,
+  "val_reproduces_d014_max_abs_diff": 0.0,
+  "train": {
+    "mean_location_auroc": 0.8539549394624384,
+    "mean_location_prauc": 0.5489748154913703,
+    "auroc": 0.9225286663825273,
+    "prauc": 0.75183529435146,
+    "ece15": 0.16580860779669898,
+    "brier": 0.10874798411917062,
+    "prevalence": 0.16676673270686754,
+    "n_px": 33474560,
+    "n_locations": 26
+  },
+  "val": {
+    "mean_location_auroc": 0.7221438695469339,
+    "mean_location_prauc": 0.2980964049849693,
+    "auroc": 0.833337448470602,
+    "prauc": 0.5731439588849937,
+    "ece15": 0.18907847206656386,
+    "brier": 0.1350816916279706,
+    "prevalence": 0.15351792580170157,
+    "n_px": 7823360,
+    "n_locations": 7
+  }
+}

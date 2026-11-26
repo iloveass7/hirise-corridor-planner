@@ -1,0 +1,51 @@
+stem,alias,png,hazard_frac,verdict (right/wrong/unclear),notes
+Canyon Walls_059382_r00512_c00000,Canyon Walls_059382,Canyon Walls_059382_r00512_c00000.png,0.3832,wrong,hazard dominated by DTM triangulation facets + speckle
+Canyon Walls_059382_r00512_c02560,Canyon Walls_059382,Canyon Walls_059382_r00512_c02560.png,0.4344,unclear,ridge hazards plausible; upper half facets
+Canyon Walls_059382_r00768_c01536,Canyon Walls_059382,Canyon Walls_059382_r00768_c01536.png,0.6181,unclear,bright bedrock slope plausible; dune-field speckle
+Canyon Walls_059382_r01280_c01792,Canyon Walls_059382,Canyon Walls_059382_r01280_c01792.png,0.2675,right,hazards follow ridges; minor speckle
+Canyon Walls_059382_r01536_c03584,Canyon Walls_059382,Canyon Walls_059382_r01536_c03584.png,0.3411,right,hazards follow scarps
+Canyon Walls_059382_r02048_c01280,Canyon Walls_059382,Canyon Walls_059382_r02048_c01280.png,0.1975,unclear,ripple-field speckle (DTM noise or real small-scale slopes)
+Canyon Walls_059382_r02304_c02304,Canyon Walls_059382,Canyon Walls_059382_r02304_c02304.png,0.1357,unclear,scarp correct; ripple speckle
+Canyon Walls_059382_r02816_c01280,Canyon Walls_059382,Canyon Walls_059382_r02816_c01280.png,0.2991,wrong,facets + speckle
+Canyon Walls_059382_r04864_c02816,Canyon Walls_059382,Canyon Walls_059382_r04864_c02816.png,0.2876,right,ridges; some speckle
+Canyon Walls_059382_r05376_c00768,Canyon Walls_059382,Canyon Walls_059382_r05376_c00768.png,0.3004,right,scarp
+Canyon Walls_059382_r05888_c01536,Canyon Walls_059382,Canyon Walls_059382_r05888_c01536.png,0.4347,unclear,scarp correct; widespread speckle (43 %)
+Canyon Walls_059382_r07936_c04352,Canyon Walls_059382,Canyon Walls_059382_r07936_c04352.png,0.2344,wrong,large interpolation facets
+Canyon Walls_059382_r11264_c01792,Canyon Walls_059382,Canyon Walls_059382_r11264_c01792.png,0.1293,unclear,facets/speckle on rugged plain
+Craters_017719_r00256_c03072,Craters_017719,Craters_017719_r00256_c03072.png,0.2869,wrong,speckle on ripple plain; DTM striping
+Craters_017719_r05376_c02560,Craters_017719,Craters_017719_r05376_c02560.png,0.8205,right,steep crater wall (82 %); striping noise
+Craters_017719_r05888_c03328,Craters_017719,Craters_017719_r05888_c03328.png,0.6566,right,crater wall slope
+Craters_017719_r06400_c03584,Craters_017719,Craters_017719_r06400_c03584.png,0.7717,right,crater wall + scarp
+Craters_017719_r07936_c01792,Craters_017719,Craters_017719_r07936_c01792.png,0.1552,wrong,speckle on flat cratered plain; DTM stripe noise
+Craters_017719_r08192_c02816,Craters_017719,Craters_017719_r08192_c02816.png,0.1366,unclear,crater rims correct; speckle on plain
+Craters_017719_r13056_c04864,Craters_017719,Craters_017719_r13056_c04864.png,0.0158,right,near-flat; few hazards
+Dunes_022534_r01024_c04352,Dunes_022534,Dunes_022534_r01024_c04352.png,0.0000,right,"flat plain, 0 %"
+Dunes_022534_r02048_c01536,Dunes_022534,Dunes_022534_r02048_c01536.png,0.0007,right,"flat, seam not flagged"
+Dunes_022534_r03840_c05888,Dunes_022534,Dunes_022534_r03840_c05888.png,0.0082,right,flat; tiny seam artefact flagged
+Dunes_022534_r04608_c02816,Dunes_022534,Dunes_022534_r04608_c02816.png,0.0001,right,flat
+Dunes_022534_r04864_c02816,Dunes_022534,Dunes_022534_r04864_c02816.png,0.0001,right,flat
+Dunes_022534_r05888_c06144,Dunes_022534,Dunes_022534_r05888_c06144.png,0.0001,right,flat
+Gullies_012459_r00768_c02048,Gullies_012459,Gullies_012459_r00768_c02048.png,0.0051,right,crater wall
+Gullies_012459_r00768_c02304,Gullies_012459,Gullies_012459_r00768_c02304.png,0.0022,right,small crater rims
+Gullies_012459_r01280_c03840,Gullies_012459,Gullies_012459_r01280_c03840.png,0.0093,right,crater rims
+Gullies_012459_r01536_c03328,Gullies_012459,Gullies_012459_r01536_c03328.png,0.0009,right,flat
+Gullies_012459_r03840_c03840,Gullies_012459,Gullies_012459_r03840_c03840.png,0.0030,right,crater rim
+Gullies_012459_r04608_c03072,Gullies_012459,Gullies_012459_r04608_c03072.png,0.7957,unclear,80 % on smooth bright slope; maybe a genuine crater wall
+Gullies_012459_r05120_c04352,Gullies_012459,Gullies_012459_r05120_c04352.png,0.0026,right,small rims
+Gullies_012459_r05376_c01536,Gullies_012459,Gullies_012459_r05376_c01536.png,0.2298,unclear,streaky speckle on slope
+Gullies_012459_r05888_c05376,Gullies_012459,Gullies_012459_r05888_c05376.png,0.0028,right,rims
+Gullies_012459_r06144_c04352,Gullies_012459,Gullies_012459_r06144_c04352.png,0.0017,right,rims
+Gullies_012459_r07168_c03584,Gullies_012459,Gullies_012459_r07168_c03584.png,0.0093,right,rims
+Gullies_012459_r07424_c02560,Gullies_012459,Gullies_012459_r07424_c02560.png,0.0208,right,rims
+Polar_057851_r03584_c03840,Polar_057851,Polar_057851_r03584_c03840.png,0.0001,right,"flat; seam in risk, not in mask"
+Polar_057851_r03840_c02048,Polar_057851,Polar_057851_r03840_c02048.png,0.0000,right,flat; seam not flagged
+Valleys_042016_r00768_c02560,Valleys_042016,Valleys_042016_r00768_c02560.png,0.0101,right,scarp edges
+Valleys_042016_r03328_c04352,Valleys_042016,Valleys_042016_r03328_c04352.png,0.0291,unclear,facet/seam artefact lower left
+Valleys_042016_r03840_c01024,Valleys_042016,Valleys_042016_r03840_c01024.png,0.0175,right,edges
+Valleys_042016_r05632_c01024,Valleys_042016,Valleys_042016_r05632_c01024.png,0.0583,right,crater/scarp edges
+Valleys_042016_r05632_c03584,Valleys_042016,Valleys_042016_r05632_c03584.png,0.1091,right,scarp
+Valleys_042016_r06400_c00768,Valleys_042016,Valleys_042016_r06400_c00768.png,0.0480,right,edges
+Valleys_042016_r06656_c04096,Valleys_042016,Valleys_042016_r06656_c04096.png,0.0485,right,scarp
+Valleys_042016_r09472_c01536,Valleys_042016,Valleys_042016_r09472_c01536.png,0.0414,right,edges
+Volcanic_046700_r02048_c01280,Volcanic_046700,Volcanic_046700_r02048_c01280.png,0.0114,right,ridge edges
+Volcanic_046700_r06400_c01536,Volcanic_046700,Volcanic_046700_r06400_c01536.png,0.0453,right,lava-front scarp

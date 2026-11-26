@@ -1,0 +1,729 @@
+scope,alias,method,limit,value
+all,Canyon Walls_074396,straight,strict,0.00034904013961605586
+all,Canyon Walls_074900,straight,strict,0.18533697632058288
+all,Craters_010245,straight,strict,0.6994269340974212
+all,Craters_089104,straight,strict,0.041346153846153845
+all,Dunes_020135,straight,strict,0.5436627906976744
+all,Dunes_023106,straight,strict,0.13467202141900936
+all,Gullies_005943,straight,strict,0.02196734059097978
+all,Gullies_025322,straight,strict,0.5252491694352159
+all,Polar_023009,straight,strict,0.049019607843137254
+all,Polar_049106,straight,strict,0.24693654266958426
+all,Valleys_002814,straight,strict,0.47150336574420343
+all,Valleys_029246,straight,strict,0.1297724399494311
+all,Volcanic_060706,straight,strict,0.09802452316076295
+all,Volcanic_064700,straight,strict,0.2713926174496644
+all,Canyon Walls_074396,straight,le_10px,0.009162303664921465
+all,Canyon Walls_074900,straight,le_10px,0.45
+all,Craters_010245,straight,le_10px,0.7730659025787966
+all,Craters_089104,straight,le_10px,0.3400641025641026
+all,Dunes_020135,straight,le_10px,0.8280232558139535
+all,Dunes_023106,straight,le_10px,0.8008032128514057
+all,Gullies_005943,straight,le_10px,0.061314152410575425
+all,Gullies_025322,straight,le_10px,0.739327242524917
+all,Polar_023009,straight,le_10px,0.3323529411764706
+all,Polar_049106,straight,le_10px,0.9457330415754923
+all,Valleys_002814,straight,le_10px,0.743754674644727
+all,Valleys_029246,straight,le_10px,0.3925410872313527
+all,Volcanic_060706,straight,le_10px,0.6619891008174387
+all,Volcanic_064700,straight,le_10px,0.9140939597315436
+all,Canyon Walls_074396,straight,le_20px,0.027225130890052355
+all,Canyon Walls_074900,straight,le_20px,0.5166666666666667
+all,Craters_010245,straight,le_20px,0.8021489971346705
+all,Craters_089104,straight,le_20px,0.5942307692307692
+all,Dunes_020135,straight,le_20px,0.9043023255813953
+all,Dunes_023106,straight,le_20px,0.9175368139223561
+all,Gullies_005943,straight,le_20px,0.11030326594090202
+all,Gullies_025322,straight,le_20px,0.7961378737541528
+all,Polar_023009,straight,le_20px,0.5911764705882353
+all,Polar_049106,straight,le_20px,0.9887308533916849
+all,Valleys_002814,straight,le_20px,0.8112191473448018
+all,Valleys_029246,straight,le_20px,0.5131479140328697
+all,Volcanic_060706,straight,le_20px,0.8907356948228883
+all,Volcanic_064700,straight,le_20px,0.9765939597315436
+all,Canyon Walls_074396,straight,le_30px,0.05471204188481675
+all,Canyon Walls_074900,straight,le_30px,0.5711293260473589
+all,Craters_010245,straight,le_30px,0.8265042979942694
+all,Craters_089104,straight,le_30px,0.7477564102564103
+all,Dunes_020135,straight,le_30px,0.9434302325581395
+all,Dunes_023106,straight,le_30px,0.9499330655957162
+all,Gullies_005943,straight,le_30px,0.1713063763608087
+all,Gullies_025322,straight,le_30px,0.826702657807309
+all,Polar_023009,straight,le_30px,0.8127450980392157
+all,Polar_049106,straight,le_30px,0.9952954048140044
+all,Valleys_002814,straight,le_30px,0.8416604338070307
+all,Valleys_029246,straight,le_30px,0.5917193426042984
+all,Volcanic_060706,straight,le_30px,0.9604904632152589
+all,Volcanic_064700,straight,le_30px,0.9931208053691275
+all,Canyon Walls_074396,straight,le_10pct,0.03795811518324607
+all,Canyon Walls_074900,straight,le_10pct,0.5576502732240437
+all,Craters_010245,straight,le_10pct,0.8222063037249283
+all,Craters_089104,straight,le_10pct,0.7493589743589744
+all,Dunes_020135,straight,le_10pct,0.9438372093023256
+all,Dunes_023106,straight,le_10pct,0.9501338688085676
+all,Gullies_005943,straight,le_10pct,0.15019440124416797
+all,Gullies_025322,straight,le_10pct,0.8235049833887044
+all,Polar_023009,straight,le_10pct,0.8151960784313725
+all,Polar_049106,straight,le_10pct,0.9958424507658643
+all,Valleys_002814,straight,le_10pct,0.8416604338070307
+all,Valleys_029246,straight,le_10pct,0.5838179519595449
+all,Volcanic_060706,straight,le_10pct,0.9628065395095368
+all,Volcanic_064700,straight,le_10pct,0.9930369127516778
+all,Canyon Walls_074396,straight,le_20pct,0.14834205933682373
+all,Canyon Walls_074900,straight,le_20pct,0.7155737704918033
+all,Craters_010245,straight,le_20pct,0.8690544412607449
+all,Craters_089104,straight,le_20pct,0.9003205128205128
+all,Dunes_020135,straight,le_20pct,0.9792441860465116
+all,Dunes_023106,straight,le_20pct,0.9842034805890227
+all,Gullies_005943,straight,le_20pct,0.33996889580093315
+all,Gullies_025322,straight,le_20pct,0.8803571428571428
+all,Polar_023009,straight,le_20pct,0.9926470588235294
+all,Polar_049106,straight,le_20pct,1.0
+all,Valleys_002814,straight,le_20pct,0.8906507105459985
+all,Valleys_029246,straight,le_20pct,0.7129582806573957
+all,Volcanic_060706,straight,le_20pct,0.9989782016348774
+all,Volcanic_064700,straight,le_20pct,0.999496644295302
+all,Canyon Walls_074396,straight,le_50pct,0.7844677137870855
+all,Canyon Walls_074900,straight,le_50pct,0.9916211293260474
+all,Craters_010245,straight,le_50pct,0.9398280802292264
+all,Craters_089104,straight,le_50pct,0.9637820512820513
+all,Dunes_020135,straight,le_50pct,0.9973255813953489
+all,Dunes_023106,straight,le_50pct,0.9992637215528781
+all,Gullies_005943,straight,le_50pct,0.6919906687402799
+all,Gullies_025322,straight,le_50pct,0.9632059800664452
+all,Polar_023009,straight,le_50pct,1.0
+all,Polar_049106,straight,le_50pct,1.0
+all,Valleys_002814,straight,le_50pct,0.9546372475691848
+all,Valleys_029246,straight,le_50pct,0.915802781289507
+all,Volcanic_060706,straight,le_50pct,1.0
+all,Volcanic_064700,straight,le_50pct,1.0
+all,Canyon Walls_074396,px,strict,0.00017452006980802793
+all,Canyon Walls_074900,px,strict,0.1947176684881603
+all,Craters_010245,px,strict,0.7058739255014327
+all,Craters_089104,px,strict,0.09358974358974359
+all,Dunes_020135,px,strict,0.6505813953488372
+all,Dunes_023106,px,strict,0.25542168674698795
+all,Gullies_005943,px,strict,0.026244167962674963
+all,Gullies_025322,px,strict,0.5470099667774087
+all,Polar_023009,px,strict,0.07107843137254902
+all,Polar_049106,px,strict,0.3227571115973742
+all,Valleys_002814,px,strict,0.5766641735228123
+all,Valleys_029246,px,strict,0.13773704171934262
+all,Volcanic_060706,px,strict,0.19271117166212534
+all,Volcanic_064700,px,strict,0.3957214765100671
+all,Canyon Walls_074396,px,le_10px,0.011431064572425828
+all,Canyon Walls_074900,px,le_10px,0.4540983606557377
+all,Craters_010245,px,le_10px,0.7869627507163324
+all,Craters_089104,px,le_10px,0.55
+all,Dunes_020135,px,le_10px,0.9180232558139535
+all,Dunes_023106,px,le_10px,0.8526773761713521
+all,Gullies_005943,px,le_10px,0.07989891135303266
+all,Gullies_025322,px,le_10px,0.7535299003322259
+all,Polar_023009,px,le_10px,0.45441176470588235
+all,Polar_049106,px,le_10px,0.9614879649890591
+all,Valleys_002814,px,le_10px,0.7953253552729993
+all,Valleys_029246,px,le_10px,0.4147281921618205
+all,Volcanic_060706,px,le_10px,0.8653269754768392
+all,Volcanic_064700,px,le_10px,0.9685402684563759
+all,Canyon Walls_074396,px,le_20px,0.0387434554973822
+all,Canyon Walls_074900,px,le_20px,0.5233151183970857
+all,Craters_010245,px,le_20px,0.8260744985673353
+all,Craters_089104,px,le_20px,0.7698717948717949
+all,Dunes_020135,px,le_20px,0.9545348837209302
+all,Dunes_023106,px,le_20px,0.9314591700133869
+all,Gullies_005943,px,le_20px,0.13160964230171074
+all,Gullies_025322,px,le_20px,0.8056478405315615
+all,Polar_023009,px,le_20px,0.7495098039215686
+all,Polar_049106,px,le_20px,0.9902625820568928
+all,Valleys_002814,px,le_20px,0.8421091997008228
+all,Valleys_029246,px,le_20px,0.5304677623261694
+all,Volcanic_060706,px,le_20px,0.9784741144414169
+all,Volcanic_064700,px,le_20px,0.9961409395973154
+all,Canyon Walls_074396,px,le_30px,0.08045375218150087
+all,Canyon Walls_074900,px,le_30px,0.5795081967213115
+all,Craters_010245,px,le_30px,0.8504297994269341
+all,Craters_089104,px,le_30px,0.8580128205128205
+all,Dunes_020135,px,le_30px,0.9665697674418605
+all,Dunes_023106,px,le_30px,0.9594377510040161
+all,Gullies_005943,px,le_30px,0.19451788491446345
+all,Gullies_025322,px,le_30px,0.8369601328903654
+all,Polar_023009,px,le_30px,0.9245098039215687
+all,Polar_049106,px,le_30px,0.9964989059080963
+all,Valleys_002814,px,le_30px,0.8678010471204188
+all,Valleys_029246,px,le_30px,0.5987357774968395
+all,Volcanic_060706,px,le_30px,0.9961171662125341
+all,Volcanic_064700,px,le_30px,0.999496644295302
+all,Canyon Walls_074396,px,le_10pct,0.06666666666666667
+all,Canyon Walls_074900,px,le_10pct,0.5730418943533697
+all,Craters_010245,px,le_10pct,0.8492836676217765
+all,Craters_089104,px,le_10pct,0.8705128205128205
+all,Dunes_020135,px,le_10pct,0.9705232558139535
+all,Dunes_023106,px,le_10pct,0.9647925033467202
+all,Gullies_005943,px,le_10pct,0.18087091757387247
+all,Gullies_025322,px,le_10pct,0.8351328903654485
+all,Polar_023009,px,le_10pct,0.9529411764705882
+all,Polar_049106,px,le_10pct,0.9964989059080963
+all,Valleys_002814,px,le_10pct,0.8698578908002992
+all,Valleys_029246,px,le_10pct,0.5984829329962074
+all,Volcanic_060706,px,le_10pct,0.9965258855585831
+all,Volcanic_064700,px,le_10pct,0.9996644295302013
+all,Canyon Walls_074396,px,le_20pct,0.2801919720767888
+all,Canyon Walls_074900,px,le_20pct,0.7455373406193079
+all,Craters_010245,px,le_20pct,0.8972779369627507
+all,Craters_089104,px,le_20pct,0.933974358974359
+all,Dunes_020135,px,le_20pct,0.9869186046511628
+all,Dunes_023106,px,le_20pct,0.9914323962516733
+all,Gullies_005943,px,le_20pct,0.383398133748056
+all,Gullies_025322,px,le_20pct,0.8897840531561462
+all,Polar_023009,px,le_20pct,0.9995098039215686
+all,Polar_049106,px,le_20pct,0.999890590809628
+all,Valleys_002814,px,le_20pct,0.9104712041884817
+all,Valleys_029246,px,le_20pct,0.713653603034134
+all,Volcanic_060706,px,le_20pct,1.0
+all,Volcanic_064700,px,le_20pct,1.0
+all,Canyon Walls_074396,px,le_50pct,0.9240837696335078
+all,Canyon Walls_074900,px,le_50pct,0.9911657559198542
+all,Craters_010245,px,le_50pct,0.9541547277936963
+all,Craters_089104,px,le_50pct,0.9657051282051282
+all,Dunes_020135,px,le_50pct,0.9990116279069767
+all,Dunes_023106,px,le_50pct,0.9997991967871486
+all,Gullies_005943,px,le_50pct,0.72099533437014
+all,Gullies_025322,px,le_50pct,0.9676495016611296
+all,Polar_023009,px,le_50pct,1.0
+all,Polar_049106,px,le_50pct,1.0
+all,Valleys_002814,px,le_50pct,0.9670905011219147
+all,Valleys_029246,px,le_50pct,0.9171302149178255
+all,Volcanic_060706,px,le_50pct,1.0
+all,Volcanic_064700,px,le_50pct,1.0
+all,Canyon Walls_074396,sp_k1,strict,0.00017452006980802793
+all,Canyon Walls_074900,sp_k1,strict,0.19581056466302368
+all,Craters_010245,sp_k1,strict,0.7050143266475645
+all,Craters_089104,sp_k1,strict,0.09391025641025641
+all,Dunes_020135,sp_k1,strict,0.6479651162790697
+all,Dunes_023106,sp_k1,strict,0.2499330655957162
+all,Gullies_005943,sp_k1,strict,0.026283048211508554
+all,Gullies_025322,sp_k1,strict,0.5476744186046512
+all,Polar_023009,sp_k1,strict,0.07303921568627451
+all,Polar_049106,sp_k1,strict,0.3148796498905908
+all,Valleys_002814,sp_k1,strict,0.5735976065818997
+all,Valleys_029246,sp_k1,strict,0.13697850821744628
+all,Volcanic_060706,sp_k1,strict,0.19189373297002724
+all,Volcanic_064700,sp_k1,strict,0.3920302013422819
+all,Canyon Walls_074396,sp_k1,le_10px,0.011082024432809773
+all,Canyon Walls_074900,sp_k1,le_10px,0.4512750455373406
+all,Craters_010245,sp_k1,le_10px,0.7853868194842407
+all,Craters_089104,sp_k1,le_10px,0.548397435897436
+all,Dunes_020135,sp_k1,le_10px,0.9152906976744186
+all,Dunes_023106,sp_k1,le_10px,0.8514056224899599
+all,Gullies_005943,sp_k1,le_10px,0.07853810264385692
+all,Gullies_025322,sp_k1,le_10px,0.7523671096345514
+all,Polar_023009,sp_k1,le_10px,0.4504901960784314
+all,Polar_049106,sp_k1,le_10px,0.9605032822757111
+all,Valleys_002814,sp_k1,le_10px,0.7950635751682872
+all,Valleys_029246,sp_k1,le_10px,0.41422250316055625
+all,Volcanic_060706,sp_k1,le_10px,0.8602179836512261
+all,Volcanic_064700,sp_k1,le_10px,0.9681208053691275
+all,Canyon Walls_074396,sp_k1,le_20px,0.03900523560209424
+all,Canyon Walls_074900,sp_k1,le_20px,0.5199453551912568
+all,Craters_010245,sp_k1,le_20px,0.8232091690544413
+all,Craters_089104,sp_k1,le_20px,0.7660256410256411
+all,Dunes_020135,sp_k1,le_20px,0.9530232558139535
+all,Dunes_023106,sp_k1,le_20px,0.929718875502008
+all,Gullies_005943,sp_k1,le_20px,0.13013219284603422
+all,Gullies_025322,sp_k1,le_20px,0.8047757475083056
+all,Polar_023009,sp_k1,le_20px,0.75
+all,Polar_049106,sp_k1,le_20px,0.9901531728665208
+all,Valleys_002814,sp_k1,le_20px,0.8413612565445027
+all,Valleys_029246,sp_k1,le_20px,0.5292667509481669
+all,Volcanic_060706,sp_k1,le_20px,0.9764305177111716
+all,Volcanic_064700,sp_k1,le_20px,0.9953859060402684
+all,Canyon Walls_074396,sp_k1,le_30px,0.07940663176265271
+all,Canyon Walls_074900,sp_k1,le_30px,0.577959927140255
+all,Craters_010245,sp_k1,le_30px,0.8489971346704871
+all,Craters_089104,sp_k1,le_30px,0.8544871794871794
+all,Dunes_020135,sp_k1,le_30px,0.9657558139534884
+all,Dunes_023106,sp_k1,le_30px,0.9581659973226239
+all,Gullies_005943,sp_k1,le_30px,0.1927293934681182
+all,Gullies_025322,sp_k1,le_30px,0.8360880398671097
+all,Polar_023009,sp_k1,le_30px,0.921078431372549
+all,Polar_049106,sp_k1,le_30px,0.9962800875273523
+all,Valleys_002814,sp_k1,le_30px,0.8675392670157068
+all,Valleys_029246,sp_k1,le_30px,0.5979140328697851
+all,Volcanic_060706,sp_k1,le_30px,0.9950953678474115
+all,Volcanic_064700,sp_k1,le_30px,0.9996644295302013
+all,Canyon Walls_074396,sp_k1,le_10pct,0.06631762652705062
+all,Canyon Walls_074900,sp_k1,le_10pct,0.5731329690346084
+all,Craters_010245,sp_k1,le_10pct,0.848567335243553
+all,Craters_089104,sp_k1,le_10pct,0.8692307692307693
+all,Dunes_020135,sp_k1,le_10pct,0.9711627906976744
+all,Dunes_023106,sp_k1,le_10pct,0.9645917001338689
+all,Gullies_005943,sp_k1,le_10pct,0.1801710730948678
+all,Gullies_025322,sp_k1,le_10pct,0.8357558139534884
+all,Polar_023009,sp_k1,le_10pct,0.9549019607843138
+all,Polar_049106,sp_k1,le_10pct,0.9969365426695842
+all,Valleys_002814,sp_k1,le_10pct,0.8707554225878833
+all,Valleys_029246,sp_k1,le_10pct,0.6001264222503161
+all,Volcanic_060706,sp_k1,le_10pct,0.9965940054495913
+all,Volcanic_064700,sp_k1,le_10pct,0.9995805369127517
+all,Canyon Walls_074396,sp_k1,le_20pct,0.27591623036649215
+all,Canyon Walls_074900,sp_k1,le_20pct,0.7466302367941712
+all,Craters_010245,sp_k1,le_20pct,0.8965616045845273
+all,Craters_089104,sp_k1,le_20pct,0.933974358974359
+all,Dunes_020135,sp_k1,le_20pct,0.9867441860465116
+all,Dunes_023106,sp_k1,le_20pct,0.9912985274431058
+all,Gullies_005943,sp_k1,le_20pct,0.38308709175738725
+all,Gullies_025322,sp_k1,le_20pct,0.8897009966777408
+all,Polar_023009,sp_k1,le_20pct,0.9995098039215686
+all,Polar_049106,sp_k1,le_20pct,0.999890590809628
+all,Valleys_002814,sp_k1,le_20pct,0.9112939416604338
+all,Valleys_029246,sp_k1,le_20pct,0.7140960809102402
+all,Volcanic_060706,sp_k1,le_20pct,1.0
+all,Volcanic_064700,sp_k1,le_20pct,1.0
+all,Canyon Walls_074396,sp_k1,le_50pct,0.9208551483420593
+all,Canyon Walls_074900,sp_k1,le_50pct,0.9912568306010929
+all,Craters_010245,sp_k1,le_50pct,0.9535816618911175
+all,Craters_089104,sp_k1,le_50pct,0.9657051282051282
+all,Dunes_020135,sp_k1,le_50pct,0.9988953488372093
+all,Dunes_023106,sp_k1,le_50pct,0.9997991967871486
+all,Gullies_005943,sp_k1,le_50pct,0.7211508553654743
+all,Gullies_025322,sp_k1,le_50pct,0.9674833887043189
+all,Polar_023009,sp_k1,le_50pct,1.0
+all,Polar_049106,sp_k1,le_50pct,1.0
+all,Valleys_002814,sp_k1,le_50pct,0.9678384442782348
+all,Valleys_029246,sp_k1,le_50pct,0.9171934260429836
+all,Volcanic_060706,sp_k1,le_50pct,1.0
+all,Volcanic_064700,sp_k1,le_50pct,1.0
+all,Canyon Walls_074396,oracle,strict,0.10724258289703316
+all,Canyon Walls_074900,oracle,strict,0.568488160291439
+all,Craters_010245,oracle,strict,0.8053008595988539
+all,Craters_089104,oracle,strict,0.7778846153846154
+all,Dunes_020135,oracle,strict,0.940639534883721
+all,Dunes_023106,oracle,strict,0.9669344042838018
+all,Gullies_005943,oracle,strict,0.2635692068429238
+all,Gullies_025322,oracle,strict,0.7681478405315615
+all,Polar_023009,oracle,strict,0.9112745098039216
+all,Polar_049106,oracle,strict,0.999562363238512
+all,Valleys_002814,oracle,strict,0.8035527299925206
+all,Valleys_029246,oracle,strict,0.6056890012642225
+all,Volcanic_060706,oracle,strict,0.9907356948228883
+all,Volcanic_064700,oracle,strict,0.9697986577181208
+all,Canyon Walls_074396,oracle,le_10px,0.4268760907504363
+all,Canyon Walls_074900,oracle,le_10px,0.8314207650273224
+all,Craters_010245,oracle,le_10px,0.8727793696275071
+all,Craters_089104,oracle,le_10px,0.9416666666666667
+all,Dunes_020135,oracle,le_10px,0.9700581395348837
+all,Dunes_023106,oracle,le_10px,0.9912315930388219
+all,Gullies_005943,oracle,le_10px,0.5127138413685848
+all,Gullies_025322,oracle,le_10px,0.8666112956810631
+all,Polar_023009,oracle,le_10px,1.0
+all,Polar_049106,oracle,le_10px,1.0
+all,Valleys_002814,oracle,le_10px,0.8783470456245326
+all,Valleys_029246,oracle,le_10px,0.7719974715549937
+all,Volcanic_060706,oracle,le_10px,1.0
+all,Volcanic_064700,oracle,le_10px,1.0
+all,Canyon Walls_074396,oracle,le_20px,0.6132635253054102
+all,Canyon Walls_074900,oracle,le_20px,0.9239526411657559
+all,Craters_010245,oracle,le_20px,0.9051575931232092
+all,Craters_089104,oracle,le_20px,0.9560897435897436
+all,Dunes_020135,oracle,le_20px,0.974360465116279
+all,Dunes_023106,oracle,le_20px,0.9972556894243642
+all,Gullies_005943,oracle,le_20px,0.5924961119751166
+all,Gullies_025322,oracle,le_20px,0.9001245847176079
+all,Polar_023009,oracle,le_20px,1.0
+all,Polar_049106,oracle,le_20px,1.0
+all,Valleys_002814,oracle,le_20px,0.906245325355273
+all,Valleys_029246,oracle,le_20px,0.831921618204804
+all,Volcanic_060706,oracle,le_20px,1.0
+all,Volcanic_064700,oracle,le_20px,1.0
+all,Canyon Walls_074396,oracle,le_30px,0.7334205933682374
+all,Canyon Walls_074900,oracle,le_30px,0.9603825136612022
+all,Craters_010245,oracle,le_30px,0.9206303724928366
+all,Craters_089104,oracle,le_30px,0.9580128205128206
+all,Dunes_020135,oracle,le_30px,0.9809302325581395
+all,Dunes_023106,oracle,le_30px,0.9992637215528781
+all,Gullies_005943,oracle,le_30px,0.651438569206843
+all,Gullies_025322,oracle,le_30px,0.9220099667774087
+all,Polar_023009,oracle,le_30px,1.0
+all,Polar_049106,oracle,le_30px,1.0
+all,Valleys_002814,oracle,le_30px,0.9218025430067315
+all,Valleys_029246,oracle,le_30px,0.8716182048040455
+all,Volcanic_060706,oracle,le_30px,1.0
+all,Volcanic_064700,oracle,le_30px,1.0
+all,Canyon Walls_074396,oracle,le_10pct,0.8266143106457242
+all,Canyon Walls_074900,oracle,le_10pct,0.9816939890710382
+all,Craters_010245,oracle,le_10pct,0.9259312320916906
+all,Craters_089104,oracle,le_10pct,0.9602564102564103
+all,Dunes_020135,oracle,le_10pct,0.9855232558139535
+all,Dunes_023106,oracle,le_10pct,0.9998661311914324
+all,Gullies_005943,oracle,le_10pct,0.6854199066874028
+all,Gullies_025322,oracle,le_10pct,0.9257890365448505
+all,Polar_023009,oracle,le_10pct,1.0
+all,Polar_049106,oracle,le_10pct,1.0
+all,Valleys_002814,oracle,le_10pct,0.9337696335078534
+all,Valleys_029246,oracle,le_10pct,0.895448798988622
+all,Volcanic_060706,oracle,le_10pct,1.0
+all,Volcanic_064700,oracle,le_10pct,1.0
+all,Canyon Walls_074396,oracle,le_20pct,0.9541884816753927
+all,Canyon Walls_074900,oracle,le_20pct,0.9954462659380692
+all,Craters_010245,oracle,le_20pct,0.9502865329512894
+all,Craters_089104,oracle,le_20pct,0.9657051282051282
+all,Dunes_020135,oracle,le_20pct,0.9938953488372093
+all,Dunes_023106,oracle,le_20pct,1.0
+all,Gullies_005943,oracle,le_20pct,0.8051321928460342
+all,Gullies_025322,oracle,le_20pct,0.9585548172757475
+all,Polar_023009,oracle,le_20pct,1.0
+all,Polar_049106,oracle,le_20pct,1.0
+all,Valleys_002814,oracle,le_20pct,0.9636873597606582
+all,Valleys_029246,oracle,le_20pct,0.9465865992414665
+all,Volcanic_060706,oracle,le_20pct,1.0
+all,Volcanic_064700,oracle,le_20pct,1.0
+all,Canyon Walls_074396,oracle,le_50pct,0.9992146596858639
+all,Canyon Walls_074900,oracle,le_50pct,0.9999089253187614
+all,Craters_010245,oracle,le_50pct,0.979083094555874
+all,Craters_089104,oracle,le_50pct,0.9942307692307693
+all,Dunes_020135,oracle,le_50pct,0.9997093023255814
+all,Dunes_023106,oracle,le_50pct,1.0
+all,Gullies_005943,oracle,le_50pct,0.9903188180404354
+all,Gullies_025322,oracle,le_50pct,0.9897840531561461
+all,Polar_023009,oracle,le_50pct,1.0
+all,Polar_049106,oracle,le_50pct,1.0
+all,Valleys_002814,oracle,le_50pct,0.9985789080029918
+all,Valleys_029246,oracle,le_50pct,0.9898230088495575
+all,Volcanic_060706,oracle,le_50pct,1.0
+all,Volcanic_064700,oracle,le_50pct,1.0
+without_misregistered,Canyon Walls_074396,straight,strict,0.00034904013961605586
+without_misregistered,Craters_010245,straight,strict,0.6994269340974212
+without_misregistered,Craters_089104,straight,strict,0.041346153846153845
+without_misregistered,Dunes_020135,straight,strict,0.5436627906976744
+without_misregistered,Dunes_023106,straight,strict,0.13467202141900936
+without_misregistered,Gullies_005943,straight,strict,0.02196734059097978
+without_misregistered,Gullies_025322,straight,strict,0.5252491694352159
+without_misregistered,Polar_023009,straight,strict,0.049019607843137254
+without_misregistered,Polar_049106,straight,strict,0.24693654266958426
+without_misregistered,Valleys_002814,straight,strict,0.47150336574420343
+without_misregistered,Volcanic_060706,straight,strict,0.09802452316076295
+without_misregistered,Volcanic_064700,straight,strict,0.2713926174496644
+without_misregistered,Canyon Walls_074396,straight,le_10px,0.009162303664921465
+without_misregistered,Craters_010245,straight,le_10px,0.7730659025787966
+without_misregistered,Craters_089104,straight,le_10px,0.3400641025641026
+without_misregistered,Dunes_020135,straight,le_10px,0.8280232558139535
+without_misregistered,Dunes_023106,straight,le_10px,0.8008032128514057
+without_misregistered,Gullies_005943,straight,le_10px,0.061314152410575425
+without_misregistered,Gullies_025322,straight,le_10px,0.739327242524917
+without_misregistered,Polar_023009,straight,le_10px,0.3323529411764706
+without_misregistered,Polar_049106,straight,le_10px,0.9457330415754923
+without_misregistered,Valleys_002814,straight,le_10px,0.743754674644727
+without_misregistered,Volcanic_060706,straight,le_10px,0.6619891008174387
+without_misregistered,Volcanic_064700,straight,le_10px,0.9140939597315436
+without_misregistered,Canyon Walls_074396,straight,le_20px,0.027225130890052355
+without_misregistered,Craters_010245,straight,le_20px,0.8021489971346705
+without_misregistered,Craters_089104,straight,le_20px,0.5942307692307692
+without_misregistered,Dunes_020135,straight,le_20px,0.9043023255813953
+without_misregistered,Dunes_023106,straight,le_20px,0.9175368139223561
+without_misregistered,Gullies_005943,straight,le_20px,0.11030326594090202
+without_misregistered,Gullies_025322,straight,le_20px,0.7961378737541528
+without_misregistered,Polar_023009,straight,le_20px,0.5911764705882353
+without_misregistered,Polar_049106,straight,le_20px,0.9887308533916849
+without_misregistered,Valleys_002814,straight,le_20px,0.8112191473448018
+without_misregistered,Volcanic_060706,straight,le_20px,0.8907356948228883
+without_misregistered,Volcanic_064700,straight,le_20px,0.9765939597315436
+without_misregistered,Canyon Walls_074396,straight,le_30px,0.05471204188481675
+without_misregistered,Craters_010245,straight,le_30px,0.8265042979942694
+without_misregistered,Craters_089104,straight,le_30px,0.7477564102564103
+without_misregistered,Dunes_020135,straight,le_30px,0.9434302325581395
+without_misregistered,Dunes_023106,straight,le_30px,0.9499330655957162
+without_misregistered,Gullies_005943,straight,le_30px,0.1713063763608087
+without_misregistered,Gullies_025322,straight,le_30px,0.826702657807309
+without_misregistered,Polar_023009,straight,le_30px,0.8127450980392157
+without_misregistered,Polar_049106,straight,le_30px,0.9952954048140044
+without_misregistered,Valleys_002814,straight,le_30px,0.8416604338070307
+without_misregistered,Volcanic_060706,straight,le_30px,0.9604904632152589
+without_misregistered,Volcanic_064700,straight,le_30px,0.9931208053691275
+without_misregistered,Canyon Walls_074396,straight,le_10pct,0.03795811518324607
+without_misregistered,Craters_010245,straight,le_10pct,0.8222063037249283
+without_misregistered,Craters_089104,straight,le_10pct,0.7493589743589744
+without_misregistered,Dunes_020135,straight,le_10pct,0.9438372093023256
+without_misregistered,Dunes_023106,straight,le_10pct,0.9501338688085676
+without_misregistered,Gullies_005943,straight,le_10pct,0.15019440124416797
+without_misregistered,Gullies_025322,straight,le_10pct,0.8235049833887044
+without_misregistered,Polar_023009,straight,le_10pct,0.8151960784313725
+without_misregistered,Polar_049106,straight,le_10pct,0.9958424507658643
+without_misregistered,Valleys_002814,straight,le_10pct,0.8416604338070307
+without_misregistered,Volcanic_060706,straight,le_10pct,0.9628065395095368
+without_misregistered,Volcanic_064700,straight,le_10pct,0.9930369127516778
+without_misregistered,Canyon Walls_074396,straight,le_20pct,0.14834205933682373
+without_misregistered,Craters_010245,straight,le_20pct,0.8690544412607449
+without_misregistered,Craters_089104,straight,le_20pct,0.9003205128205128
+without_misregistered,Dunes_020135,straight,le_20pct,0.9792441860465116
+without_misregistered,Dunes_023106,straight,le_20pct,0.9842034805890227
+without_misregistered,Gullies_005943,straight,le_20pct,0.33996889580093315
+without_misregistered,Gullies_025322,straight,le_20pct,0.8803571428571428
+without_misregistered,Polar_023009,straight,le_20pct,0.9926470588235294
+without_misregistered,Polar_049106,straight,le_20pct,1.0
+without_misregistered,Valleys_002814,straight,le_20pct,0.8906507105459985
+without_misregistered,Volcanic_060706,straight,le_20pct,0.9989782016348774
+without_misregistered,Volcanic_064700,straight,le_20pct,0.999496644295302
+without_misregistered,Canyon Walls_074396,straight,le_50pct,0.7844677137870855
+without_misregistered,Craters_010245,straight,le_50pct,0.9398280802292264
+without_misregistered,Craters_089104,straight,le_50pct,0.9637820512820513
+without_misregistered,Dunes_020135,straight,le_50pct,0.9973255813953489
+without_misregistered,Dunes_023106,straight,le_50pct,0.9992637215528781
+without_misregistered,Gullies_005943,straight,le_50pct,0.6919906687402799
+without_misregistered,Gullies_025322,straight,le_50pct,0.9632059800664452
+without_misregistered,Polar_023009,straight,le_50pct,1.0
+without_misregistered,Polar_049106,straight,le_50pct,1.0
+without_misregistered,Valleys_002814,straight,le_50pct,0.9546372475691848
+without_misregistered,Volcanic_060706,straight,le_50pct,1.0
+without_misregistered,Volcanic_064700,straight,le_50pct,1.0
+without_misregistered,Canyon Walls_074396,px,strict,0.00017452006980802793
+without_misregistered,Craters_010245,px,strict,0.7058739255014327
+without_misregistered,Craters_089104,px,strict,0.09358974358974359
+without_misregistered,Dunes_020135,px,strict,0.6505813953488372
+without_misregistered,Dunes_023106,px,strict,0.25542168674698795
+without_misregistered,Gullies_005943,px,strict,0.026244167962674963
+without_misregistered,Gullies_025322,px,strict,0.5470099667774087
+without_misregistered,Polar_023009,px,strict,0.07107843137254902
+without_misregistered,Polar_049106,px,strict,0.3227571115973742
+without_misregistered,Valleys_002814,px,strict,0.5766641735228123
+without_misregistered,Volcanic_060706,px,strict,0.19271117166212534
+without_misregistered,Volcanic_064700,px,strict,0.3957214765100671
+without_misregistered,Canyon Walls_074396,px,le_10px,0.011431064572425828
+without_misregistered,Craters_010245,px,le_10px,0.7869627507163324
+without_misregistered,Craters_089104,px,le_10px,0.55
+without_misregistered,Dunes_020135,px,le_10px,0.9180232558139535
+without_misregistered,Dunes_023106,px,le_10px,0.8526773761713521
+without_misregistered,Gullies_005943,px,le_10px,0.07989891135303266
+without_misregistered,Gullies_025322,px,le_10px,0.7535299003322259
+without_misregistered,Polar_023009,px,le_10px,0.45441176470588235
+without_misregistered,Polar_049106,px,le_10px,0.9614879649890591
+without_misregistered,Valleys_002814,px,le_10px,0.7953253552729993
+without_misregistered,Volcanic_060706,px,le_10px,0.8653269754768392
+without_misregistered,Volcanic_064700,px,le_10px,0.9685402684563759
+without_misregistered,Canyon Walls_074396,px,le_20px,0.0387434554973822
+without_misregistered,Craters_010245,px,le_20px,0.8260744985673353
+without_misregistered,Craters_089104,px,le_20px,0.7698717948717949
+without_misregistered,Dunes_020135,px,le_20px,0.9545348837209302
+without_misregistered,Dunes_023106,px,le_20px,0.9314591700133869
+without_misregistered,Gullies_005943,px,le_20px,0.13160964230171074
+without_misregistered,Gullies_025322,px,le_20px,0.8056478405315615
+without_misregistered,Polar_023009,px,le_20px,0.7495098039215686
+without_misregistered,Polar_049106,px,le_20px,0.9902625820568928
+without_misregistered,Valleys_002814,px,le_20px,0.8421091997008228
+without_misregistered,Volcanic_060706,px,le_20px,0.9784741144414169
+without_misregistered,Volcanic_064700,px,le_20px,0.9961409395973154
+without_misregistered,Canyon Walls_074396,px,le_30px,0.08045375218150087
+without_misregistered,Craters_010245,px,le_30px,0.8504297994269341
+without_misregistered,Craters_089104,px,le_30px,0.8580128205128205
+without_misregistered,Dunes_020135,px,le_30px,0.9665697674418605
+without_misregistered,Dunes_023106,px,le_30px,0.9594377510040161
+without_misregistered,Gullies_005943,px,le_30px,0.19451788491446345
+without_misregistered,Gullies_025322,px,le_30px,0.8369601328903654
+without_misregistered,Polar_023009,px,le_30px,0.9245098039215687
+without_misregistered,Polar_049106,px,le_30px,0.9964989059080963
+without_misregistered,Valleys_002814,px,le_30px,0.8678010471204188
+without_misregistered,Volcanic_060706,px,le_30px,0.9961171662125341
+without_misregistered,Volcanic_064700,px,le_30px,0.999496644295302
+without_misregistered,Canyon Walls_074396,px,le_10pct,0.06666666666666667
+without_misregistered,Craters_010245,px,le_10pct,0.8492836676217765
+without_misregistered,Craters_089104,px,le_10pct,0.8705128205128205
+without_misregistered,Dunes_020135,px,le_10pct,0.9705232558139535
+without_misregistered,Dunes_023106,px,le_10pct,0.9647925033467202
+without_misregistered,Gullies_005943,px,le_10pct,0.18087091757387247
+without_misregistered,Gullies_025322,px,le_10pct,0.8351328903654485
+without_misregistered,Polar_023009,px,le_10pct,0.9529411764705882
+without_misregistered,Polar_049106,px,le_10pct,0.9964989059080963
+without_misregistered,Valleys_002814,px,le_10pct,0.8698578908002992
+without_misregistered,Volcanic_060706,px,le_10pct,0.9965258855585831
+without_misregistered,Volcanic_064700,px,le_10pct,0.9996644295302013
+without_misregistered,Canyon Walls_074396,px,le_20pct,0.2801919720767888
+without_misregistered,Craters_010245,px,le_20pct,0.8972779369627507
+without_misregistered,Craters_089104,px,le_20pct,0.933974358974359
+without_misregistered,Dunes_020135,px,le_20pct,0.9869186046511628
+without_misregistered,Dunes_023106,px,le_20pct,0.9914323962516733
+without_misregistered,Gullies_005943,px,le_20pct,0.383398133748056
+without_misregistered,Gullies_025322,px,le_20pct,0.8897840531561462
+without_misregistered,Polar_023009,px,le_20pct,0.9995098039215686
+without_misregistered,Polar_049106,px,le_20pct,0.999890590809628
+without_misregistered,Valleys_002814,px,le_20pct,0.9104712041884817
+without_misregistered,Volcanic_060706,px,le_20pct,1.0
+without_misregistered,Volcanic_064700,px,le_20pct,1.0
+without_misregistered,Canyon Walls_074396,px,le_50pct,0.9240837696335078
+without_misregistered,Craters_010245,px,le_50pct,0.9541547277936963
+without_misregistered,Craters_089104,px,le_50pct,0.9657051282051282
+without_misregistered,Dunes_020135,px,le_50pct,0.9990116279069767
+without_misregistered,Dunes_023106,px,le_50pct,0.9997991967871486
+without_misregistered,Gullies_005943,px,le_50pct,0.72099533437014
+without_misregistered,Gullies_025322,px,le_50pct,0.9676495016611296
+without_misregistered,Polar_023009,px,le_50pct,1.0
+without_misregistered,Polar_049106,px,le_50pct,1.0
+without_misregistered,Valleys_002814,px,le_50pct,0.9670905011219147
+without_misregistered,Volcanic_060706,px,le_50pct,1.0
+without_misregistered,Volcanic_064700,px,le_50pct,1.0
+without_misregistered,Canyon Walls_074396,sp_k1,strict,0.00017452006980802793
+without_misregistered,Craters_010245,sp_k1,strict,0.7050143266475645
+without_misregistered,Craters_089104,sp_k1,strict,0.09391025641025641
+without_misregistered,Dunes_020135,sp_k1,strict,0.6479651162790697
+without_misregistered,Dunes_023106,sp_k1,strict,0.2499330655957162
+without_misregistered,Gullies_005943,sp_k1,strict,0.026283048211508554
+without_misregistered,Gullies_025322,sp_k1,strict,0.5476744186046512
+without_misregistered,Polar_023009,sp_k1,strict,0.07303921568627451
+without_misregistered,Polar_049106,sp_k1,strict,0.3148796498905908
+without_misregistered,Valleys_002814,sp_k1,strict,0.5735976065818997
+without_misregistered,Volcanic_060706,sp_k1,strict,0.19189373297002724
+without_misregistered,Volcanic_064700,sp_k1,strict,0.3920302013422819
+without_misregistered,Canyon Walls_074396,sp_k1,le_10px,0.011082024432809773
+without_misregistered,Craters_010245,sp_k1,le_10px,0.7853868194842407
+without_misregistered,Craters_089104,sp_k1,le_10px,0.548397435897436
+without_misregistered,Dunes_020135,sp_k1,le_10px,0.9152906976744186
+without_misregistered,Dunes_023106,sp_k1,le_10px,0.8514056224899599
+without_misregistered,Gullies_005943,sp_k1,le_10px,0.07853810264385692
+without_misregistered,Gullies_025322,sp_k1,le_10px,0.7523671096345514
+without_misregistered,Polar_023009,sp_k1,le_10px,0.4504901960784314
+without_misregistered,Polar_049106,sp_k1,le_10px,0.9605032822757111
+without_misregistered,Valleys_002814,sp_k1,le_10px,0.7950635751682872
+without_misregistered,Volcanic_060706,sp_k1,le_10px,0.8602179836512261
+without_misregistered,Volcanic_064700,sp_k1,le_10px,0.9681208053691275
+without_misregistered,Canyon Walls_074396,sp_k1,le_20px,0.03900523560209424
+without_misregistered,Craters_010245,sp_k1,le_20px,0.8232091690544413
+without_misregistered,Craters_089104,sp_k1,le_20px,0.7660256410256411
+without_misregistered,Dunes_020135,sp_k1,le_20px,0.9530232558139535
+without_misregistered,Dunes_023106,sp_k1,le_20px,0.929718875502008
+without_misregistered,Gullies_005943,sp_k1,le_20px,0.13013219284603422
+without_misregistered,Gullies_025322,sp_k1,le_20px,0.8047757475083056
+without_misregistered,Polar_023009,sp_k1,le_20px,0.75
+without_misregistered,Polar_049106,sp_k1,le_20px,0.9901531728665208
+without_misregistered,Valleys_002814,sp_k1,le_20px,0.8413612565445027
+without_misregistered,Volcanic_060706,sp_k1,le_20px,0.9764305177111716
+without_misregistered,Volcanic_064700,sp_k1,le_20px,0.9953859060402684
+without_misregistered,Canyon Walls_074396,sp_k1,le_30px,0.07940663176265271
+without_misregistered,Craters_010245,sp_k1,le_30px,0.8489971346704871
+without_misregistered,Craters_089104,sp_k1,le_30px,0.8544871794871794
+without_misregistered,Dunes_020135,sp_k1,le_30px,0.9657558139534884
+without_misregistered,Dunes_023106,sp_k1,le_30px,0.9581659973226239
+without_misregistered,Gullies_005943,sp_k1,le_30px,0.1927293934681182
+without_misregistered,Gullies_025322,sp_k1,le_30px,0.8360880398671097
+without_misregistered,Polar_023009,sp_k1,le_30px,0.921078431372549
+without_misregistered,Polar_049106,sp_k1,le_30px,0.9962800875273523
+without_misregistered,Valleys_002814,sp_k1,le_30px,0.8675392670157068
+without_misregistered,Volcanic_060706,sp_k1,le_30px,0.9950953678474115
+without_misregistered,Volcanic_064700,sp_k1,le_30px,0.9996644295302013
+without_misregistered,Canyon Walls_074396,sp_k1,le_10pct,0.06631762652705062
+without_misregistered,Craters_010245,sp_k1,le_10pct,0.848567335243553
+without_misregistered,Craters_089104,sp_k1,le_10pct,0.8692307692307693
+without_misregistered,Dunes_020135,sp_k1,le_10pct,0.9711627906976744
+without_misregistered,Dunes_023106,sp_k1,le_10pct,0.9645917001338689
+without_misregistered,Gullies_005943,sp_k1,le_10pct,0.1801710730948678
+without_misregistered,Gullies_025322,sp_k1,le_10pct,0.8357558139534884
+without_misregistered,Polar_023009,sp_k1,le_10pct,0.9549019607843138
+without_misregistered,Polar_049106,sp_k1,le_10pct,0.9969365426695842
+without_misregistered,Valleys_002814,sp_k1,le_10pct,0.8707554225878833
+without_misregistered,Volcanic_060706,sp_k1,le_10pct,0.9965940054495913
+without_misregistered,Volcanic_064700,sp_k1,le_10pct,0.9995805369127517
+without_misregistered,Canyon Walls_074396,sp_k1,le_20pct,0.27591623036649215
+without_misregistered,Craters_010245,sp_k1,le_20pct,0.8965616045845273
+without_misregistered,Craters_089104,sp_k1,le_20pct,0.933974358974359
+without_misregistered,Dunes_020135,sp_k1,le_20pct,0.9867441860465116
+without_misregistered,Dunes_023106,sp_k1,le_20pct,0.9912985274431058
+without_misregistered,Gullies_005943,sp_k1,le_20pct,0.38308709175738725
+without_misregistered,Gullies_025322,sp_k1,le_20pct,0.8897009966777408
+without_misregistered,Polar_023009,sp_k1,le_20pct,0.9995098039215686
+without_misregistered,Polar_049106,sp_k1,le_20pct,0.999890590809628
+without_misregistered,Valleys_002814,sp_k1,le_20pct,0.9112939416604338
+without_misregistered,Volcanic_060706,sp_k1,le_20pct,1.0
+without_misregistered,Volcanic_064700,sp_k1,le_20pct,1.0
+without_misregistered,Canyon Walls_074396,sp_k1,le_50pct,0.9208551483420593
+without_misregistered,Craters_010245,sp_k1,le_50pct,0.9535816618911175
+without_misregistered,Craters_089104,sp_k1,le_50pct,0.9657051282051282
+without_misregistered,Dunes_020135,sp_k1,le_50pct,0.9988953488372093
+without_misregistered,Dunes_023106,sp_k1,le_50pct,0.9997991967871486
+without_misregistered,Gullies_005943,sp_k1,le_50pct,0.7211508553654743
+without_misregistered,Gullies_025322,sp_k1,le_50pct,0.9674833887043189
+without_misregistered,Polar_023009,sp_k1,le_50pct,1.0
+without_misregistered,Polar_049106,sp_k1,le_50pct,1.0
+without_misregistered,Valleys_002814,sp_k1,le_50pct,0.9678384442782348
+without_misregistered,Volcanic_060706,sp_k1,le_50pct,1.0
+without_misregistered,Volcanic_064700,sp_k1,le_50pct,1.0
+without_misregistered,Canyon Walls_074396,oracle,strict,0.10724258289703316
+without_misregistered,Craters_010245,oracle,strict,0.8053008595988539
+without_misregistered,Craters_089104,oracle,strict,0.7778846153846154
+without_misregistered,Dunes_020135,oracle,strict,0.940639534883721
+without_misregistered,Dunes_023106,oracle,strict,0.9669344042838018
+without_misregistered,Gullies_005943,oracle,strict,0.2635692068429238
+without_misregistered,Gullies_025322,oracle,strict,0.7681478405315615
+without_misregistered,Polar_023009,oracle,strict,0.9112745098039216
+without_misregistered,Polar_049106,oracle,strict,0.999562363238512
+without_misregistered,Valleys_002814,oracle,strict,0.8035527299925206
+without_misregistered,Volcanic_060706,oracle,strict,0.9907356948228883
+without_misregistered,Volcanic_064700,oracle,strict,0.9697986577181208
+without_misregistered,Canyon Walls_074396,oracle,le_10px,0.4268760907504363
+without_misregistered,Craters_010245,oracle,le_10px,0.8727793696275071
+without_misregistered,Craters_089104,oracle,le_10px,0.9416666666666667
+without_misregistered,Dunes_020135,oracle,le_10px,0.9700581395348837
+without_misregistered,Dunes_023106,oracle,le_10px,0.9912315930388219
+without_misregistered,Gullies_005943,oracle,le_10px,0.5127138413685848
+without_misregistered,Gullies_025322,oracle,le_10px,0.8666112956810631
+without_misregistered,Polar_023009,oracle,le_10px,1.0
+without_misregistered,Polar_049106,oracle,le_10px,1.0
+without_misregistered,Valleys_002814,oracle,le_10px,0.8783470456245326
+without_misregistered,Volcanic_060706,oracle,le_10px,1.0
+without_misregistered,Volcanic_064700,oracle,le_10px,1.0
+without_misregistered,Canyon Walls_074396,oracle,le_20px,0.6132635253054102
+without_misregistered,Craters_010245,oracle,le_20px,0.9051575931232092
+without_misregistered,Craters_089104,oracle,le_20px,0.9560897435897436
+without_misregistered,Dunes_020135,oracle,le_20px,0.974360465116279
+without_misregistered,Dunes_023106,oracle,le_20px,0.9972556894243642
+without_misregistered,Gullies_005943,oracle,le_20px,0.5924961119751166
+without_misregistered,Gullies_025322,oracle,le_20px,0.9001245847176079
+without_misregistered,Polar_023009,oracle,le_20px,1.0
+without_misregistered,Polar_049106,oracle,le_20px,1.0
+without_misregistered,Valleys_002814,oracle,le_20px,0.906245325355273
+without_misregistered,Volcanic_060706,oracle,le_20px,1.0
+without_misregistered,Volcanic_064700,oracle,le_20px,1.0
+without_misregistered,Canyon Walls_074396,oracle,le_30px,0.7334205933682374
+without_misregistered,Craters_010245,oracle,le_30px,0.9206303724928366
+without_misregistered,Craters_089104,oracle,le_30px,0.9580128205128206
+without_misregistered,Dunes_020135,oracle,le_30px,0.9809302325581395
+without_misregistered,Dunes_023106,oracle,le_30px,0.9992637215528781
+without_misregistered,Gullies_005943,oracle,le_30px,0.651438569206843
+without_misregistered,Gullies_025322,oracle,le_30px,0.9220099667774087
+without_misregistered,Polar_023009,oracle,le_30px,1.0
+without_misregistered,Polar_049106,oracle,le_30px,1.0
+without_misregistered,Valleys_002814,oracle,le_30px,0.9218025430067315
+without_misregistered,Volcanic_060706,oracle,le_30px,1.0
+without_misregistered,Volcanic_064700,oracle,le_30px,1.0
+without_misregistered,Canyon Walls_074396,oracle,le_10pct,0.8266143106457242
+without_misregistered,Craters_010245,oracle,le_10pct,0.9259312320916906
+without_misregistered,Craters_089104,oracle,le_10pct,0.9602564102564103
+without_misregistered,Dunes_020135,oracle,le_10pct,0.9855232558139535
+without_misregistered,Dunes_023106,oracle,le_10pct,0.9998661311914324
+without_misregistered,Gullies_005943,oracle,le_10pct,0.6854199066874028
+without_misregistered,Gullies_025322,oracle,le_10pct,0.9257890365448505
+without_misregistered,Polar_023009,oracle,le_10pct,1.0
+without_misregistered,Polar_049106,oracle,le_10pct,1.0
+without_misregistered,Valleys_002814,oracle,le_10pct,0.9337696335078534
+without_misregistered,Volcanic_060706,oracle,le_10pct,1.0
+without_misregistered,Volcanic_064700,oracle,le_10pct,1.0
+without_misregistered,Canyon Walls_074396,oracle,le_20pct,0.9541884816753927
+without_misregistered,Craters_010245,oracle,le_20pct,0.9502865329512894
+without_misregistered,Craters_089104,oracle,le_20pct,0.9657051282051282
+without_misregistered,Dunes_020135,oracle,le_20pct,0.9938953488372093
+without_misregistered,Dunes_023106,oracle,le_20pct,1.0
+without_misregistered,Gullies_005943,oracle,le_20pct,0.8051321928460342
+without_misregistered,Gullies_025322,oracle,le_20pct,0.9585548172757475
+without_misregistered,Polar_023009,oracle,le_20pct,1.0
+without_misregistered,Polar_049106,oracle,le_20pct,1.0
+without_misregistered,Valleys_002814,oracle,le_20pct,0.9636873597606582
+without_misregistered,Volcanic_060706,oracle,le_20pct,1.0
+without_misregistered,Volcanic_064700,oracle,le_20pct,1.0
+without_misregistered,Canyon Walls_074396,oracle,le_50pct,0.9992146596858639
+without_misregistered,Craters_010245,oracle,le_50pct,0.979083094555874
+without_misregistered,Craters_089104,oracle,le_50pct,0.9942307692307693
+without_misregistered,Dunes_020135,oracle,le_50pct,0.9997093023255814
+without_misregistered,Dunes_023106,oracle,le_50pct,1.0
+without_misregistered,Gullies_005943,oracle,le_50pct,0.9903188180404354
+without_misregistered,Gullies_025322,oracle,le_50pct,0.9897840531561461
+without_misregistered,Polar_023009,oracle,le_50pct,1.0
+without_misregistered,Polar_049106,oracle,le_50pct,1.0
+without_misregistered,Valleys_002814,oracle,le_50pct,0.9985789080029918
+without_misregistered,Volcanic_060706,oracle,le_50pct,1.0
+without_misregistered,Volcanic_064700,oracle,le_50pct,1.0

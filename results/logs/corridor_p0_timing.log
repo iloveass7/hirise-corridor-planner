@@ -1,0 +1,9 @@
+             cnn_gpu  median     14.11 ms  p90     14.51 ms  n 350
+             cnn_cpu  median    721.37 ms  p90    747.33 ms  n 350
+   graph_build_noCNN  median    243.10 ms  p90    779.87 ms  n 350
+        coarse_graph  median     26.50 ms  p90     46.41 ms  n 350
+       coarse_search  median      0.13 ms  p90      0.27 ms  n 350
+         corridor_k0  median      4.07 ms  p90      6.57 ms  n 350
+         corridor_k1  median     10.18 ms  p90     15.40 ms  n 350
+         corridor_k2  median     16.37 ms  p90     24.94 ms  n 350
+             px_full  median     38.26 ms  p90     52.29 ms  n 350

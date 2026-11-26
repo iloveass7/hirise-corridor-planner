@@ -1,0 +1,5 @@
+18:00:34 [INFO] evaluate_dem_v2 — GNN gnn_noleak_s42.pt: epoch=33 val_AUC=0.923342431873278 graph_dir=data/processed/graphs_noleak_e7
+18:00:40 [INFO] train_gnn — Loaded 3820 graphs from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_noleak_e7\val
+RESULT data/processed/graphs_noleak_e7 rule=legacy_v2 AUC=0.923342 MAE=0.228799 | ckpt val_AUC=0.923342 val_MAE=0.228799
+18:01:11 [INFO] train_gnn — Loaded 3820 graphs from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3\val
+RESULT data/processed/graphs_physical_v3 rule=physical_v3 AUC=0.917787 MAE=0.315040 | ckpt val_AUC=0.923342 val_MAE=0.228799

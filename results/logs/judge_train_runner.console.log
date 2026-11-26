@@ -1,0 +1,63 @@
+judge train start Fri, 30 Oct 2026 11:12:07 AM | device cuda | threads 4 | stages subset mlp gnn nounc k3 | prefix results/tables/judge
+  start subset Fri, 30 Oct 2026 11:12:07 AM
+  end subset Fri, 30 Oct 2026 11:12:18 AM (exit 0)
+  start cv_mlp Fri, 30 Oct 2026 11:12:18 AM
+  end cv_mlp Fri, 30 Oct 2026 11:16:24 AM (exit 0)
+  start fit_mlp_main_s42 Fri, 30 Oct 2026 11:16:24 AM
+  end fit_mlp_main_s42 Fri, 30 Oct 2026 11:17:13 AM (exit 0)
+  start fit_mlp_main_s123 Fri, 30 Oct 2026 11:17:13 AM
+  end fit_mlp_main_s123 Fri, 30 Oct 2026 11:18:01 AM (exit 0)
+  start fit_mlp_main_s7 Fri, 30 Oct 2026 11:18:01 AM
+  end fit_mlp_main_s7 Fri, 30 Oct 2026 11:18:50 AM (exit 0)
+  start cv_gnn Fri, 30 Oct 2026 11:18:50 AM
+  end cv_gnn Fri, 30 Oct 2026 11:44:50 AM (exit 0)
+  start fit_gnn_main_s42 Fri, 30 Oct 2026 11:44:50 AM
+  end fit_gnn_main_s42 Fri, 30 Oct 2026 11:47:12 AM (exit 0)
+  start fit_gnn_main_s123 Fri, 30 Oct 2026 11:47:12 AM
+  end fit_gnn_main_s123 Fri, 30 Oct 2026 11:49:34 AM (exit 0)
+  start fit_gnn_main_s7 Fri, 30 Oct 2026 11:49:34 AM
+  end fit_gnn_main_s7 Fri, 30 Oct 2026 11:51:55 AM (exit 0)
+judge training status 2026-10-30 11:52:02 | prefix D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\judge | ckpt D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\judge
+mlp_main_s42       scored                     finished 2026-10-30 11:17:05 failures 0
+mlp_main_s123      scored                     finished 2026-10-30 11:17:53 failures 0
+mlp_main_s7        scored                     finished 2026-10-30 11:18:42 failures 0
+gnn_main_s42       scored                     finished 2026-10-30 11:47:01 failures 0
+gnn_main_s123      scored                     finished 2026-10-30 11:49:23 failures 0
+gnn_main_s7        scored                     finished 2026-10-30 11:51:44 failures 0
+gnn_nounc_s42      missing                    finished -                   failures 0
+gnn_nounc_s123     missing                    finished -                   failures 0
+gnn_nounc_s7       missing                    finished -                   failures 0
+gnn_k3_s42         missing                    finished -                   failures 0
+gnn_k3_s123        missing                    finished -                   failures 0
+gnn_k3_s7          missing                    finished -                   failures 0
+GNN GATE: 3/3 main seeds trained, last finished 2026-10-30 11:51:44 (D038: all 3 by the end of working day 4, else the MLP is primary)
+skip cv gnn (done)
+  start fit_gnn_nounc_s42 Fri, 30 Oct 2026 11:52:02 AM
+  end fit_gnn_nounc_s42 Fri, 30 Oct 2026 11:54:22 AM (exit 0)
+  start fit_gnn_nounc_s123 Fri, 30 Oct 2026 11:54:22 AM
+  end fit_gnn_nounc_s123 Fri, 30 Oct 2026 11:56:50 AM (exit 0)
+  start fit_gnn_nounc_s7 Fri, 30 Oct 2026 11:56:50 AM
+  end fit_gnn_nounc_s7 Fri, 30 Oct 2026 11:59:17 AM (exit 0)
+skip subset (done)
+skip cv gnn (done)
+  start fit_gnn_k3_s42 Fri, 30 Oct 2026 11:59:17 AM
+  end fit_gnn_k3_s42 Fri, 30 Oct 2026 12:01:23 PM (exit 0)
+  start fit_gnn_k3_s123 Fri, 30 Oct 2026 12:01:23 PM
+  end fit_gnn_k3_s123 Fri, 30 Oct 2026 12:03:26 PM (exit 0)
+  start fit_gnn_k3_s7 Fri, 30 Oct 2026 12:03:26 PM
+  end fit_gnn_k3_s7 Fri, 30 Oct 2026 12:05:28 PM (exit 0)
+judge training status 2026-10-30 12:05:34 | prefix D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\judge | ckpt D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\judge
+mlp_main_s42       scored                     finished 2026-10-30 11:17:05 failures 0
+mlp_main_s123      scored                     finished 2026-10-30 11:17:53 failures 0
+mlp_main_s7        scored                     finished 2026-10-30 11:18:42 failures 0
+gnn_main_s42       scored                     finished 2026-10-30 11:47:01 failures 0
+gnn_main_s123      scored                     finished 2026-10-30 11:49:23 failures 0
+gnn_main_s7        scored                     finished 2026-10-30 11:51:44 failures 0
+gnn_nounc_s42      scored                     finished 2026-10-30 11:54:11 failures 0
+gnn_nounc_s123     scored                     finished 2026-10-30 11:56:38 failures 0
+gnn_nounc_s7       scored                     finished 2026-10-30 11:59:05 failures 0
+gnn_k3_s42         scored                     finished 2026-10-30 12:01:13 failures 0
+gnn_k3_s123        scored                     finished 2026-10-30 12:03:16 failures 0
+gnn_k3_s7          scored                     finished 2026-10-30 12:05:18 failures 0
+GNN GATE: 3/3 main seeds trained, last finished 2026-10-30 11:51:44 (D038: all 3 by the end of working day 4, else the MLP is primary)
+judge train all done Fri, 30 Oct 2026 12:05:35 PM

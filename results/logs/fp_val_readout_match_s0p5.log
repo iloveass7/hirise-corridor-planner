@@ -1,0 +1,23 @@
+----- [2026-11-07 03:09:00] readout match_s0p5: conda run --no-capture-output -n research python scripts/pipeline_readout.py --runs ad_s0p5=results/tables/fp_val_ad_s0p5_base,un_s0p5=results/tables/fp_val_un_s0p5_base --reference ad_s0p5 --graph_stats ad_s0p5=data/processed/graphs_A_ad_s0p5/graph_stats_val_combined.csv,un_s0p5=data/processed/graphs_A_un_s0p5/graph_stats_val_combined.csv --timing ad_s0p5=results/tables/fp_timing_val_ad_s0p5_base_timing.json,un_s0p5=results/tables/fp_timing_val_un_s0p5_base_timing.json --split val --drop_locations Canyon Walls_059382 --out_prefix results/tables/fp_readout_val_match_s0p5 --n_boot 2000 --boot_seed 0
+         run      key            scope     n  found S_pool [ci]          S_locm dS_pool [ci]
+     ad_s0p5   oracle              all 76400 1.000 0.715 [0.512,0.931] 0.771 0.000 [0.000,0.000]
+     ad_s0p5       px              all 76400 1.000 0.398 [0.205,0.659] 0.473 0.000 [0.000,0.000]
+     ad_s0p5    sp_k1              all 76400 1.000 0.397 [0.205,0.656] 0.471 0.000 [0.000,0.000]
+     ad_s0p5  grid_k1              all 76400 1.000 0.397 [0.205,0.656] 0.471 0.000 [0.000,0.000]
+     un_s0p5   oracle              all 76400 1.000 0.715 [0.512,0.931] 0.771 0.000 [0.000,0.000]
+     un_s0p5       px              all 76400 1.000 0.398 [0.205,0.659] 0.473 0.000 [0.000,0.000]
+     un_s0p5    sp_k1              all 76400 1.000 0.397 [0.205,0.656] 0.471 0.000 [-0.000,0.000]
+     un_s0p5  grid_k1              all 76400 1.000 0.397 [0.205,0.656] 0.471 -0.000 [-0.000,0.000]
+     ad_s0p5   oracle  without_dropped 63140 1.000 0.818 [0.684,0.967] 0.861 0.000 [0.000,0.000]
+     ad_s0p5       px  without_dropped 63140 1.000 0.481 [0.297,0.714] 0.551 0.000 [0.000,0.000]
+     ad_s0p5    sp_k1  without_dropped 63140 1.000 0.479 [0.296,0.712] 0.549 0.000 [0.000,0.000]
+     ad_s0p5  grid_k1  without_dropped 63140 1.000 0.479 [0.296,0.711] 0.549 0.000 [0.000,0.000]
+     un_s0p5   oracle  without_dropped 63140 1.000 0.818 [0.684,0.967] 0.861 0.000 [0.000,0.000]
+     un_s0p5       px  without_dropped 63140 1.000 0.481 [0.297,0.714] 0.551 0.000 [0.000,0.000]
+     un_s0p5    sp_k1  without_dropped 63140 1.000 0.479 [0.296,0.712] 0.549 0.000 [0.000,0.000]
+     un_s0p5  grid_k1  without_dropped 63140 1.000 0.479 [0.296,0.712] 0.549 -0.000 [-0.000,0.000]
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_match_s0p5_summary.csv
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_match_s0p5_per_location.csv
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_match_s0p5_cost.csv
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\fp_readout_val_match_s0p5_readout.json
+----- [2026-11-07 03:09:14] readout match_s0p5: exit 0

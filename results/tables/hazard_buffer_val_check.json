@@ -1,0 +1,14 @@
+{
+ "set": "val",
+ "n_pairs": 38200,
+ "n_matched_e026": 38200,
+ "coverage_pass": true,
+ "none_vs_e026_sp_k1": {
+  "n_compared": 38200,
+  "success_mismatch": 0,
+  "found_mismatch": 0,
+  "agree_frac": 1.0,
+  "mismatched_pairs": []
+ },
+ "pass": true
+}

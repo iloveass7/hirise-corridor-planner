@@ -1,0 +1,1 @@
+subset ['base|1|k1', 'scale|6|k1', 'ucb_mc|8|k1'] pooled 0.3962; LOLO agreement 26/26 -> D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\judge_k3_subset.json

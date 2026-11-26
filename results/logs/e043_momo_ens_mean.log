@@ -1,0 +1,81 @@
+14:42:21 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+14:42:21 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+C:\Users\borsh\anaconda3\envs\momo\Lib\site-packages\torch\functional.py:534: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\aten\src\ATen\native\TensorShape.cpp:3596.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{'img_size': 512,
+'patch_size': 16,
+'in_chans': 3,
+'embed_dim': 768,
+'depth': 12,
+'num_heads': 12,
+'qkv_bias': True,
+'mlp_ratio': 4,
+'norm_layer': functools.partial(<class 'torch.nn.modules.normalization.LayerNorm'>,
+eps=1e-06),
+'num_classes': 0,
+'drop_path_rate': 0.1}
+Number of params (M): 86.43
+3820/3820 val tiles | device cuda | new ckpt epoch None | ens_mean
+500/3820 tiles | 0.7 min
+1000/3820 tiles | 1.3 min
+1500/3820 tiles | 1.9 min
+2000/3820 tiles | 2.6 min
+2500/3820 tiles | 3.2 min
+3000/3820 tiles | 3.8 min
+3500/3820 tiles | 4.4 min
+7823360 px | 4.9 min
+{'scope': 'all_locations', 'model': 'old', 'auroc': 0.853, 'prauc': 0.5975, 'prevalence': 0.1535, 'n_px': 7823360, 'n_pos': 1201026, 'recall_fpr05': 0.4583, 'recall_fpr10': 0.58, 'brier': 0.1206, 'ece15': 0.1619, 'auroc_ci_lo': 0.7566, 'auroc_ci_hi': 0.9145, 'prauc_ci_lo': 0.3177, 'prauc_ci_hi': 0.7526, 'mean_location_auroc': 0.7813, 'n_locations': 7}
+{'scope': 'all_locations', 'model': 'new', 'auroc': 0.8458, 'prauc': 0.5911, 'prevalence': 0.1535, 'n_px': 7823360, 'n_pos': 1201026, 'recall_fpr05': 0.4412, 'recall_fpr10': 0.5625, 'brier': 0.1158, 'ece15': 0.1466, 'auroc_ci_lo': 0.7499, 'auroc_ci_hi': 0.9129, 'prauc_ci_lo': 0.3033, 'prauc_ci_hi': 0.7585, 'mean_location_auroc': 0.7743, 'n_locations': 7}
+{'scope': 'without_Canyon Walls_059382', 'model': 'old', 'auroc': 0.8884, 'prauc': 0.6648, 'prevalence': 0.1171, 'n_px': 6465536, 'n_pos': 757062, 'recall_fpr05': 0.6025, 'recall_fpr10': 0.6907, 'brier': 0.0996, 'ece15': 0.1815, 'auroc_ci_lo': 0.8121, 'auroc_ci_hi': 0.9251, 'prauc_ci_lo': 0.0878, 'prauc_ci_hi': 0.7814, 'mean_location_auroc': 0.8076, 'n_locations': 6}
+{'scope': 'without_Canyon Walls_059382', 'model': 'new', 'auroc': 0.8749, 'prauc': 0.6476, 'prevalence': 0.1171, 'n_px': 6465536, 'n_pos': 757062, 'recall_fpr05': 0.571, 'recall_fpr10': 0.6723, 'brier': 0.0955, 'ece15': 0.166, 'auroc_ci_lo': 0.7807, 'auroc_ci_hi': 0.9207, 'prauc_ci_lo': 0.1115, 'prauc_ci_hi': 0.7886, 'mean_location_auroc': 0.7978, 'n_locations': 6}
+{'scope': 'pooled_all_locations', 'd_mean_location_auroc': -0.007, 'd_mean_location_auroc_ci_lo': -0.0404, 'd_mean_location_auroc_ci_hi': 0.0231, 'd_auroc': -0.0072, 'd_prauc': -0.0064, 'd_recall_fpr05': -0.0171, 'd_recall_fpr10': -0.0175, 'd_brier': -0.0048, 'd_ece15': -0.0152, 'd_auroc_ci_lo': -0.0405, 'd_auroc_ci_hi': 0.0075, 'd_prauc_ci_lo': -0.0853, 'd_prauc_ci_hi': 0.0232, 'wilcoxon_p_location_auroc': 0.9375, 'n_locations': 7, 'n_locations_auroc_higher': 4, 'wilcoxon_p_location_prauc': 0.375, 'n_locations_prauc_higher': 5}
+{'scope': 'pooled_without_Canyon Walls_059382', 'd_mean_location_auroc': -0.0097, 'd_mean_location_auroc_ci_lo': -0.0481, 'd_mean_location_auroc_ci_hi': 0.0261, 'd_auroc': -0.0135, 'd_prauc': -0.0172, 'd_recall_fpr05': -0.0315, 'd_recall_fpr10': -0.0184, 'd_brier': -0.0041, 'd_ece15': -0.0155, 'd_auroc_ci_lo': -0.0491, 'd_auroc_ci_hi': 0.0041, 'd_prauc_ci_lo': -0.1003, 'd_prauc_ci_hi': 0.0341, 'wilcoxon_p_location_auroc': 1.0, 'n_locations': 6, 'n_locations_auroc_higher': 3, 'wilcoxon_p_location_prauc': 0.5625, 'n_locations_prauc_higher': 4}
+{'scope': 'Canyon Walls_059382', 'd_auroc': 0.0095, 'd_prauc': 0.0186, 'prevalence': 0.327, 'auroc_new_minus_head_refit': -0.0032, 'auroc_head_refit_minus_old': 0.0127}
+{'scope': 'Craters_017719', 'd_auroc': 0.0024, 'd_prauc': 0.0064, 'prevalence': 0.2549, 'auroc_new_minus_head_refit': 0.0224, 'auroc_head_refit_minus_old': -0.0199}
+{'scope': 'Dunes_022534', 'd_auroc': 0.0601, 'd_prauc': 0.016, 'prevalence': 0.0056, 'auroc_new_minus_head_refit': 0.0973, 'auroc_head_refit_minus_old': -0.0372}
+{'scope': 'Gullies_012459', 'd_auroc': -0.0536, 'd_prauc': -0.1043, 'prevalence': 0.2132, 'auroc_new_minus_head_refit': -0.1201, 'auroc_head_refit_minus_old': 0.0665}
+{'scope': 'Polar_057851', 'd_auroc': -0.0837, 'd_prauc': -0.0005, 'prevalence': 0.0056, 'auroc_new_minus_head_refit': 0.317, 'auroc_head_refit_minus_old': -0.4006}
+{'scope': 'Valleys_042016', 'd_auroc': 0.0163, 'd_prauc': 0.0723, 'prevalence': 0.0407, 'auroc_new_minus_head_refit': 0.0277, 'auroc_head_refit_minus_old': -0.0114}
+{'scope': 'Volcanic_046700', 'd_auroc': -0.0001, 'd_prauc': 0.0197, 'prevalence': 0.0221, 'auroc_new_minus_head_refit': 0.1091, 'auroc_head_refit_minus_old': -0.1092}
+DECISION: {
+ "verdict": "keep_old_cnn",
+ "mean_location_auroc_old": 0.7813323354489388,
+ "mean_location_auroc_new": 0.7743370832106258,
+ "delta_mean_location_auroc": -0.006995252238312988,
+ "tie_margin": 0.0,
+ "rule": "accept iff mean_new - mean_old > 0, i.e. strictly higher (D043 / D045)",
+ "decision_id": "D014 (to be written from this file)",
+ "new_ckpt": "ens:checkpoints/cnn_recipe2_s42_best.pt+checkpoints/momo_vitb16_s42_best.pt",
+ "new_ckpt_epoch": null,
+ "old_ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+ "secondary_not_deciding": {
+  "without_canyon_walls_d_mean_location_auroc": -0.009742634217289603,
+  "pooled_d_auroc": -0.007213842562001083,
+  "pooled_d_prauc": -0.0063827822524143984,
+  "wilcoxon_p_location_auroc": 0.9375,
+  "n_locations_auroc_higher": 4,
+  "polar": {
+   "old": {
+    "auroc": 0.7914084751658623,
+    "prauc": 0.07150350902958146,
+    "prevalence": 0.005577480670103093
+   },
+   "new": {
+    "auroc": 0.7077547108923229,
+    "prauc": 0.0710389309060291,
+    "prevalence": 0.005577480670103093
+   }
+  },
+  "new_beats_head_refit_at": [
+   "Craters_017719",
+   "Dunes_022534",
+   "Polar_057851",
+   "Valleys_042016",
+   "Volcanic_046700"
+  ]
+ },
+ "selection_caveat": "both CNNs selected their epoch on val PR-AUC and are compared on val (D013 f)",
+ "smoke": false,
+ "note": ""
+}
+done in 5.7 min

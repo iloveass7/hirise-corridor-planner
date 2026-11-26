@@ -1,0 +1,81 @@
+{
+  "set": "train",
+  "n_shards": 1,
+  "smoke": false,
+  "checks": {
+    "structure": {
+      "pass": true,
+      "errors": []
+    },
+    "unique_pair_ids": {
+      "pass": true,
+      "n_pairs": 81725
+    },
+    "same_pairs_per_tile": {
+      "pass": true,
+      "values": [
+        "5"
+      ]
+    },
+    "full_count": {
+      "pass": true,
+      "n_pairs": 81725,
+      "expected": 81725,
+      "pairs_per_tile": 5,
+      "allowed": [
+        5,
+        3
+      ]
+    },
+    "e026_coverage": {
+      "pass": true,
+      "n_matched": 81725,
+      "n_pairs": 81725
+    },
+    "e026_train|base|1|k1_vs_sp_k1": {
+      "n_compared": 81725,
+      "success_mismatch": 0,
+      "found_mismatch": 0,
+      "agree_frac": 1.0,
+      "mismatched_pairs": [],
+      "found_mismatch_info": 0,
+      "pass": true
+    }
+  },
+  "shard_meta": [
+    {
+      "device": "cuda",
+      "n_tiles": 16345,
+      "n_pairs": 81725,
+      "pairs_per_tile": 5,
+      "wall_s": 28865.1609480381
+    }
+  ],
+  "pass": true,
+  "success_rate": {
+    "base|1|k1": 0.3284796573875803,
+    "scale|1.5|k1": 0.33069440195778527,
+    "scale|2|k1": 0.33237075558274704,
+    "scale|3|k1": 0.3334597736310798,
+    "scale|4|k1": 0.3353930865708168,
+    "scale|6|k1": 0.33403487304986235,
+    "ucb_mc|0.5|k1": 0.3284184765983481,
+    "ucb_mc|1|k1": 0.3278311410217192,
+    "ucb_mc|2|k1": 0.3272315692872438,
+    "ucb_mc|4|k1": 0.32616702355460386,
+    "ucb_mc|8|k1": 0.3214928112572652
+  },
+  "found_rate": {
+    "base|1|k1": 1.0,
+    "scale|1.5|k1": 1.0,
+    "scale|2|k1": 1.0,
+    "scale|3|k1": 1.0,
+    "scale|4|k1": 1.0,
+    "scale|6|k1": 1.0,
+    "ucb_mc|0.5|k1": 1.0,
+    "ucb_mc|1|k1": 1.0,
+    "ucb_mc|2|k1": 1.0,
+    "ucb_mc|4|k1": 1.0,
+    "ucb_mc|8|k1": 1.0
+  }
+}

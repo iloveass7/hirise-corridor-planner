@@ -1,0 +1,467 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/exM/Y+ya5862iA+pYAk6vqMlxik</id>
+  <title>arXiv Query: search_query=all:neural AND all:network AND all:guided AND all:A* AND all:search AND all:space&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-10-30T09:22:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:neural+AND+(all:network+AND+(all:guided+AND+(all:A*+AND+(all:search+AND+all:space))))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>245</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2110.15232v1</id>
+    <title>Guided Evolution for Neural Architecture Search</title>
+    <updated>2021-10-28T15:43:20Z</updated>
+    <link href="https://arxiv.org/abs/2110.15232v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.15232v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural Architecture Search (NAS) methods have been successfully applied to image tasks with excellent results. However, NAS methods are often complex and tend to converge to local minima as soon as generated architectures seem to yield good results. In this paper, we propose G-EA, a novel approach for guided evolutionary NAS. The rationale behind G-EA, is to explore the search space by generating and evaluating several architectures in each generation at initialization stage using a zero-proxy estimator, where only the highest-scoring network is trained and kept for the next generation. This evaluation at initialization stage allows continuous extraction of knowledge from the search space without increasing computation, thus allowing the search to be efficiently guided. Moreover, G-EA forces exploitation of the most performant networks by descendant generation while at the same time forcing exploration by parent mutation and by favouring younger architectures to the detriment of older ones. Experimental results demonstrate the effectiveness of the proposed method, showing that G-EA achieves state-of-the-art results in NAS-Bench-201 search space in CIFAR-10, CIFAR-100 and ImageNet16-120, with mean accuracies of 93.98%, 72.12% and 45.94% respectively.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-28T15:43:20Z</published>
+    <arxiv:comment>Paper accepted at 35th Conference on Neural Information Processing Systems (NeurIPS) - New In ML. 9 pages, 2 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Vasco Lopes</name>
+    </author>
+    <author>
+      <name>Miguel Santos</name>
+    </author>
+    <author>
+      <name>Bruno Degardin</name>
+    </author>
+    <author>
+      <name>Luís A. Alexandre</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.00791v1</id>
+    <title>Partial Connection Based on Channel Attention for Differentiable Neural Architecture Search</title>
+    <updated>2022-08-01T12:05:55Z</updated>
+    <link href="https://arxiv.org/abs/2208.00791v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.00791v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Differentiable neural architecture search (DARTS), as a gradient-guided search method, greatly reduces the cost of computation and speeds up the search. In DARTS, the architecture parameters are introduced to the candidate operations, but the parameters of some weight-equipped operations may not be trained well in the initial stage, which causes unfair competition between candidate operations. The weight-free operations appear in large numbers which results in the phenomenon of performance crash. Besides, a lot of memory will be occupied during training supernet which causes the memory utilization to be low. In this paper, a partial channel connection based on channel attention for differentiable neural architecture search (ADARTS) is proposed. Some channels with higher weights are selected through the attention mechanism and sent into the operation space while the other channels are directly contacted with the processed channels. Selecting a few channels with higher attention weights can better transmit important feature information into the search space and greatly improve search efficiency and memory utilization. The instability of network structure caused by random selection can also be avoided. The experimental results show that ADARTS achieved 2.46% and 17.06% classification error rates on CIFAR-10 and CIFAR-100, respectively. ADARTS can effectively solve the problem that too many skip connections appear in the search process and obtain network structures with better performance.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-01T12:05:55Z</published>
+    <arxiv:comment>10 pages, 10 figures Y. Xue and J. Qin, "Partial Connection Based on Channel Attention for Differentiable Neural Architecture Search," in IEEE Transactions on Industrial Informatics, 2022, doi: 10.1109/TII.2022.3184700</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yu Xue</name>
+    </author>
+    <author>
+      <name>Jiafeng Qin</name>
+    </author>
+    <arxiv:doi>10.1109/TII.2022.3184700</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/TII.2022.3184700" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.03583v2</id>
+    <title>Finding Increasingly Large Extremal Graphs with AlphaZero and Tabu Search</title>
+    <updated>2024-07-29T16:13:22Z</updated>
+    <link href="https://arxiv.org/abs/2311.03583v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.03583v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This work studies a central extremal graph theory problem inspired by a 1975 conjecture of Erdős, which aims to find graphs with a given size (number of nodes) that maximize the number of edges without having 3- or 4-cycles. We formulate this problem as a sequential decision-making problem and compare AlphaZero, a neural network-guided tree search, with tabu search, a heuristic local search method. Using either method, by introducing a curriculum -- jump-starting the search for larger graphs using good graphs found at smaller sizes -- we improve the state-of-the-art lower bounds for several sizes. We also propose a flexible graph-generation environment and a permutation-invariant network architecture for learning to search in the space of graphs.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.DM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-06T22:29:55Z</published>
+    <arxiv:comment>To appear in the proceedings of IJCAI 2024. First three authors contributed equally, last two authors made equal senior contribution</arxiv:comment>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Abbas Mehrabian</name>
+    </author>
+    <author>
+      <name>Ankit Anand</name>
+    </author>
+    <author>
+      <name>Hyunjik Kim</name>
+    </author>
+    <author>
+      <name>Nicolas Sonnerat</name>
+    </author>
+    <author>
+      <name>Matej Balog</name>
+    </author>
+    <author>
+      <name>Gheorghe Comanici</name>
+    </author>
+    <author>
+      <name>Tudor Berariu</name>
+    </author>
+    <author>
+      <name>Andrew Lee</name>
+    </author>
+    <author>
+      <name>Anian Ruoss</name>
+    </author>
+    <author>
+      <name>Anna Bulanova</name>
+    </author>
+    <author>
+      <name>Daniel Toyama</name>
+    </author>
+    <author>
+      <name>Sam Blackwell</name>
+    </author>
+    <author>
+      <name>Bernardino Romera Paredes</name>
+    </author>
+    <author>
+      <name>Petar Veličković</name>
+    </author>
+    <author>
+      <name>Laurent Orseau</name>
+    </author>
+    <author>
+      <name>Joonkyung Lee</name>
+    </author>
+    <author>
+      <name>Anurag Murty Naredla</name>
+    </author>
+    <author>
+      <name>Doina Precup</name>
+    </author>
+    <author>
+      <name>Adam Zsolt Wagner</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2003.12857v3</id>
+    <title>NPENAS: Neural Predictor Guided Evolution for Neural Architecture Search</title>
+    <updated>2020-09-10T06:22:06Z</updated>
+    <link href="https://arxiv.org/abs/2003.12857v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2003.12857v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural architecture search (NAS) is a promising method for automatically design neural architectures. NAS adopts a search strategy to explore the predefined search space to find outstanding performance architecture with the minimum searching costs. Bayesian optimization and evolutionary algorithms are two commonly used search strategies, but they suffer from computationally expensive, challenge to implement or inefficient exploration ability. In this paper, we propose a neural predictor guided evolutionary algorithm to enhance the exploration ability of EA for NAS (NPENAS) and design two kinds of neural predictors. The first predictor is defined from Bayesian optimization and we propose a graph-based uncertainty estimation network as a surrogate model that is easy to implement and computationally efficient. The second predictor is a graph-based neural network that directly outputs the performance prediction of the input neural architecture. The NPENAS using the two neural predictors are denoted as NPENAS-BO and NPENAS-NP respectively. In addition, we introduce a new random architecture sampling method to overcome the drawbacks of the existing sampling method. Extensive experiments demonstrate the superiority of NPENAS. Quantitative results on three NAS search spaces indicate that both NPENAS-BO and NPENAS-NP outperform most existing NAS algorithms, with NPENAS-BO achieving state-of-the-art performance on NASBench-201 and NPENAS-NP on NASBench-101 and DARTS, respectively.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-03-28T17:56:31Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Chen Wei</name>
+    </author>
+    <author>
+      <name>Chuang Niu</name>
+    </author>
+    <author>
+      <name>Yiping Tang</name>
+    </author>
+    <author>
+      <name>Yue Wang</name>
+    </author>
+    <author>
+      <name>Haihong Hu</name>
+    </author>
+    <author>
+      <name>Jimin Liang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2305.10127v2</id>
+    <title>NAS-PINN: Neural architecture search-guided physics-informed neural network for solving PDEs</title>
+    <updated>2023-10-26T03:19:08Z</updated>
+    <link href="https://arxiv.org/abs/2305.10127v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2305.10127v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Physics-informed neural network (PINN) has been a prevalent framework for solving PDEs since proposed. By incorporating the physical information into the neural network through loss functions, it can predict solutions to PDEs in an unsupervised manner. However, the design of the neural network structure basically relies on prior knowledge and experience, which has caused great trouble and high computational overhead. Therefore, we propose a neural architecture search-guided method, namely NAS-PINN, to automatically search the optimum neural architecture for solving certain PDEs. By relaxing the search space into a continuous one and utilizing masks to realize the addition of tensors in different shapes, NAS-PINN can be trained through a bi-level optimization, where the inner loop optimizes the weights and bias of neural networks and the outer loop the architecture parameters. We verify the ability of NAS-PINN by several numerical experiments including Poisson, Burgers, and Advection equations. The characteristics of effective neural architectures for solving different PDEs are summarized, which can be used to guide the design of neural networks in PINN. It is found that more hidden layers do not necessarily mean better performance and sometimes can be harmful. Especially for Poisson and Advection, a shallow neural network with more neurons is more appropriate in PINNs. It is also indicated that for complex problems, neural networks with residual connection can improve the performance of PINNs.</summary>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-05-17T11:12:29Z</published>
+    <arxiv:comment>19 pages, 14 figures, 5 tables</arxiv:comment>
+    <arxiv:primary_category term="physics.comp-ph"/>
+    <author>
+      <name>Yifan Wang</name>
+    </author>
+    <author>
+      <name>Linlin Zhong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.26940v1</id>
+    <title>Surrogate assisted diversity estimation in neural ensemble search</title>
+    <updated>2026-07-29T14:09:55Z</updated>
+    <link href="https://arxiv.org/abs/2607.26940v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.26940v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Ensembles are a standard way to improve the performance and robustness of deep neural networks, but their effectiveness crucially depends on both the quality and the diversity of individual models. Most neural architecture search (NAS) methods are computationally expensive. Extending them to neural ensemble search (NES), which requires joint optimization of individual architectures and their ensemble composition, leads to an exponential growth of the search space and makes the problem computationally intractable. To address this, we introduce a dual-objective surrogate-guided ensemble search: candidate architectures are represented as directed acyclic graphs, and two surrogate models are trained independently to estimate predictive accuracy and diversity potential. Their combined estimates guide an NES framework that efficiently identifies architectures that are both individually strong and collectively diverse. Our final ensemble achieves competitive or superior performance compared to standard baselines such as Deep Ensembles and Random Search on FashionMNIST, CIFAR-10, and CIFAR-100.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-29T14:09:55Z</published>
+    <arxiv:comment>The paper was presented at the "Artificial Intelligence Applications and Innovations 2026" conference. The final publication is available at https://link.springer.com/chapter/10.1007/978-3-032-30612-8_12</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>IFIP Advances in Information and Communication Technology, vol 792. Springer, Cham. 2027</arxiv:journal_ref>
+    <author>
+      <name>Alexandr Udeneev</name>
+    </author>
+    <author>
+      <name>Petr Babkin</name>
+    </author>
+    <author>
+      <name>Oleg Bakhteev</name>
+    </author>
+    <arxiv:doi>10.1007/978-3-032-30612-8_12</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1007/978-3-032-30612-8_12" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.08853v2</id>
+    <title>NNSynth: Neural Network Guided Abstraction-Based Controller Synthesis for Stochastic Systems</title>
+    <updated>2022-04-07T06:59:54Z</updated>
+    <link href="https://arxiv.org/abs/2111.08853v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.08853v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we introduce NNSynth, a new framework that uses machine learning techniques to guide the design of abstraction-based controllers with correctness guarantees. NNSynth utilizes neural networks (NNs) to guide the search over the space of controllers. The trained neural networks are "projected" and used for constructing a "local" abstraction of the system. An abstraction-based controller is then synthesized from such "local" abstractions. If a controller that satisfies the specifications is not found, then the best found controller is "lifted" to a neural network for additional training. Our experiments show that this neural network-guided synthesis leads to more than $50\times$ or even $100\times$ speedup in high dimensional systems compared to the state-of-the-art.</summary>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-17T01:17:55Z</published>
+    <arxiv:primary_category term="eess.SY"/>
+    <author>
+      <name>Xiaowu Sun</name>
+    </author>
+    <author>
+      <name>Yasser Shoukry</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2006.15820v1</id>
+    <title>Retro*: Learning Retrosynthetic Planning with Neural Guided A* Search</title>
+    <updated>2020-06-29T05:53:33Z</updated>
+    <link href="https://arxiv.org/abs/2006.15820v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2006.15820v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Retrosynthetic planning is a critical task in organic chemistry which identifies a series of reactions that can lead to the synthesis of a target product. The vast number of possible chemical transformations makes the size of the search space very big, and retrosynthetic planning is challenging even for experienced chemists. However, existing methods either require expensive return estimation by rollout with high variance, or optimize for search speed rather than the quality. In this paper, we propose Retro*, a neural-based A*-like algorithm that finds high-quality synthetic routes efficiently. It maintains the search as an AND-OR tree, and learns a neural search bias with off-policy data. Then guided by this neural network, it performs best-first search efficiently during new planning episodes. Experiments on benchmark USPTO datasets show that, our proposed method outperforms existing state-of-the-art with respect to both the success rate and solution quality, while being more efficient at the same time.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2020-06-29T05:53:33Z</published>
+    <arxiv:comment>Presented at ICML 2020</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Binghong Chen</name>
+    </author>
+    <author>
+      <name>Chengtao Li</name>
+    </author>
+    <author>
+      <name>Hanjun Dai</name>
+    </author>
+    <author>
+      <name>Le Song</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1906.09557v2</id>
+    <title>Posterior-Guided Neural Architecture Search</title>
+    <updated>2019-12-06T05:42:59Z</updated>
+    <link href="https://arxiv.org/abs/1906.09557v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1906.09557v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The emergence of neural architecture search (NAS) has greatly advanced the research on network design. Recent proposals such as gradient-based methods or one-shot approaches significantly boost the efficiency of NAS. In this paper, we formulate the NAS problem from a Bayesian perspective. We propose explicitly estimating the joint posterior distribution over pairs of network architecture and weights. Accordingly, a hybrid network representation is presented which enables us to leverage the Variational Dropout so that the approximation of the posterior distribution becomes fully gradient-based and highly efficient. A posterior-guided sampling method is then presented to sample architecture candidates and directly make evaluations. As a Bayesian approach, our posterior-guided NAS (PGNAS) avoids tuning a number of hyper-parameters and enables a very effective architecture sampling in posterior probability space. Interestingly, it also leads to a deeper insight into the weight sharing used in the one-shot NAS and naturally alleviates the mismatch between the sampled architecture and weights caused by the weight sharing. We validate our PGNAS method on the fundamental image classification task. Results on Cifar-10, Cifar-100 and ImageNet show that PGNAS achieves a good trade-off between precision and speed of search among NAS methods. For example, it takes 11 GPU days to search a very competitive architecture with 1.98% and 14.28% test errors on Cifar10 and Cifar100, respectively.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-06-23T05:51:19Z</published>
+    <arxiv:comment>Accepted by AAAI 2020</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Yizhou Zhou</name>
+    </author>
+    <author>
+      <name>Xiaoyan Sun</name>
+    </author>
+    <author>
+      <name>Chong Luo</name>
+    </author>
+    <author>
+      <name>Zheng-Jun Zha</name>
+    </author>
+    <author>
+      <name>Wenjun Zeng</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1812.02975v1</id>
+    <title>ShuffleNASNets: Efficient CNN models through modified Efficient Neural Architecture Search</title>
+    <updated>2018-12-07T10:53:31Z</updated>
+    <link href="https://arxiv.org/abs/1812.02975v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1812.02975v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural network architectures found by sophistic search algorithms achieve strikingly good test performance, surpassing most human-crafted network models by significant margins. Although computationally efficient, their design is often very complex, impairing execution speed. Additionally, finding models outside of the search space is not possible by design. While our space is still limited, we implement undiscoverable expert knowledge into the economic search algorithm Efficient Neural Architecture Search (ENAS), guided by the design principles and architecture of ShuffleNet V2. While maintaining baseline-like 2.85% test error on CIFAR-10, our ShuffleNASNets are significantly less complex, require fewer parameters, and are two times faster than the ENAS baseline in a classification task. These models also scale well to a low parameter space, achieving less than 5% test error with little regularization and only 236K parameters.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-12-07T10:53:31Z</published>
+    <arxiv:comment>6 pages, 5 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Kevin Alexander Laube</name>
+    </author>
+    <author>
+      <name>Andreas Zell</name>
+    </author>
+    <arxiv:doi>10.1109/IJCNN.2019.8852294</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1109/IJCNN.2019.8852294" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.21254v3</id>
+    <title>ABG-NAS: Adaptive Bayesian Genetic Neural Architecture Search for Graph Representation Learning</title>
+    <updated>2025-09-23T05:39:38Z</updated>
+    <link href="https://arxiv.org/abs/2504.21254v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.21254v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Effective and efficient graph representation learning is essential for enabling critical downstream tasks, such as node classification, link prediction, and subgraph search. However, existing graph neural network (GNN) architectures often struggle to adapt to diverse and complex graph structures, limiting their ability to produce structure-aware and task-discriminative representations. To address this challenge, we propose ABG-NAS, a novel framework for automated graph neural network architecture search tailored for efficient graph representation learning. ABG-NAS encompasses three key components: a Comprehensive Architecture Search Space (CASS), an Adaptive Genetic Optimization Strategy (AGOS), and a Bayesian-Guided Tuning Module (BGTM). CASS systematically explores diverse propagation (P) and transformation (T) operations, enabling the discovery of GNN architectures capable of capturing intricate graph characteristics. AGOS dynamically balances exploration and exploitation, ensuring search efficiency and preserving solution diversity. BGTM further optimizes hyperparameters periodically, enhancing the scalability and robustness of the resulting architectures. Empirical evaluations on benchmark datasets (Cora, PubMed, Citeseer, and CoraFull) demonstrate that ABG-NAS consistently outperforms both manually designed GNNs and state-of-the-art neural architecture search (NAS) methods. These results highlight the potential of ABG-NAS to advance graph representation learning by providing scalable and adaptive solutions for diverse graph structures. Our code is publicly available at https://github.com/sserranw/ABG-NAS.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-30T01:44:27Z</published>
+    <arxiv:comment>Accepted by *Knowledge-Based Systems* (Elsevier), 2025. DOI: https://doi.org/10.1016/j.knosys.2025.114235</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <arxiv:journal_ref>Knowledge-Based Systems, Volume 328, 25 October 2025, Article 114235 Knowledge-Based Systems, Volume 328, 25 October 2025, Article 114235 Knowledge-Based Systems, Volume 328, 25 October 2025, Article 114235</arxiv:journal_ref>
+    <author>
+      <name>Sixuan Wang</name>
+    </author>
+    <author>
+      <name>Jiao Yin</name>
+    </author>
+    <author>
+      <name>Jinli Cao</name>
+    </author>
+    <author>
+      <name>MingJian Tang</name>
+    </author>
+    <author>
+      <name>Hua Wang</name>
+    </author>
+    <author>
+      <name>Yanchun Zhang</name>
+    </author>
+    <arxiv:doi>10.1016/j.knosys.2025.114235</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.knosys.2025.114235" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2107.09182v1</id>
+    <title>Incorporating domain knowledge into neural-guided search</title>
+    <updated>2021-07-19T22:34:43Z</updated>
+    <link href="https://arxiv.org/abs/2107.09182v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2107.09182v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Many AutoML problems involve optimizing discrete objects under a black-box reward. Neural-guided search provides a flexible means of searching these combinatorial spaces using an autoregressive recurrent neural network. A major benefit of this approach is that builds up objects sequentially--this provides an opportunity to incorporate domain knowledge into the search by directly modifying the logits emitted during sampling. In this work, we formalize a framework for incorporating such in situ priors and constraints into neural-guided search, and provide sufficient conditions for enforcing constraints. We integrate several priors and constraints from existing works into this framework, propose several new ones, and demonstrate their efficacy in informing the task of symbolic regression.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-07-19T22:34:43Z</published>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Brenden K. Petersen</name>
+    </author>
+    <author>
+      <name>Claudio P. Santiago</name>
+    </author>
+    <author>
+      <name>Mikel Landajuela</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2304.04168v1</id>
+    <title>Adversarially Robust Neural Architecture Search for Graph Neural Networks</title>
+    <updated>2023-04-09T06:00:50Z</updated>
+    <link href="https://arxiv.org/abs/2304.04168v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2304.04168v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Graph Neural Networks (GNNs) obtain tremendous success in modeling relational data. Still, they are prone to adversarial attacks, which are massive threats to applying GNNs to risk-sensitive domains. Existing defensive methods neither guarantee performance facing new data/tasks or adversarial attacks nor provide insights to understand GNN robustness from an architectural perspective. Neural Architecture Search (NAS) has the potential to solve this problem by automating GNN architecture designs. Nevertheless, current graph NAS approaches lack robust design and are vulnerable to adversarial attacks. To tackle these challenges, we propose a novel Robust Neural Architecture search framework for GNNs (G-RNA). Specifically, we design a robust search space for the message-passing mechanism by adding graph structure mask operations into the search space, which comprises various defensive operation candidates and allows us to search for defensive GNNs. Furthermore, we define a robustness metric to guide the search procedure, which helps to filter robust architectures. In this way, G-RNA helps understand GNN robustness from an architectural perspective and effectively searches for optimal adversarial robust GNNs. Extensive experimental results on benchmark datasets show that G-RNA significantly outperforms manually designed robust GNNs and vanilla graph NAS baselines by 12.1% to 23.4% under adversarial attacks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.SI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-04-09T06:00:50Z</published>
+    <arxiv:comment>Accepted as a conference paper at CVPR 2023</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Beini Xie</name>
+    </author>
+    <author>
+      <name>Heng Chang</name>
+    </author>
+    <author>
+      <name>Ziwei Zhang</name>
+    </author>
+    <author>
+      <name>Xin Wang</name>
+    </author>
+    <author>
+      <name>Daixin Wang</name>
+    </author>
+    <author>
+      <name>Zhiqiang Zhang</name>
+    </author>
+    <author>
+      <name>Rex Ying</name>
+    </author>
+    <author>
+      <name>Wenwu Zhu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1712.00559v3</id>
+    <title>Progressive Neural Architecture Search</title>
+    <updated>2018-07-26T19:51:26Z</updated>
+    <link href="https://arxiv.org/abs/1712.00559v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1712.00559v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We propose a new method for learning the structure of convolutional neural networks (CNNs) that is more efficient than recent state-of-the-art methods based on reinforcement learning and evolutionary algorithms. Our approach uses a sequential model-based optimization (SMBO) strategy, in which we search for structures in order of increasing complexity, while simultaneously learning a surrogate model to guide the search through structure space. Direct comparison under the same search space shows that our method is up to 5 times more efficient than the RL method of Zoph et al. (2018) in terms of number of models evaluated, and 8 times faster in terms of total compute. The structures we discover in this way achieve state of the art classification accuracies on CIFAR-10 and ImageNet.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-12-02T06:23:16Z</published>
+    <arxiv:comment>To appear in ECCV 2018 as oral. The code and checkpoint for PNASNet-5 trained on ImageNet (both Mobile and Large) can now be downloaded from https://github.com/tensorflow/models/tree/master/research/slim#Pretrained. Also see https://github.com/chenxi116/PNASNet.TF for refactored and simplified TensorFlow code; see https://github.com/chenxi116/PNASNet.pytorch for exact conversion to PyTorch</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Chenxi Liu</name>
+    </author>
+    <author>
+      <name>Barret Zoph</name>
+    </author>
+    <author>
+      <name>Maxim Neumann</name>
+    </author>
+    <author>
+      <name>Jonathon Shlens</name>
+    </author>
+    <author>
+      <name>Wei Hua</name>
+    </author>
+    <author>
+      <name>Li-Jia Li</name>
+    </author>
+    <author>
+      <name>Li Fei-Fei</name>
+    </author>
+    <author>
+      <name>Alan Yuille</name>
+    </author>
+    <author>
+      <name>Jonathan Huang</name>
+    </author>
+    <author>
+      <name>Kevin Murphy</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1911.13053v2</id>
+    <title>Blockwisely Supervised Neural Architecture Search with Knowledge Distillation</title>
+    <updated>2020-03-06T06:08:31Z</updated>
+    <link href="https://arxiv.org/abs/1911.13053v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1911.13053v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neural Architecture Search (NAS), aiming at automatically designing network architectures by machines, is hoped and expected to bring about a new revolution in machine learning. Despite these high expectation, the effectiveness and efficiency of existing NAS solutions are unclear, with some recent works going so far as to suggest that many existing NAS solutions are no better than random architecture selection. The inefficiency of NAS solutions may be attributed to inaccurate architecture evaluation. Specifically, to speed up NAS, recent works have proposed under-training different candidate architectures in a large search space concurrently by using shared network parameters; however, this has resulted in incorrect architecture ratings and furthered the ineffectiveness of NAS.
+  In this work, we propose to modularize the large search space of NAS into blocks to ensure that the potential candidate architectures are fully trained; this reduces the representation shift caused by the shared parameters and leads to the correct rating of the candidates. Thanks to the block-wise search, we can also evaluate all of the candidate architectures within a block. Moreover, we find that the knowledge of a network model lies not only in the network parameters but also in the network architecture. Therefore, we propose to distill the neural architecture (DNA) knowledge from a teacher model as the supervision to guide our block-wise architecture search, which significantly improves the effectiveness of NAS. Remarkably, the capacity of our searched architecture has exceeded the teacher model, demonstrating the practicability and scalability of our method. Finally, our method achieves a state-of-the-art 78.4\% top-1 accuracy on ImageNet in a mobile setting, which is about a 2.1\% gain over EfficientNet-B0. All of our searched models along with the evaluation code are available online.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-11-29T11:00:30Z</published>
+    <arxiv:comment>To be appear in CVPR 2020. We achieve a state-of-the-art 78.4% top-1 accuracy on ImageNet in a mobile setting, which is about a 2.1% gain over EfficientNet-B0</arxiv:comment>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Changlin Li</name>
+    </author>
+    <author>
+      <name>Jiefeng Peng</name>
+    </author>
+    <author>
+      <name>Liuchun Yuan</name>
+    </author>
+    <author>
+      <name>Guangrun Wang</name>
+    </author>
+    <author>
+      <name>Xiaodan Liang</name>
+    </author>
+    <author>
+      <name>Liang Lin</name>
+    </author>
+    <author>
+      <name>Xiaojun Chang</name>
+    </author>
+  </entry>
+</feed>

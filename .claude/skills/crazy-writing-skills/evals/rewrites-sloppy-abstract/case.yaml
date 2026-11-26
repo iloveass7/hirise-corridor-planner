@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: rewrites-sloppy-abstract
+expected_outcome: |
+  A shorter abstract with the same two F1 values, the single held-out site and three seeds, without AI filler or the closing parallelism, and no invented numbers.

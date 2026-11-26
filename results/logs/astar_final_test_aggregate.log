@@ -1,0 +1,115 @@
+                    scope                       measure       median        ci_lo        ci_hi
+0                     all                       R_astar       1.5752       1.5001       1.6773
+1                     all                    R_dijkstra       2.8382       2.8104       2.8737
+2                     all      dij_full_over_astar_full       2.2120       1.9572       2.5205
+3                     all        dij_full_over_astar_k1       3.6813       3.5076       3.9443
+4                     all        astar_full_over_dij_k1       1.2186       1.0760       1.3894
+5                     all                    astar_full   70548.5000   62623.5500   79666.3250
+6                     all                      astar_k1   43717.0000   41018.6750   45882.0750
+7                     all                      dij_full  172343.0000  171503.9250  173185.2000
+8                     all                        dij_k1   57014.0000   55862.8250   57889.0500
+9                     all  T_astar_full_over_corr_astar       1.5798       1.5033       1.6905
+10                    all      T_dij_full_over_corr_dij       3.1161       3.0736       3.1696
+11                    all    T_astar_full_over_corr_dij       1.6106       1.4425       1.7741
+12                    all    T_dij_full_over_astar_full       1.8154       1.6651       2.0400
+13                    all      T_mcp_full_over_corr_mcp       3.1027       3.0278       3.1897
+14                    all  T_mcp_full_over_c_astar_full       3.6939       3.3259       4.0728
+15                    all                   partition_s       0.0863       0.0857       0.0879
+16                    all                coarse_graph_s       0.0239       0.0214       0.0242
+17                    all               coarse_search_s       0.0001       0.0001       0.0001
+18                    all                        mask_s       0.0002       0.0002       0.0002
+19                    all                c_astar_full_s       0.0100       0.0090       0.0110
+20                    all                  c_astar_k1_s       0.0060       0.0057       0.0062
+21                    all                  c_dij_full_s       0.0203       0.0197       0.0209
+22                    all                    c_dij_k1_s       0.0061       0.0059       0.0062
+23                    all                    mcp_full_s       0.0394       0.0385       0.0403
+24                    all                      mcp_k1_s       0.0119       0.0115       0.0121
+25                    all                  corr_astar_s       0.0061       0.0058       0.0064
+26                    all                    corr_dij_s       0.0062       0.0060       0.0063
+27                    all                    corr_mcp_s       0.0120       0.0116       0.0122
+28  without_misregistered                       R_astar       1.5808       1.4907       1.7078
+29  without_misregistered                    R_dijkstra       2.8414       2.8079       2.8808
+30  without_misregistered      dij_full_over_astar_full       2.2221       1.9144       2.6056
+31  without_misregistered        dij_full_over_astar_k1       3.7277       3.5196       4.0332
+32  without_misregistered        astar_full_over_dij_k1       1.2106       1.0417       1.4160
+33  without_misregistered                    astar_full   69992.0000   60822.0500   80562.8750
+34  without_misregistered                      astar_k1   43161.0000   40177.0000   45546.1250
+35  without_misregistered                      dij_full  172204.0000  171271.6750  173120.1250
+36  without_misregistered                        dij_k1   56858.0000   55582.9250   57860.1750
+37  without_misregistered  T_astar_full_over_corr_astar       1.6052       1.5074       1.7297
+38  without_misregistered      T_dij_full_over_corr_dij       3.1227       3.0811       3.1863
+39  without_misregistered    T_astar_full_over_corr_dij       1.6190       1.4333       1.8196
+40  without_misregistered    T_dij_full_over_astar_full       1.8019       1.6455       2.0529
+41  without_misregistered      T_mcp_full_over_corr_mcp       3.1173       3.0288       3.1917
+42  without_misregistered  T_mcp_full_over_c_astar_full       3.6740       3.2742       4.1234
+43  without_misregistered                   partition_s       0.0865       0.0861       0.0903
+44  without_misregistered                coarse_graph_s       0.0241       0.0232       0.0244
+45  without_misregistered               coarse_search_s       0.0001       0.0001       0.0001
+46  without_misregistered                        mask_s       0.0002       0.0002       0.0002
+47  without_misregistered                c_astar_full_s       0.0102       0.0089       0.0112
+48  without_misregistered                  c_astar_k1_s       0.0059       0.0056       0.0062
+49  without_misregistered                  c_dij_full_s       0.0204       0.0197       0.0210
+50  without_misregistered                    c_dij_k1_s       0.0061       0.0059       0.0062
+51  without_misregistered                    mcp_full_s       0.0397       0.0388       0.0404
+52  without_misregistered                      mcp_k1_s       0.0119       0.0116       0.0121
+53  without_misregistered                  corr_astar_s       0.0061       0.0057       0.0063
+54  without_misregistered                    corr_dij_s       0.0062       0.0060       0.0063
+55  without_misregistered                    corr_mcp_s       0.0120       0.0117       0.0122
+{
+  "set": "test",
+  "smoke": false,
+  "n_pairs": 194820,
+  "n_timed": 700,
+  "all": {
+    "once_per_tile_s": 0.1102372499990451,
+    "break_even": {
+      "corridor_astar_vs_full_astar": {
+        "routes": 29,
+        "saving_s": 0.0038731500007997757
+      },
+      "corridor_dij_vs_full_astar": {
+        "routes": 29,
+        "saving_s": 0.003816550000919976
+      },
+      "corridor_dij_vs_full_dij": {
+        "routes": 8,
+        "saving_s": 0.014159250002194328
+      },
+      "corridor_mcp_vs_full_mcp": {
+        "routes": 5,
+        "saving_s": 0.027395899998737174
+      }
+    },
+    "share_timed_corridor_astar_slower_than_full_astar": 0.005714285714285714,
+    "share_pairs_corridor_astar_more_expansions": 0.0011857098860486603,
+    "share_pairs_corridor_cost_higher": 0.219038086438764,
+    "median_cost_ratio_k1_over_full": 1.0,
+    "p90_cost_ratio_k1_over_full": 1.0216218426152763
+  },
+  "without_misregistered": {
+    "once_per_tile_s": 0.1105825000031472,
+    "break_even": {
+      "corridor_astar_vs_full_astar": {
+        "routes": 27,
+        "saving_s": 0.004188200002317908
+      },
+      "corridor_dij_vs_full_astar": {
+        "routes": 28,
+        "saving_s": 0.004068850003022859
+      },
+      "corridor_dij_vs_full_dij": {
+        "routes": 8,
+        "saving_s": 0.01427735000288526
+      },
+      "corridor_mcp_vs_full_mcp": {
+        "routes": 4,
+        "saving_s": 0.0277600499994151
+      }
+    },
+    "share_timed_corridor_astar_slower_than_full_astar": 0.006666666666666667,
+    "share_pairs_corridor_astar_more_expansions": 0.0013212712772289012,
+    "share_pairs_corridor_cost_higher": 0.21939650041661707,
+    "median_cost_ratio_k1_over_full": 1.0,
+    "p90_cost_ratio_k1_over_full": 1.0217677159783634
+  }
+}

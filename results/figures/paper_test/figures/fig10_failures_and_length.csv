@@ -1,0 +1,8 @@
+method,measure,median,p90,n
+ours: superpixel corridor,hazard_len_m_on_failures,19.23879215898186,179.10271753320953,130689
+ours: superpixel corridor,length_ratio,0.8923028677992441,0.9796527867085438,194820
+full-map pixel search,hazard_len_m_on_failures,19.305298727975753,178.15427678010178,130368
+full-map pixel search,length_ratio,0.8880178553102165,0.9706570696937825,194820
+oracle (true map),hazard_len_m_on_failures,19.659679278635338,121.54488846281373,55232
+uniform-grid corridor,hazard_len_m_on_failures,19.27431895813341,179.63658978890797,130684
+uniform-grid corridor,length_ratio,0.8929749515789251,0.9810339138192352,194820

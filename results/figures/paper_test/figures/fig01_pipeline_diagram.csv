@@ -1,0 +1,10 @@
+stage,detail
+"Orbital
+HiRISE tile",512 × 512 px | + start and goal
+Hazard CNN,DeepLabV3+ / | MobileNetV3 | GPU 14 ms | CPU 723 ms
+"Adaptive
+SLIC graph",budget ×0.5 | median 100 nodes | 191 ms
+Coarse route,on the superpixel | graph | 21 ms + 0.10 ms
+"1-ring
+corridor",route regions | + neighbours | median 25 % of tile
+Pixel search,inside the | corridor only | 12 ms

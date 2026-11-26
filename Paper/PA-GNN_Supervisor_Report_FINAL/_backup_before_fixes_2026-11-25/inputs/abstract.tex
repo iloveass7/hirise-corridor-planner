@@ -1,0 +1,18 @@
+Long-range planetary rover routes must avoid hazards that are difficult to
+infer from orbital imagery, while onboard computation and communication delay
+constrain the planning loop. This thesis evaluates a coarse-to-fine pipeline
+that maps Mars HiRISE imagery to a CNN hazard-probability field, partitions
+each tile into adaptive superpixels, plans a coarse route over the resulting
+graph, and refines it with pixel-level search inside a restricted corridor.
+The pipeline is compared with full-map pixel search, a matched uniform-grid
+corridor, a straight-line baseline, and an oracle planner using the true
+DEM-derived hazard map across start--goal pairs on held-out locations. The
+central question is where route safety is lost: in the learned hazard map or
+in the graph/corridor abstraction used for efficient planning.
+
+\Pending{quantitative abstract: hazard-free success rates, oracle-to-predicted-map gap, corridor-versus-full-map abstraction gap, per-location variation, runtime, and pending 1024$\times$1024 scale experiment}
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Mars; planetary mobility; rover navigation;
+HiRISE; terrain traversability; hazard mapping; route planning;
+coarse-to-fine search; superpixels; risk-aware planning; evaluation methodology.

@@ -1,0 +1,205 @@
+{
+  "rule": "D052",
+  "split": "test",
+  "n_pairs": 194820,
+  "metas": [
+    {
+      "rule": "D052",
+      "split": "test",
+      "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+      "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+      "graph_dir": "data/processed/graphs_A_ad_s0p5",
+      "pixel_limits": [
+        10,
+        20,
+        30
+      ],
+      "share_limits": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "num_shards": 5,
+      "shard_index": 0,
+      "max_tiles": null,
+      "n_tiles": 1949,
+      "n_pairs": 38980,
+      "pairs_reproducing_stored_run": 38980,
+      "wall_s": 5715.486747503281,
+      "argv": [
+        "scripts/route_pixel_tolerance.py",
+        "--mode",
+        "plan",
+        "--split",
+        "test",
+        "--final_test",
+        "--num_shards",
+        "5",
+        "--shard_index",
+        "0",
+        "--out_prefix",
+        "results/tables/fp_pixtol"
+      ]
+    },
+    {
+      "rule": "D052",
+      "split": "test",
+      "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+      "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+      "graph_dir": "data/processed/graphs_A_ad_s0p5",
+      "pixel_limits": [
+        10,
+        20,
+        30
+      ],
+      "share_limits": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "num_shards": 5,
+      "shard_index": 1,
+      "max_tiles": null,
+      "n_tiles": 1948,
+      "n_pairs": 38960,
+      "pairs_reproducing_stored_run": 38960,
+      "wall_s": 5945.346556425095,
+      "argv": [
+        "scripts/route_pixel_tolerance.py",
+        "--mode",
+        "plan",
+        "--split",
+        "test",
+        "--final_test",
+        "--num_shards",
+        "5",
+        "--shard_index",
+        "1",
+        "--out_prefix",
+        "results/tables/fp_pixtol"
+      ]
+    },
+    {
+      "rule": "D052",
+      "split": "test",
+      "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+      "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+      "graph_dir": "data/processed/graphs_A_ad_s0p5",
+      "pixel_limits": [
+        10,
+        20,
+        30
+      ],
+      "share_limits": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "num_shards": 5,
+      "shard_index": 2,
+      "max_tiles": null,
+      "n_tiles": 1948,
+      "n_pairs": 38960,
+      "pairs_reproducing_stored_run": 38960,
+      "wall_s": 5938.462349653244,
+      "argv": [
+        "scripts/route_pixel_tolerance.py",
+        "--mode",
+        "plan",
+        "--split",
+        "test",
+        "--final_test",
+        "--num_shards",
+        "5",
+        "--shard_index",
+        "2",
+        "--out_prefix",
+        "results/tables/fp_pixtol"
+      ]
+    },
+    {
+      "rule": "D052",
+      "split": "test",
+      "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+      "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+      "graph_dir": "data/processed/graphs_A_ad_s0p5",
+      "pixel_limits": [
+        10,
+        20,
+        30
+      ],
+      "share_limits": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "num_shards": 5,
+      "shard_index": 3,
+      "max_tiles": null,
+      "n_tiles": 1948,
+      "n_pairs": 38960,
+      "pairs_reproducing_stored_run": 38960,
+      "wall_s": 5939.359721422195,
+      "argv": [
+        "scripts/route_pixel_tolerance.py",
+        "--mode",
+        "plan",
+        "--split",
+        "test",
+        "--final_test",
+        "--num_shards",
+        "5",
+        "--shard_index",
+        "3",
+        "--out_prefix",
+        "results/tables/fp_pixtol"
+      ]
+    },
+    {
+      "rule": "D052",
+      "split": "test",
+      "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+      "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+      "graph_dir": "data/processed/graphs_A_ad_s0p5",
+      "pixel_limits": [
+        10,
+        20,
+        30
+      ],
+      "share_limits": [
+        0.1,
+        0.2,
+        0.5
+      ],
+      "num_shards": 5,
+      "shard_index": 4,
+      "max_tiles": null,
+      "n_tiles": 1948,
+      "n_pairs": 38960,
+      "pairs_reproducing_stored_run": 38960,
+      "wall_s": 5921.881373167038,
+      "argv": [
+        "scripts/route_pixel_tolerance.py",
+        "--mode",
+        "plan",
+        "--split",
+        "test",
+        "--final_test",
+        "--num_shards",
+        "5",
+        "--shard_index",
+        "4",
+        "--out_prefix",
+        "results/tables/fp_pixtol"
+      ]
+    }
+  ],
+  "straight_hazard_px_equal_to_pairs_file": 1.0,
+  "note": "post-hoc, descriptive: no limit is called safe",
+  "n_boot": 2000,
+  "boot_seed": 0,
+  "dropped_in_without_misregistered": [
+    "Canyon Walls_074900",
+    "Valleys_029246"
+  ]
+}

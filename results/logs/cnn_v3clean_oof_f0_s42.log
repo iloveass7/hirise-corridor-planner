@@ -1,0 +1,176 @@
+2026-10-13 15:34:55 [INFO] train_cnn — Device: cuda
+2026-10-13 15:34:55 [INFO] train_cnn — Environment: {'python': '3.12.13', 'torch': '2.5.1+cu121', 'cuda': '12.1', 'cudnn': 90100, 'cudnn_deterministic': False, 'cudnn_benchmark': False, 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060 Ti', 'conda_env': None, 'platform': 'Windows-11-10.0.26300-SP0'}
+2026-10-13 15:34:55 [INFO] train_cnn — Run: name=cnn_v3clean_oof_f0_s42 (prefix cnn_v3clean_oof_f0_s42) | seed=42 | resume=False | outputs: best=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_best.pt latest=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_latest.pt log_csv=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_v3clean_oof_f0_s42_train_log.csv results=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_v3clean_oof_f0_s42 text_log=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\logs\cnn_v3clean_oof_f0_s42.log
+2026-10-13 15:34:55 [INFO] train_cnn — Loading datasets (target=v3)...
+2026-10-13 15:34:55 [INFO] src.data.label_generation — TilePair dataset: split=train, tiles=12262
+2026-10-13 15:34:55 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=3820
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Canyon Walls_036307      377 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Canyon Walls_067718      771 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Canyon Walls_088616      170 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Craters_003125           812 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Dunes_039932             362 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Gullies_014081           424 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Polar_010109             195 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Valleys_003495          1784 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Volcanic_006712         1582 tiles
+2026-10-13 15:34:55 [INFO] train_cnn —   Excluded train location Volcanic_024877          336 tiles
+2026-10-13 15:36:15 [INFO] train_cnn — DATA | target=v3 | manifests: train=data\processed\tile_manifest_physical_v3_train.csv val=data\processed\tile_manifest_physical_v3_val.csv | train: 12262 tiles / 19 locations (19075 before exclusion) | val: 3820 tiles / 7 locations | positive-pixel prevalence: train=0.1703 (manifest) val=0.1535 (manifest) / 0.1535 (measured on the loss target)
+2026-10-13 15:36:15 [INFO] train_cnn — Train: 12262 tiles  |  Val: 3820 tiles
+2026-10-13 15:36:15 [INFO] src.models.risk_model — MAE encoder loaded: 308/308 weights from mae_best.pt (0 missing, 0 unexpected)
+2026-10-13 15:36:15 [INFO] src.models.risk_model — Initialised from MAE checkpoint: mae_best.pt
+2026-10-13 15:36:15 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+2026-10-13 15:36:16 [INFO] train_cnn — Loss: RiskLossFocal  (config: {'type': 'focal_tv', 'hazard_threshold': 0.7, 'focal_alpha': 0.75, 'focal_gamma': 2.0, 'tv_coeff': 0.01})
+2026-10-13 15:36:16 [INFO] train_cnn — ============================================================
+2026-10-13 15:36:16 [INFO] train_cnn — Stage 3 CNN Training: init=mae, epochs=60 (loop stops after 60), batch=8, monitor=val_pr_auc (max)
+2026-10-13 15:36:16 [INFO] train_cnn — ============================================================
+2026-10-13 15:43:58 [INFO] train_cnn — Epoch 01/60 | train_loss=0.0401 | val_loss=0.0455 | val_pr_auc=0.4611 val_auroc=0.7776 val_recall=0.3493 val_mIoU=0.4527 | 462.3s (train 370.4s)
+2026-10-13 15:43:58 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc=0.4611)
+2026-10-13 15:51:09 [INFO] train_cnn — Epoch 02/60 | train_loss=0.0374 | val_loss=0.0431 | val_pr_auc=0.5017 val_auroc=0.8005 val_recall=0.2418 val_mIoU=0.4765 | 430.8s (train 351.9s)
+2026-10-13 15:51:09 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc=0.5017)
+2026-10-13 15:58:14 [INFO] train_cnn — Epoch 03/60 | train_loss=0.0360 | val_loss=0.0459 | val_pr_auc=0.4419 val_auroc=0.7724 val_recall=0.3296 val_mIoU=0.4544 | 424.4s (train 345.7s)
+2026-10-13 16:05:20 [INFO] train_cnn — Epoch 04/60 | train_loss=0.0345 | val_loss=0.0463 | val_pr_auc=0.4847 val_auroc=0.7742 val_recall=0.3719 val_mIoU=0.4521 | 426.1s (train 347.2s)
+2026-10-13 16:12:25 [INFO] train_cnn — Epoch 05/60 | train_loss=0.0334 | val_loss=0.0426 | val_pr_auc=0.5233 val_auroc=0.8148 val_recall=0.3249 val_mIoU=0.4762 | 424.3s (train 345.6s)
+2026-10-13 16:12:25 [INFO] train_cnn —   ✓ New best checkpoint (val_pr_auc=0.5233)
+2026-10-13 16:12:25 [INFO] train_cnn —   Per-location val:
+2026-10-13 16:12:25 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+2026-10-13 16:12:38 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.402 prec=0.424 f1=0.372 mIoU=0.400 pr_auc=0.445 auroc=0.626
+2026-10-13 16:12:38 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+2026-10-13 16:12:52 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.542 prec=0.450 f1=0.450 mIoU=0.527 pr_auc=0.761 auroc=0.862
+2026-10-13 16:12:52 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+2026-10-13 16:13:03 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.150 prec=0.075 f1=0.031 mIoU=0.466 pr_auc=0.008 auroc=0.638
+2026-10-13 16:13:03 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+2026-10-13 16:13:14 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.467 prec=0.301 f1=0.304 mIoU=0.438 pr_auc=0.421 auroc=0.692
+2026-10-13 16:13:14 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+2026-10-13 16:13:23 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.192 prec=0.064 f1=0.041 mIoU=0.502 pr_auc=0.014 auroc=0.597
+2026-10-13 16:13:23 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+2026-10-13 16:13:35 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.121 prec=0.219 f1=0.125 mIoU=0.506 pr_auc=0.116 auroc=0.715
+2026-10-13 16:13:35 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+2026-10-13 16:13:44 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.165 prec=0.230 f1=0.105 mIoU=0.500 pr_auc=0.113 auroc=0.762
+2026-10-13 16:20:50 [INFO] train_cnn — Epoch 06/60 | train_loss=0.0326 | val_loss=0.0469 | val_pr_auc=0.4866 val_auroc=0.7719 val_recall=0.3501 val_mIoU=0.4551 | 425.5s (train 346.6s)
+2026-10-13 16:27:55 [INFO] train_cnn — Epoch 07/60 | train_loss=0.0313 | val_loss=0.0479 | val_pr_auc=0.4682 val_auroc=0.7638 val_recall=0.2867 val_mIoU=0.4682 | 424.9s (train 345.9s)
+2026-10-13 16:35:01 [INFO] train_cnn — Epoch 08/60 | train_loss=0.0308 | val_loss=0.0482 | val_pr_auc=0.4701 val_auroc=0.7721 val_recall=0.2860 val_mIoU=0.4690 | 425.4s (train 346.7s)
+2026-10-13 16:42:07 [INFO] train_cnn — Epoch 09/60 | train_loss=0.0302 | val_loss=0.0509 | val_pr_auc=0.4598 val_auroc=0.7453 val_recall=0.3775 val_mIoU=0.4412 | 425.8s (train 347.0s)
+2026-10-13 16:49:20 [INFO] train_cnn — Epoch 10/60 | train_loss=0.0298 | val_loss=0.0489 | val_pr_auc=0.4893 val_auroc=0.7581 val_recall=0.3507 val_mIoU=0.4659 | 433.5s (train 353.6s)
+2026-10-13 16:49:20 [INFO] train_cnn —   Per-location val:
+2026-10-13 16:49:20 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+2026-10-13 16:52:18 [INFO] train_cnn — Device: cuda
+2026-10-13 16:52:18 [INFO] train_cnn — Environment: {'python': '3.12.13', 'torch': '2.5.1+cu121', 'cuda': '12.1', 'cudnn': 90100, 'cudnn_deterministic': False, 'cudnn_benchmark': False, 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060 Ti', 'conda_env': None, 'platform': 'Windows-11-10.0.26300-SP0'}
+2026-10-13 16:52:18 [INFO] train_cnn — Run: name=cnn_v3clean_oof_f0_s42 (prefix cnn_v3clean_oof_f0_s42) | seed=42 | resume=True | outputs: best=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_best.pt latest=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_latest.pt log_csv=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_v3clean_oof_f0_s42_train_log.csv results=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_v3clean_oof_f0_s42 text_log=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\logs\cnn_v3clean_oof_f0_s42.log
+2026-10-13 16:52:18 [INFO] train_cnn — Loading datasets (target=v3)...
+2026-10-13 16:52:19 [INFO] src.data.label_generation — TilePair dataset: split=train, tiles=12262
+2026-10-13 16:52:19 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=3820
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Canyon Walls_036307      377 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Canyon Walls_067718      771 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Canyon Walls_088616      170 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Craters_003125           812 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Dunes_039932             362 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Gullies_014081           424 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Polar_010109             195 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Valleys_003495          1784 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Volcanic_006712         1582 tiles
+2026-10-13 16:52:19 [INFO] train_cnn —   Excluded train location Volcanic_024877          336 tiles
+2026-10-13 16:52:42 [INFO] train_cnn — DATA | target=v3 | manifests: train=data\processed\tile_manifest_physical_v3_train.csv val=data\processed\tile_manifest_physical_v3_val.csv | train: 12262 tiles / 19 locations (19075 before exclusion) | val: 3820 tiles / 7 locations | positive-pixel prevalence: train=0.1703 (manifest) val=0.1535 (manifest) / 0.1535 (measured on the loss target)
+2026-10-13 16:52:42 [INFO] train_cnn — Train: 12262 tiles  |  Val: 3820 tiles
+2026-10-13 16:52:42 [INFO] src.models.risk_model — MAE encoder loaded: 308/308 weights from mae_best.pt (0 missing, 0 unexpected)
+2026-10-13 16:52:42 [INFO] src.models.risk_model — Initialised from MAE checkpoint: mae_best.pt
+2026-10-13 16:52:42 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+2026-10-13 16:52:42 [INFO] train_cnn — Loss: RiskLossFocal  (config: {'type': 'focal_tv', 'hazard_threshold': 0.7, 'focal_alpha': 0.75, 'focal_gamma': 2.0, 'tv_coeff': 0.01})
+2026-10-13 16:52:42 [INFO] train_cnn — Resuming from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_latest.pt (RNG state is NOT restored; epochs after the resume are not bit-identical to an uninterrupted run)
+2026-10-13 16:52:42 [INFO] train_cnn — Resumed from epoch 9, best val_pr_auc=0.5233
+2026-10-13 16:52:42 [INFO] train_cnn — ============================================================
+2026-10-13 16:52:42 [INFO] train_cnn — Stage 3 CNN Training: init=mae, epochs=60 (loop stops after 60), batch=8, monitor=val_pr_auc (max)
+2026-10-13 16:52:42 [INFO] train_cnn — ============================================================
+2026-10-14 20:21:07 [INFO] train_cnn — Device: cuda
+2026-10-14 20:21:07 [INFO] train_cnn — Environment: {'python': '3.12.13', 'torch': '2.5.1+cu121', 'cuda': '12.1', 'cudnn': 90100, 'cudnn_deterministic': False, 'cudnn_benchmark': False, 'device': 'cuda', 'gpu': 'NVIDIA GeForce RTX 3060 Ti', 'conda_env': 'research', 'platform': 'Windows-11-10.0.26300-SP0'}
+2026-10-14 20:21:07 [INFO] train_cnn — Run: name=cnn_v3clean_oof_f0_s42 (prefix cnn_v3clean_oof_f0_s42) | seed=42 | resume=True | outputs: best=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_best.pt latest=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_latest.pt log_csv=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_v3clean_oof_f0_s42_train_log.csv results=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_v3clean_oof_f0_s42 text_log=D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\logs\cnn_v3clean_oof_f0_s42.log
+2026-10-14 20:21:07 [INFO] train_cnn — Loading datasets (target=v3)...
+2026-10-14 20:21:08 [INFO] src.data.label_generation — TilePair dataset: split=train, tiles=12262
+2026-10-14 20:21:08 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=3820
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Canyon Walls_036307      377 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Canyon Walls_067718      771 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Canyon Walls_088616      170 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Craters_003125           812 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Dunes_039932             362 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Gullies_014081           424 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Polar_010109             195 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Valleys_003495          1784 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Volcanic_006712         1582 tiles
+2026-10-14 20:21:08 [INFO] train_cnn —   Excluded train location Volcanic_024877          336 tiles
+2026-10-14 20:22:39 [INFO] train_cnn — DATA | target=v3 | manifests: train=data\processed\tile_manifest_physical_v3_train.csv val=data\processed\tile_manifest_physical_v3_val.csv | train: 12262 tiles / 19 locations (19075 before exclusion) | val: 3820 tiles / 7 locations | positive-pixel prevalence: train=0.1703 (manifest) val=0.1535 (manifest) / 0.1535 (measured on the loss target)
+2026-10-14 20:22:39 [INFO] train_cnn — Train: 12262 tiles  |  Val: 3820 tiles
+2026-10-14 20:22:40 [INFO] src.models.risk_model — MAE encoder loaded: 308/308 weights from mae_best.pt (0 missing, 0 unexpected)
+2026-10-14 20:22:40 [INFO] src.models.risk_model — Initialised from MAE checkpoint: mae_best.pt
+2026-10-14 20:22:40 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+2026-10-14 20:22:40 [INFO] train_cnn — Loss: RiskLossFocal  (config: {'type': 'focal_tv', 'hazard_threshold': 0.7, 'focal_alpha': 0.75, 'focal_gamma': 2.0, 'tv_coeff': 0.01})
+2026-10-14 20:22:40 [INFO] train_cnn — Resuming from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_latest.pt (RNG state is NOT restored; epochs after the resume are not bit-identical to an uninterrupted run)
+2026-10-14 20:22:40 [INFO] train_cnn — Resumed from epoch 9, best val_pr_auc=0.5233
+2026-10-14 20:22:40 [INFO] train_cnn — ============================================================
+2026-10-14 20:22:40 [INFO] train_cnn — Stage 3 CNN Training: init=mae, epochs=60 (loop stops after 60), batch=8, monitor=val_pr_auc (max)
+2026-10-14 20:22:40 [INFO] train_cnn — ============================================================
+2026-10-14 20:31:06 [INFO] train_cnn — Epoch 10/60 | train_loss=0.0295 | val_loss=0.0467 | val_pr_auc=0.4991 val_auroc=0.7791 val_recall=0.3183 val_mIoU=0.4719 | 505.5s (train 405.5s)
+2026-10-14 20:31:06 [INFO] train_cnn —   Per-location val:
+2026-10-14 20:31:06 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+2026-10-14 20:31:28 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.286 prec=0.457 f1=0.312 mIoU=0.410 pr_auc=0.451 auroc=0.621
+2026-10-14 20:31:28 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+2026-10-14 20:31:53 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.531 prec=0.432 f1=0.445 mIoU=0.526 pr_auc=0.739 auroc=0.844
+2026-10-14 20:31:53 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+2026-10-14 20:32:10 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.149 prec=0.083 f1=0.022 mIoU=0.454 pr_auc=0.005 auroc=0.465
+2026-10-14 20:32:10 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+2026-10-14 20:32:28 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.531 prec=0.275 f1=0.295 mIoU=0.424 pr_auc=0.451 auroc=0.668
+2026-10-14 20:32:28 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+2026-10-14 20:32:41 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.268 prec=0.057 f1=0.013 mIoU=0.446 pr_auc=0.007 auroc=0.389
+2026-10-14 20:32:41 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+2026-10-14 20:33:00 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.118 prec=0.240 f1=0.129 mIoU=0.504 pr_auc=0.114 auroc=0.718
+2026-10-14 20:33:00 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+2026-10-14 20:33:12 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.148 prec=0.318 f1=0.156 mIoU=0.528 pr_auc=0.170 auroc=0.820
+2026-10-14 20:33:14 [INFO] train_cnn — Predictions saved: preds_epoch_0010.png
+2026-10-14 20:41:12 [INFO] train_cnn — Epoch 11/60 | train_loss=0.0292 | val_loss=0.0493 | val_pr_auc=0.4970 val_auroc=0.7707 val_recall=0.2457 val_mIoU=0.4808 | 477.4s (train 394.3s)
+2026-10-14 20:48:48 [INFO] train_cnn — Epoch 12/60 | train_loss=0.0288 | val_loss=0.0486 | val_pr_auc=0.4807 val_auroc=0.7385 val_recall=0.3687 val_mIoU=0.4672 | 456.1s (train 374.7s)
+2026-10-14 20:57:25 [INFO] train_cnn — Epoch 13/60 | train_loss=0.0285 | val_loss=0.0452 | val_pr_auc=0.5117 val_auroc=0.7795 val_recall=0.3169 val_mIoU=0.4751 | 517.0s (train 431.5s)
+2026-10-14 21:05:37 [INFO] train_cnn — Epoch 14/60 | train_loss=0.0281 | val_loss=0.0474 | val_pr_auc=0.5138 val_auroc=0.7907 val_recall=0.2914 val_mIoU=0.4884 | 491.5s (train 405.5s)
+2026-10-14 21:14:17 [INFO] train_cnn — Epoch 15/60 | train_loss=0.0278 | val_loss=0.0474 | val_pr_auc=0.4917 val_auroc=0.7555 val_recall=0.3097 val_mIoU=0.4810 | 519.2s (train 425.1s)
+2026-10-14 21:14:17 [INFO] train_cnn —   Per-location val:
+2026-10-14 21:14:17 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+2026-10-14 21:14:32 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.199 prec=0.486 f1=0.257 mIoU=0.405 pr_auc=0.451 auroc=0.617
+2026-10-14 21:14:32 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+2026-10-14 21:14:48 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.496 prec=0.474 f1=0.449 mIoU=0.547 pr_auc=0.763 auroc=0.854
+2026-10-14 21:14:48 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+2026-10-14 21:15:00 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.225 prec=0.030 f1=0.016 mIoU=0.419 pr_auc=0.004 auroc=0.409
+2026-10-14 21:15:00 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+2026-10-14 21:15:14 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.506 prec=0.302 f1=0.316 mIoU=0.457 pr_auc=0.476 auroc=0.663
+2026-10-14 21:15:14 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+2026-10-14 21:15:24 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.228 prec=0.067 f1=0.019 mIoU=0.464 pr_auc=0.006 auroc=0.359
+2026-10-14 21:15:24 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+2026-10-14 21:15:37 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.164 prec=0.238 f1=0.165 mIoU=0.515 pr_auc=0.163 auroc=0.744
+2026-10-14 21:15:37 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+2026-10-14 21:15:47 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.182 prec=0.405 f1=0.222 mIoU=0.552 pr_auc=0.262 auroc=0.893
+2026-10-14 21:23:59 [INFO] train_cnn — Epoch 16/60 | train_loss=0.0274 | val_loss=0.0489 | val_pr_auc=0.4759 val_auroc=0.7504 val_recall=0.3140 val_mIoU=0.4777 | 492.0s (train 404.3s)
+2026-10-14 21:32:30 [INFO] train_cnn — Epoch 17/60 | train_loss=0.0274 | val_loss=0.0465 | val_pr_auc=0.5011 val_auroc=0.7759 val_recall=0.3257 val_mIoU=0.4834 | 510.1s (train 424.6s)
+2026-10-14 21:41:39 [INFO] train_cnn — Epoch 18/60 | train_loss=0.0270 | val_loss=0.0496 | val_pr_auc=0.4861 val_auroc=0.7647 val_recall=0.3432 val_mIoU=0.4675 | 548.9s (train 460.0s)
+2026-10-14 21:50:35 [INFO] train_cnn — Epoch 19/60 | train_loss=0.0273 | val_loss=0.0520 | val_pr_auc=0.4817 val_auroc=0.7461 val_recall=0.3209 val_mIoU=0.4810 | 535.0s (train 454.9s)
+2026-10-14 21:57:32 [INFO] train_cnn — Epoch 20/60 | train_loss=0.0272 | val_loss=0.0500 | val_pr_auc=0.4917 val_auroc=0.7695 val_recall=0.3079 val_mIoU=0.4793 | 417.0s (train 338.4s)
+2026-10-14 21:57:32 [INFO] train_cnn —   Per-location val:
+2026-10-14 21:57:32 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=663
+2026-10-14 21:57:46 [INFO] train_cnn —     [val:Canyon Walls_059382  n= 663] recall=0.206 prec=0.478 f1=0.263 mIoU=0.407 pr_auc=0.453 auroc=0.618
+2026-10-14 21:57:46 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=839
+2026-10-14 21:58:09 [INFO] train_cnn —     [val:Craters_017719       n= 839] recall=0.631 prec=0.422 f1=0.468 mIoU=0.517 pr_auc=0.762 auroc=0.867
+2026-10-14 21:58:09 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=518
+2026-10-14 21:58:25 [INFO] train_cnn —     [val:Dunes_022534         n= 518] recall=0.178 prec=0.074 f1=0.030 mIoU=0.450 pr_auc=0.007 auroc=0.581
+2026-10-14 21:58:25 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=557
+2026-10-14 21:58:42 [INFO] train_cnn —     [val:Gullies_012459       n= 557] recall=0.413 prec=0.339 f1=0.312 mIoU=0.458 pr_auc=0.416 auroc=0.651
+2026-10-14 21:58:42 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=291
+2026-10-14 21:58:56 [INFO] train_cnn —     [val:Polar_057851         n= 291] recall=0.170 prec=0.098 f1=0.045 mIoU=0.502 pr_auc=0.008 auroc=0.374
+2026-10-14 21:58:56 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=617
+2026-10-14 21:59:15 [INFO] train_cnn —     [val:Valleys_042016       n= 617] recall=0.106 prec=0.286 f1=0.129 mIoU=0.511 pr_auc=0.159 auroc=0.743
+2026-10-14 21:59:15 [INFO] src.data.label_generation — TilePair dataset: split=val, tiles=335
+2026-10-14 21:59:28 [INFO] train_cnn —     [val:Volcanic_046700      n= 335] recall=0.189 prec=0.401 f1=0.167 mIoU=0.527 pr_auc=0.165 auroc=0.845
+2026-10-14 21:59:30 [INFO] train_cnn — Predictions saved: preds_epoch_0020.png
+2026-10-14 21:59:30 [INFO] train_cnn — Early stopping: no improvement in val_pr_auc for 15 epochs.
+2026-10-14 21:59:30 [INFO] train_cnn — Loss curves saved: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\stage3_v3clean_oof_f0_s42\cnn_loss_curve.png
+2026-10-14 21:59:30 [INFO] train_cnn — Training log: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\cnn_v3clean_oof_f0_s42_train_log.csv
+2026-10-14 21:59:30 [INFO] train_cnn — ============================================================
+2026-10-14 21:59:30 [INFO] train_cnn — Stage 3 training complete.
+2026-10-14 21:59:30 [INFO] train_cnn —   Best val_pr_auc             : 0.5233
+2026-10-14 21:59:30 [INFO] train_cnn —   Best checkpoint        : D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\cnn_v3clean_oof_f0_s42_best.pt
+2026-10-14 21:59:30 [INFO] train_cnn —   Used by Stage 4 (fusion) and Stage 5 (graph).
+2026-10-14 21:59:30 [INFO] train_cnn — ============================================================

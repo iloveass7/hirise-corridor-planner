@@ -1,0 +1,52 @@
+{
+  "args": {
+    "manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "n_bins": 4096,
+    "limit": null,
+    "out_prefix": "results/tables/k028_partition_check"
+  },
+  "maps": {
+    "old": "checkpoints/cnn_epoch_0007.pt",
+    "new": "checkpoints/cnn_v3clean_s42_best.pt"
+  },
+  "partitions": {
+    "old": "data/processed/graphs_physical_v3",
+    "new": "data/processed/graphs_v3cnn"
+  },
+  "n_tiles": 3820,
+  "n_nodes_total": {
+    "old": 736508,
+    "new": 754478
+  },
+  "stored_feature5_max_abs_diff": {
+    "old": 2.510904326680219e-07,
+    "new": 1.6929722634895228e-07
+  },
+  "summary": {
+    "map_old__part_old": {
+      "pooled_auroc": 0.9208015129874753,
+      "pooled_prauc": 0.8365427662830295,
+      "mean_loc_auroc": 0.899595698321597,
+      "mean_loc_prauc": 0.4912537493829888
+    },
+    "map_old__part_new": {
+      "pooled_auroc": 0.9150057789227515,
+      "pooled_prauc": 0.8300954828665373,
+      "mean_loc_auroc": 0.9017725053367306,
+      "mean_loc_prauc": 0.48842084802744656
+    },
+    "map_new__part_old": {
+      "pooled_auroc": 0.9115965492226951,
+      "pooled_prauc": 0.8276474796526095,
+      "mean_loc_auroc": 0.8984211994817377,
+      "mean_loc_prauc": 0.430446506101149
+    },
+    "map_new__part_new": {
+      "pooled_auroc": 0.9098861681226323,
+      "pooled_prauc": 0.8246605682087731,
+      "mean_loc_auroc": 0.9022078347870489,
+      "mean_loc_prauc": 0.44008544266380517
+    }
+  },
+  "minutes": 3.2939969658851624
+}

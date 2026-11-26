@@ -1,0 +1,179 @@
+{
+  "label": "no_astar_efficiency_claim",
+  "rule": "D034 A1: pooled median R >= 2.0 AND per-location median R >= 2.0 at >= 6/7 locations; R = full|astar_hi / k1|astar_hi",
+  "pooled_median_R": 1.6631639932805415,
+  "pooled_median_R_ci95_location_bootstrap": [
+    1.4763429705471112,
+    1.9364778252109711
+  ],
+  "n_locations_ge_bar": 1,
+  "n_locations": 7,
+  "per_location_median_R": {
+    "Canyon Walls_059382": 2.3631018913264192,
+    "Craters_017719": 1.7775487340267642,
+    "Dunes_022534": 1.4396836033962475,
+    "Gullies_012459": 1.77201673320959,
+    "Polar_057851": 1.6004549479097827,
+    "Valleys_042016": 1.5057563234909805,
+    "Volcanic_046700": 1.2908452880117336
+  },
+  "pooled_median_R_lo": 1.6631764323693452,
+  "pooled_median_R_lo_ci95": [
+    1.4763635391892254,
+    1.9364980424874543
+  ],
+  "n_locations_ge_bar_R_lo": 1,
+  "pooled_median_R_dij": 3.3985944198200295,
+  "pooled_median_R_dij_ci95": [
+    3.12155713598652,
+    3.735334109934069
+  ],
+  "pooled_median_R_k0": 3.949711286138986,
+  "pooled_median_R_k0_ci95": [
+    3.2977322809439666,
+    4.835148557985536
+  ],
+  "A4_median_dij_full_over_astar_full_hi": 2.4144642854184077,
+  "A4_ci95": [
+    2.1323014025408398,
+    2.7519870417205943
+  ],
+  "share_pairs_R_ge_bar": 0.330196335078534,
+  "effort_median_over_valid_pairs": {
+    "full|dij": 170624.0,
+    "full|astar_lo": 64887.5,
+    "full|astar_hi": 64888.5,
+    "k0|dij": 17285.0,
+    "k0|astar_lo": 15604.0,
+    "k0|astar_hi": 15605.0,
+    "k1|dij": 46541.0,
+    "k1|astar_lo": 36108.0,
+    "k1|astar_hi": 36109.0
+  },
+  "n_pairs": 76400,
+  "n_valid_R": 76400,
+  "n_excluded_R": 0,
+  "excluded_per_location": {
+    "Canyon Walls_059382": {
+      "n_pairs": 13260,
+      "n_valid": 13260,
+      "n_excluded": 0,
+      "n_k1_nan": 0,
+      "n_full_nan": 0,
+      "n_inf": 0,
+      "n_zero_or_neg": 0
+    },
+    "Craters_017719": {
+      "n_pairs": 16780,
+      "n_valid": 16780,
+      "n_excluded": 0,
+      "n_k1_nan": 0,
+      "n_full_nan": 0,
+      "n_inf": 0,
+      "n_zero_or_neg": 0
+    },
+    "Dunes_022534": {
+      "n_pairs": 10360,
+      "n_valid": 10360,
+      "n_excluded": 0,
+      "n_k1_nan": 0,
+      "n_full_nan": 0,
+      "n_inf": 0,
+      "n_zero_or_neg": 0
+    },
+    "Gullies_012459": {
+      "n_pairs": 11140,
+      "n_valid": 11140,
+      "n_excluded": 0,
+      "n_k1_nan": 0,
+      "n_full_nan": 0,
+      "n_inf": 0,
+      "n_zero_or_neg": 0
+    },
+    "Polar_057851": {
+      "n_pairs": 5820,
+      "n_valid": 5820,
+      "n_excluded": 0,
+      "n_k1_nan": 0,
+      "n_full_nan": 0,
+      "n_inf": 0,
+      "n_zero_or_neg": 0
+    },
+    "Valleys_042016": {
+      "n_pairs": 12340,
+      "n_valid": 12340,
+      "n_excluded": 0,
+      "n_k1_nan": 0,
+      "n_full_nan": 0,
+      "n_inf": 0,
+      "n_zero_or_neg": 0
+    },
+    "Volcanic_046700": {
+      "n_pairs": 6700,
+      "n_valid": 6700,
+      "n_excluded": 0,
+      "n_k1_nan": 0,
+      "n_full_nan": 0,
+      "n_inf": 0,
+      "n_zero_or_neg": 0
+    }
+  },
+  "n_valid_R_lo": 76400,
+  "n_valid_R_dij": 76400,
+  "n_valid_R_k0": 76400,
+  "n_valid_A4": 76400,
+  "A2_same_engine_time": {
+    "py_dij_full_s": 0.48083109999970475,
+    "py_astar_full_s": 0.19019780000053288,
+    "py_astar_k1_incl_mask_s": 0.10812015000010433,
+    "py_astar_k1_mask_s": 0.0003797999997914303,
+    "dij_over_astar_full": 2.5280581583927764,
+    "astar_full_over_astar_k1": 1.7591337044977218,
+    "dij_over_astar_k1": 4.447192313359173,
+    "wall_dij_over_astar_full": 2.1482794078274146,
+    "wall_astar_full_over_astar_k1": 1.5339012897265452,
+    "n_timing_pairs": 350,
+    "median_per_pair_astar_full_over_astar_k1": 1.6937343138072514,
+    "median_per_pair_dij_over_astar_full": 2.2500038877095023
+  },
+  "timing_pairs_vs_shards_mismatch": {
+    "full|dij": 0,
+    "full|astar_hi": 0,
+    "k1|dij": 0,
+    "k1|astar_hi": 0,
+    "n_compared": 350
+  },
+  "A3_model_NOT_A_MEASUREMENT": {
+    "inputs": {
+      "t_build_noCNN_s": 0.24309750000065833,
+      "t_coarse_s": 0.00012770000103046186,
+      "t_coarse_incl_graph_s": 0.02662735000012617,
+      "t_mask_s": 0.0003797999997914303,
+      "tau_s_per_expansion": 2.2374269005847953e-07,
+      "astar_full_hi_median": 64888.5,
+      "astar_k1_hi_median": 36109.0
+    },
+    "N_star": 40.98275155380266,
+    "per_query_saving_s": 0.00593170274771612,
+    "N_star_if_coarse_graph_build_counted_per_query": null,
+    "per_query_saving_incl_graph_s": -0.020567947251379587
+  },
+  "e026_consistency": {
+    "n_compared": 76400,
+    "n_not_in_e026": 0,
+    "full_dij_vs_px_expansions_mismatch": 0,
+    "full_dij_vs_px_expansions_max_abs_diff": 0.0,
+    "k1_dij_vs_sp_k1_expansions_mismatch": 0,
+    "k1_dij_vs_sp_k1_expansions_nan": 0,
+    "k1_dij_vs_sp_k1_expansions_max_abs_diff": 0.0,
+    "e026_sp_k1_not_found": 0,
+    "e026_px_not_found": 0
+  },
+  "bootstrap": {
+    "n_boot": 2000,
+    "seed": 0,
+    "unit": "location (7), pooled pair-level weighted lower median",
+    "helper": "scripts.evaluate_dem_v2.boot_weights"
+  },
+  "smoke": false
+}

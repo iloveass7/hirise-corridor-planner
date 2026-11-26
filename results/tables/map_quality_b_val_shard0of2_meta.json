@@ -1,0 +1,28 @@
+{
+  "python": "3.12.13",
+  "torch": "2.5.1+cu121",
+  "device": "cuda",
+  "torch_threads": 2,
+  "n_tiles": 1910,
+  "n_pairs": 19100,
+  "wall_s": 12702.918195486069,
+  "args": {
+    "mode": "plan",
+    "num_shards": 2,
+    "shard_index": 0,
+    "max_tiles": null,
+    "one_per_location": false,
+    "device": "cuda",
+    "threads": 2,
+    "out_prefix": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\tables\\map_quality_b"
+  },
+  "peak_wset_gb": 1.2179183959960938,
+  "peak_commit_gb": 2.5214080810546875,
+  "cuda_device": "NVIDIA GeForce RTX 3060 Ti",
+  "cudnn_allow_tf32": true,
+  "env_threads": {
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "CUDA_VISIBLE_DEVICES": null
+  }
+}

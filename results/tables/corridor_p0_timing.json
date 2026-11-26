@@ -1,0 +1,22 @@
+{
+  "median_s": {
+    "cnn_gpu": 0.014114850000623846,
+    "cnn_cpu": 0.7213666000006924,
+    "graph_build_noCNN": 0.24309750000065833,
+    "coarse_graph": 0.02649964999909571,
+    "coarse_search": 0.00012770000103046186,
+    "corridor_k0": 0.004073899999639252,
+    "corridor_k1": 0.010177199999816366,
+    "corridor_k2": 0.016374749999158666,
+    "px_full": 0.03825785000117321
+  },
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.5.1+cu121",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "n_tiles": 350,
+    "repeats": 3,
+    "cpu_threads_cnn": 1
+  }
+}

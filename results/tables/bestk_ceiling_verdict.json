@@ -1,0 +1,70 @@
+{
+  "rule": "continue iff delta >= 0.03 and ci_lo > 0.0 (D032, supersedes D031)",
+  "n_pairs": 38200,
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_candidates": 21,
+  "base_success": 0.3873298429319372,
+  "bestK21_success": 0.5265183246073298,
+  "bestK42_success": 0.5329842931937173,
+  "oracle_success": 0.7147905759162304,
+  "PRIMARY_bestK21_minus_base": {
+    "value": 0.13918848167539266,
+    "ci_lo": 0.07479892761394102,
+    "ci_hi": 0.19706549208871463,
+    "k_positive": 7,
+    "n_loc": 7,
+    "wilcoxon_p": 0.015625,
+    "label": "continue_step1"
+  },
+  "bestK42_minus_base": {
+    "value": 0.14565445026178014,
+    "ci_lo": 0.07822460530235331,
+    "ci_hi": 0.2066943240795143,
+    "k_positive": 7,
+    "n_loc": 7,
+    "wilcoxon_p": 0.015625
+  },
+  "without_canyon_059382": {
+    "value": 0.1659486854608806,
+    "ci_lo": 0.11701244813278006,
+    "ci_hi": 0.21334709821428569,
+    "k_positive": 6,
+    "n_loc": 6,
+    "wilcoxon_p": 0.03125
+  },
+  "rescued_share": 0.13918848167539266,
+  "base_fail_share": 0.6126701570680628,
+  "best_of_family_k1": {
+    "base": 0.3873298429319372,
+    "scale": 0.4618586387434555,
+    "mean": 0.4515183246073298,
+    "ucb": 0.4554712041884817,
+    "ucb_mc": 0.44939790575916233
+  },
+  "regret_median": {
+    "base": 0.923173275090124,
+    "best_by_true_cost": 0.6430929845500111
+  },
+  "found_rate_base": 1.0,
+  "share_pairs_no_candidate_found": 0.0,
+  "e027_consistency_not_found_excluded": {
+    "px": {
+      "e027": 0.3893455497382199,
+      "recomputed": 0.3893455497382199,
+      "abs_diff": 0.0
+    },
+    "k1": {
+      "e027": 0.3873298429319372,
+      "recomputed": 0.3873298429319372,
+      "abs_diff": 0.0
+    }
+  }
+}

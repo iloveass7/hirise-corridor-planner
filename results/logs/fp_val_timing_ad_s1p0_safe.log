@@ -1,0 +1,18 @@
+----- [2026-11-07 02:10:32] timing ad_s1p0_safe: conda run --no-capture-output -n research python scripts/corridor_p0.py --mode timing --set val --cnn_set recipe2 --graph_dir data/processed/graphs_A_ad_s1p0 --cost_family scale --cost_knob 4.0 --setting_name safe --out_prefix results/tables/fp_timing_val_ad_s1p0_safe --timing_per_location 50 --repeats 3
+             cnn_gpu  median     13.87 ms  p90     14.22 ms  n 350
+             cnn_cpu  median    713.75 ms  p90    743.20 ms  n 350
+   graph_build_noCNN  median    216.74 ms  p90    662.55 ms  n 350
+        coarse_graph  median     27.90 ms  p90     42.44 ms  n 350
+       coarse_search  median      0.12 ms  p90      0.24 ms  n 350
+         corridor_k0  median      4.72 ms  p90      8.29 ms  n 350
+         corridor_k1  median     11.82 ms  p90     18.79 ms  n 350
+         corridor_k2  median     19.14 ms  p90     28.20 ms  n 350
+             px_full  median     40.76 ms  p90     54.46 ms  n 350
+               cnn_s  median     13.87 ms  p90     14.22 ms  n 350
+       graph_build_s  median    216.74 ms  p90    662.55 ms  n 350
+      coarse_graph_s  median     27.90 ms  p90     42.44 ms  n 350
+     coarse_search_s  median      0.12 ms  p90      0.24 ms  n 350
+       corridor_k1_s  median     11.82 ms  p90     18.79 ms  n 350
+           px_full_s  median     40.76 ms  p90     54.46 ms  n 350
+        astar_full_s  median    335.49 ms  p90    599.08 ms  n 350
+----- [2026-11-07 02:38:58] timing ad_s1p0_safe: exit 0

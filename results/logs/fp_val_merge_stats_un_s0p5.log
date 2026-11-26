@@ -1,0 +1,4 @@
+----- [2026-11-06 11:16:35] merge stats un_s0p5: conda run --no-capture-output -n research python scripts/fp_merge_graph_stats.py --graph_dir data/processed/graphs_A_un_s0p5 --split val --manifest data/processed/tile_manifest_physical_v3_val.csv --out data/processed/graphs_A_un_s0p5/graph_stats_val_combined.csv
+stats files: ['graph_stats_val.csv']; rows from csv 3820, filled from .pt 0, stems seen twice 0
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_A_un_s0p5\graph_stats_val_combined.csv: 3820 rows, 28 columns
+----- [2026-11-06 11:16:36] merge stats un_s0p5: exit 0

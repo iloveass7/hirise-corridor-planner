@@ -1,0 +1,17 @@
+25/382 tiles | 0.4 min | ETA 6.0 min
+50/382 tiles | 0.8 min | ETA 5.2 min
+75/382 tiles | 1.1 min | ETA 4.6 min
+100/382 tiles | 1.5 min | ETA 4.1 min
+125/382 tiles | 1.8 min | ETA 3.7 min
+150/382 tiles | 2.1 min | ETA 3.2 min
+175/382 tiles | 2.4 min | ETA 2.8 min
+200/382 tiles | 2.7 min | ETA 2.4 min
+225/382 tiles | 3.0 min | ETA 2.1 min
+250/382 tiles | 3.3 min | ETA 1.7 min
+275/382 tiles | 3.6 min | ETA 1.4 min
+300/382 tiles | 3.9 min | ETA 1.1 min
+325/382 tiles | 4.2 min | ETA 0.7 min
+350/382 tiles | 4.5 min | ETA 0.4 min
+375/382 tiles | 4.8 min | ETA 0.1 min
+382/382 tiles | 4.9 min | ETA 0.0 min
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\astar_final_val_shard1of10_per_pair.csv (7640 pairs, 382 tiles); all checks passed

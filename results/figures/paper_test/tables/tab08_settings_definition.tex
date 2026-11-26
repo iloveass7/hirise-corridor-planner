@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Cost settings, fixed on val before the test run.}
+\label{tab:tab08_settings_definition}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+setting & description & cost\_family & cost\_knob & budget\_scale & allocation & cnn\_set & cnn\_ckpt\_sha256 \\
+\midrule
+dist & dist (risk ×0.5) & scale & 0.500 & 0.500 & adaptive & recipe2 & f1c732b240cb \\
+base & base & base & 1.000 & 0.500 & adaptive & recipe2 & f1c732b240cb \\
+safe & safe (risk ×4) & scale & 4.000 & 0.500 & adaptive & recipe2 & f1c732b240cb \\
+unc & unc (MC mean + 1·σ) & ucb\_mc & 1.000 & 0.500 & adaptive & recipe2 & f1c732b240cb \\
+\bottomrule
+\end{tabular}}
+\end{table}

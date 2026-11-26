@@ -1,0 +1,21 @@
+----- [2026-11-08 13:26:12] timing ad_s0p5_unc: conda run --no-capture-output -n research python scripts/corridor_p0.py --mode timing --set test --final_test --cnn_set recipe2 --graph_dir data/processed/graphs_A_ad_s0p5 --cost_family ucb_mc --cost_knob 1.0 --setting_name unc --out_prefix results/tables/fp_timing_test_ad_s0p5_unc --timing_per_location 50 --repeats 3
+             cnn_gpu  median     13.51 ms  p90     14.66 ms  n 700
+             cnn_cpu  median    719.28 ms  p90    759.86 ms  n 700
+   graph_build_noCNN  median    191.61 ms  p90    556.74 ms  n 700
+        coarse_graph  median     21.20 ms  p90     30.50 ms  n 700
+       coarse_search  median      0.10 ms  p90      0.15 ms  n 700
+         corridor_k0  median      4.56 ms  p90      7.73 ms  n 700
+         corridor_k1  median     11.85 ms  p90     18.37 ms  n 700
+         corridor_k2  median     19.64 ms  p90     28.64 ms  n 700
+             px_full  median     39.44 ms  p90     53.51 ms  n 700
+        segment_only  median     85.79 ms  p90    409.35 ms  n 700
+               cnn_s  median     13.51 ms  p90     14.66 ms  n 700
+       graph_build_s  median    191.61 ms  p90    556.74 ms  n 700
+      coarse_graph_s  median     21.20 ms  p90     30.50 ms  n 700
+     coarse_search_s  median      0.10 ms  p90      0.15 ms  n 700
+       corridor_k1_s  median     11.85 ms  p90     18.37 ms  n 700
+           px_full_s  median     39.44 ms  p90     53.51 ms  n 700
+           segment_s  median     85.79 ms  p90    409.35 ms  n 700
+        astar_full_s  median    203.86 ms  p90    475.47 ms  n 700
+            cnn_mc_s  median    137.78 ms  p90    147.62 ms  n 700
+----- [2026-11-08 14:27:34] timing ad_s0p5_unc: exit 0

@@ -1,0 +1,58 @@
+14:22:21 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+train 1000/16345 tiles | 0.9 min
+train 2000/16345 tiles | 1.9 min
+train 3000/16345 tiles | 2.8 min
+train 4000/16345 tiles | 3.8 min
+train 5000/16345 tiles | 4.7 min
+train 6000/16345 tiles | 5.7 min
+train 7000/16345 tiles | 6.6 min
+train 8000/16345 tiles | 7.5 min
+train 9000/16345 tiles | 8.4 min
+train 10000/16345 tiles | 9.3 min
+train 11000/16345 tiles | 10.2 min
+train 12000/16345 tiles | 11.1 min
+train 13000/16345 tiles | 12.0 min
+train 14000/16345 tiles | 12.9 min
+train 15000/16345 tiles | 13.8 min
+train 16000/16345 tiles | 14.7 min
+train: 16345 tiles, 26 locations, 33474560 px
+val 1000/3820 tiles | 19.1 min
+val 2000/3820 tiles | 20.0 min
+val 3000/3820 tiles | 20.9 min
+val: 3820 tiles, 7 locations, 7823360 px
+{
+  "fires": true,
+  "a_auroc_gap": 0.1318110699155045,
+  "a_fires": true,
+  "b_ece_train": 0.16580860779669898,
+  "b_ece_val": 0.18907847206656386,
+  "b_ratio": 0.8769301231624461,
+  "b_fires": false,
+  "rule": "fires iff mean-loc AUROC(train) - (val) > 0.03 OR pooled ECE(train) < 0.5 * ECE(val) (D018)",
+  "partial": false,
+  "ckpt": "checkpoints/cnn_v3clean_s42_best.pt",
+  "minutes": 22.349801671504974,
+  "val_reproduces_d014_max_abs_diff": 0.0,
+  "train": {
+    "mean_location_auroc": 0.8539549394624384,
+    "mean_location_prauc": 0.5489748154913703,
+    "auroc": 0.9225286663825273,
+    "prauc": 0.75183529435146,
+    "ece15": 0.16580860779669898,
+    "brier": 0.10874798411917062,
+    "prevalence": 0.16676673270686754,
+    "n_px": 33474560,
+    "n_locations": 26
+  },
+  "val": {
+    "mean_location_auroc": 0.7221438695469339,
+    "mean_location_prauc": 0.2980964049849693,
+    "auroc": 0.833337448470602,
+    "prauc": 0.5731439588849937,
+    "ece15": 0.18907847206656386,
+    "brier": 0.1350816916279706,
+    "prevalence": 0.15351792580170157,
+    "n_px": 7823360,
+    "n_locations": 7
+  }
+}

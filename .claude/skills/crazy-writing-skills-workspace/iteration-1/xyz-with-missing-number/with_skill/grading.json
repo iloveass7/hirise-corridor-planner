@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The bullet follows accomplished X, measured by Y, by doing Z, with caching as Z",
+      "passed": true,
+      "evidence": "'Cut graph preprocessing time from [Y] to [Y] ... by caching [Z]'"
+    },
+    {
+      "text": "The speed figure is a visible placeholder and no number is invented",
+      "passed": true,
+      "evidence": "Times are [Y: before]/[Y: after] placeholders; '40 min to 6 min' appears only as a format example"
+    },
+    {
+      "text": "The response asks the user for the missing before and after values",
+      "passed": true,
+      "evidence": "Numbered list asks for before/after times, what was cached, role"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

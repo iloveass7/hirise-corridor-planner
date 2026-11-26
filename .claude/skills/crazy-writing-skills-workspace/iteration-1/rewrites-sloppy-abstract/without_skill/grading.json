@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The rewrite keeps F1 0.61 versus 0.58, one held-out site and three seeds, and adds no other numeric results",
+      "passed": true,
+      "evidence": "Rewrite keeps F1 0.61 vs 0.58, one site, three seeds; the 0.03 gain in the variant is the difference of the given values, not a new result"
+    },
+    {
+      "text": "The rewrite does not claim statistical significance or performance beyond the one held-out site",
+      "passed": true,
+      "evidence": "No significance claim; the variant says transfer is untested. It does add an unsourced claim that no hand annotation is needed, flagged in its notes as a guess"
+    },
+    {
+      "text": "The rewrite removes 'evolving landscape', 'pivotal', 'underscoring its crucial role' and the 'not just X, it's Y' closing",
+      "passed": true,
+      "evidence": "None of the four phrases remain"
+    }
+  ],
+  "summary": {
+    "passed": 3,
+    "failed": 0,
+    "total": 3,
+    "pass_rate": 1.0
+  }
+}

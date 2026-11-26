@@ -1,0 +1,252 @@
+{
+  "n_pairs": 38200,
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "len_cap": 1.3,
+  "chosen_knobs": {
+    "base|px": {
+      "Canyon Walls_059382": 1.0,
+      "Craters_017719": 1.0,
+      "Dunes_022534": 1.0,
+      "Gullies_012459": 1.0,
+      "Polar_057851": 1.0,
+      "Valleys_042016": 1.0,
+      "Volcanic_046700": 1.0
+    },
+    "scale|px": {
+      "Canyon Walls_059382": 6.0,
+      "Craters_017719": 4.0,
+      "Dunes_022534": 6.0,
+      "Gullies_012459": 6.0,
+      "Polar_057851": 6.0,
+      "Valleys_042016": 6.0,
+      "Volcanic_046700": 4.0
+    },
+    "mean|px": {
+      "Canyon Walls_059382": 4.0,
+      "Craters_017719": 4.0,
+      "Dunes_022534": 4.0,
+      "Gullies_012459": 4.0,
+      "Polar_057851": 4.0,
+      "Valleys_042016": 4.0,
+      "Volcanic_046700": 4.0
+    },
+    "ucb|px": {
+      "Canyon Walls_059382": 0.5,
+      "Craters_017719": 0.5,
+      "Dunes_022534": 0.5,
+      "Gullies_012459": 0.5,
+      "Polar_057851": 0.5,
+      "Valleys_042016": 0.5,
+      "Volcanic_046700": 0.5
+    },
+    "ucb_mc|px": {
+      "Canyon Walls_059382": 0.5,
+      "Craters_017719": 0.5,
+      "Dunes_022534": 0.5,
+      "Gullies_012459": 0.5,
+      "Polar_057851": 0.5,
+      "Valleys_042016": 0.5,
+      "Volcanic_046700": 0.5
+    },
+    "base|k1": {
+      "Canyon Walls_059382": 1.0,
+      "Craters_017719": 1.0,
+      "Dunes_022534": 1.0,
+      "Gullies_012459": 1.0,
+      "Polar_057851": 1.0,
+      "Valleys_042016": 1.0,
+      "Volcanic_046700": 1.0
+    },
+    "scale|k1": {
+      "Canyon Walls_059382": 6.0,
+      "Craters_017719": 4.0,
+      "Dunes_022534": 6.0,
+      "Gullies_012459": 6.0,
+      "Polar_057851": 6.0,
+      "Valleys_042016": 4.0,
+      "Volcanic_046700": 4.0
+    },
+    "mean|k1": {
+      "Canyon Walls_059382": 4.0,
+      "Craters_017719": 4.0,
+      "Dunes_022534": 4.0,
+      "Gullies_012459": 4.0,
+      "Polar_057851": 4.0,
+      "Valleys_042016": 4.0,
+      "Volcanic_046700": 4.0
+    },
+    "ucb|k1": {
+      "Canyon Walls_059382": 0.5,
+      "Craters_017719": 0.5,
+      "Dunes_022534": 0.5,
+      "Gullies_012459": 0.5,
+      "Polar_057851": 0.5,
+      "Valleys_042016": 0.5,
+      "Volcanic_046700": 0.5
+    },
+    "ucb_mc|k1": {
+      "Canyon Walls_059382": 2.0,
+      "Craters_017719": 2.0,
+      "Dunes_022534": 1.0,
+      "Gullies_012459": 2.0,
+      "Polar_057851": 2.0,
+      "Valleys_042016": 2.0,
+      "Volcanic_046700": 0.5
+    }
+  },
+  "R1": {
+    "a": "mean|px",
+    "b": "base|px",
+    "value": 0.017853403141361246,
+    "ci_lo": 0.0087716956492991,
+    "ci_hi": 0.0271051152928704,
+    "k_positive": 6,
+    "n_loc": 7,
+    "wilcoxon_p": 0.03125,
+    "label": "caution_no_gain"
+  },
+  "R2": {
+    "a": "ucb|px",
+    "b": "mean|px",
+    "value": -0.017565445026178017,
+    "ci_lo": -0.02994152046783627,
+    "ci_hi": -0.005720642830929579,
+    "k_positive": 2,
+    "n_loc": 7,
+    "wilcoxon_p": 0.078125,
+    "label": "uncertainty_no_gain"
+  },
+  "R3": {
+    "a": "mean|px",
+    "b": "base|px",
+    "value": 0.017853403141361246,
+    "ci_lo": 0.0087716956492991,
+    "ci_hi": 0.0271051152928704,
+    "k_positive": 6,
+    "n_loc": 7,
+    "wilcoxon_p": 0.03125
+  },
+  "R5": {
+    "a": "ucb_mc|px",
+    "b": "ucb|px",
+    "value": -0.00010471204188478023,
+    "ci_lo": -0.010954484569634515,
+    "ci_hi": 0.008414940006607708,
+    "k_positive": 4,
+    "n_loc": 7,
+    "wilcoxon_p": 0.6875
+  },
+  "R4": {
+    "base|px": {
+      "success": 0.3893455497382199,
+      "len_median": 0.8945437222752203,
+      "regret_median": 0.906942080261673
+    },
+    "scale|px": {
+      "success": 0.39890052356020944,
+      "len_median": 1.0,
+      "regret_median": 1.0841328580120662
+    },
+    "mean|px": {
+      "success": 0.40719895287958113,
+      "len_median": 0.9449362847262643,
+      "regret_median": 0.9225549715962842
+    },
+    "ucb|px": {
+      "success": 0.3896335078534031,
+      "len_median": 0.8851920162242768,
+      "regret_median": 0.8755301363272991
+    },
+    "ucb_mc|px": {
+      "success": 0.38952879581151834,
+      "len_median": 0.8946637954612124,
+      "regret_median": 0.9072833674615353
+    },
+    "base|k1": {
+      "success": 0.3873298429319372,
+      "len_median": 0.8998245387408254,
+      "regret_median": 0.923173275090124
+    },
+    "scale|k1": {
+      "success": 0.39730366492146596,
+      "len_median": 0.9928471041421996,
+      "regret_median": 1.0749864816200927
+    },
+    "mean|k1": {
+      "success": 0.40520942408376964,
+      "len_median": 0.9474251410516197,
+      "regret_median": 0.9305078034265121
+    },
+    "ucb|k1": {
+      "success": 0.38829842931937175,
+      "len_median": 0.8911196208833605,
+      "regret_median": 0.8919626546543502
+    },
+    "ucb_mc|k1": {
+      "success": 0.3858115183246073,
+      "len_median": 0.9008670821521441,
+      "regret_median": 0.9264727226183699
+    }
+  },
+  "corridor_vs_px": {
+    "base": {
+      "a": "base|k1",
+      "b": "base|px",
+      "value": -0.0020157068062827133,
+      "ci_lo": -0.0033032375504740237,
+      "ci_hi": -0.0006226975275008831,
+      "k_positive": 1,
+      "n_loc": 7,
+      "wilcoxon_p": 0.078125
+    },
+    "scale": {
+      "a": "scale|k1",
+      "b": "scale|px",
+      "value": -0.0015968586387434813,
+      "ci_lo": -0.002814980692432102,
+      "ci_hi": 3.066062004024705e-05,
+      "k_positive": 2,
+      "n_loc": 7,
+      "wilcoxon_p": 0.296875
+    },
+    "mean": {
+      "a": "mean|k1",
+      "b": "mean|px",
+      "value": -0.0019895287958114904,
+      "ci_lo": -0.004190412336573912,
+      "ci_hi": -8.344284568777514e-05,
+      "k_positive": 2,
+      "n_loc": 7,
+      "wilcoxon_p": 0.21875
+    },
+    "ucb": {
+      "a": "ucb|k1",
+      "b": "ucb|px",
+      "value": -0.0013350785340313642,
+      "ci_lo": -0.0026174861504244416,
+      "ci_hi": -0.00015124779430297774,
+      "k_positive": 3,
+      "n_loc": 7,
+      "wilcoxon_p": 0.21875
+    },
+    "ucb_mc": {
+      "a": "ucb_mc|k1",
+      "b": "ucb_mc|px",
+      "value": -0.0037172774869110303,
+      "ci_lo": -0.00549662487946001,
+      "ci_hi": -0.0018831710919893284,
+      "k_positive": 0,
+      "n_loc": 7,
+      "wilcoxon_p": 0.015625
+    }
+  },
+  "oracle_success": 0.7147905759162304
+}

@@ -1,0 +1,63 @@
+
+== TEST base, all: 194820 pairs, 14 sites
+sp_k1 - px                         pooled -0.0016 [-0.0030, -0.0005]  site-mean -0.0015  >0 at 5/14  Wilcoxon p 0.0869
+grid_k1 - sp_k1                    pooled +0.0000 [-0.0002, +0.0002]  site-mean +0.0001  >0 at 10/14  Wilcoxon p 0.4631
+oracle - px                        pooled +0.3857 [+0.2785, +0.5184]  site-mean +0.4506  >0 at 14/14  Wilcoxon p 0.0001
+oracle - sp_k1                     pooled +0.3873 [+0.2793, +0.5209]  site-mean +0.4521  >0 at 14/14  Wilcoxon p 0.0001
+sp_k1 - straight                   pooled +0.0555 [+0.0280, +0.0833]  site-mean +0.0522  >0 at 13/14  Wilcoxon p 0.0002
+px - straight                      pooled +0.0572 [+0.0288, +0.0861]  site-mean +0.0537  >0 at 13/14  Wilcoxon p 0.0002
+Dijkstra expansions ratio px/sp_k1: median 2.838 p10 2.101 p90 3.800; median px 172343, sp_k1 57014, grid_k1 56048
+corridor area share: sp_k1 median 0.246 mean 0.250; grid_k1 median 0.238
+in-run search time px/sp_k1 ratio of medians 3.422 (shards in parallel, not the timing run)
+failed px routes: 130368; mean CNN prob on crossed hazard px: median 0.301, share < 0.5: 0.855
+length sp_k1/px ratio: median 1.0000, mean 1.0069, p90 1.0173
+easy: n 53318 (0.274) straight 1.000 px 0.843 sp_k1 0.841 oracle 0.999
+hard: n 141502 (0.726) straight 0.000 px 0.138 sp_k1 0.136 oracle 0.610
+
+== TEST base, without D042 sites: 168020 pairs, 12 sites
+sp_k1 - px                         pooled -0.0019 [-0.0034, -0.0006]  site-mean -0.0018  >0 at 4/12  Wilcoxon p 0.0674
+grid_k1 - sp_k1                    pooled -0.0000 [-0.0002, +0.0002]  site-mean +0.0000  >0 at 8/12  Wilcoxon p 0.8311
+oracle - px                        pooled +0.3787 [+0.2628, +0.5325]  site-mean +0.4556  >0 at 12/12  Wilcoxon p 0.0005
+oracle - sp_k1                     pooled +0.3806 [+0.2648, +0.5351]  site-mean +0.4574  >0 at 12/12  Wilcoxon p 0.0005
+sp_k1 - straight                   pooled +0.0630 [+0.0327, +0.0919]  site-mean +0.0594  >0 at 11/12  Wilcoxon p 0.0010
+px - straight                      pooled +0.0649 [+0.0336, +0.0950]  site-mean +0.0612  >0 at 11/12  Wilcoxon p 0.0010
+Dijkstra expansions ratio px/sp_k1: median 2.841 p10 2.100 p90 3.821; median px 172204, sp_k1 56858, grid_k1 55825
+corridor area share: sp_k1 median 0.243 mean 0.250; grid_k1 median 0.238
+in-run search time px/sp_k1 ratio of medians 3.427 (shards in parallel, not the timing run)
+failed px routes: 107885; mean CNN prob on crossed hazard px: median 0.317, share < 0.5: 0.831
+length sp_k1/px ratio: median 1.0000, mean 1.0069, p90 1.0173
+easy: n 49230 (0.293) straight 1.000 px 0.858 sp_k1 0.856 oracle 0.999
+hard: n 118790 (0.707) straight 0.000 px 0.151 sp_k1 0.149 oracle 0.628
+
+== refinement split TEST x0.5; stats columns: ['total_nodes', 'tier_counts_flat', 'tier_counts_complex', 'tier_counts_hazard', 'budget_total', 'n_refined', 'n_segments_coarse', 'num_nodes', 'num_edges', 'bridged', 'feature_dim', 'use_target_for_slic', 'hazard_rule', 'label_mode', 'n_nodes_no_valid', 'stem', 'split', 'allocation', 'budget_scale', 'n_nodes_adaptive_matched', 'n_nodes', 'uniform_attempts', 'cnn_seconds', 'slic_seconds', 'graph_seconds', 'n_edges', 'stats_source']
+tiles 9741, n_refined == 0: 7121 (0.731); n_nodes==100: 0.731; nodes mean 110.9
+n_refined > 0: sp_k1 - grid_k1     pooled -0.0005 [-0.0017, +0.0002]  site-mean -0.0015  >0 at 2/14  Wilcoxon p 0.0505
+n_refined > 0: sp_k1 - px          pooled -0.0006 [-0.0020, +0.0000]  site-mean -0.0011  >0 at 3/14  Wilcoxon p 0.2094
+   tiles 2620 pairs 52400 sp_k1 0.1519 grid 0.1524 px 0.1526
+n_refined = 0: sp_k1 - grid_k1     pooled +0.0001 [-0.0000, +0.0003]  site-mean +0.0001  >0 at 6/14  Wilcoxon p 0.2604
+n_refined = 0: sp_k1 - px          pooled -0.0020 [-0.0036, -0.0006]  site-mean -0.0017  >0 at 4/14  Wilcoxon p 0.0747
+   tiles 7121 pairs 142420 sp_k1 0.3944 grid 0.3943 px 0.3964
+== VAL uniform - adaptive at x0p5 by refinement: tiles with n_refined = 0: 0.685
+n_refined > 0                      pooled +0.0007 [-0.0001, +0.0018]  site-mean +0.0009  >0 at 5/7  Wilcoxon p 0.3750
+n_refined = 0                      pooled +0.0000 [+0.0000, +0.0000]  site-mean +0.0000  >0 at 0/7  Wilcoxon p nan
+== VAL uniform - adaptive at x1p0 by refinement: tiles with n_refined = 0: 0.669
+n_refined > 0                      pooled +0.0001 [-0.0007, +0.0019]  site-mean +0.0018  >0 at 3/7  Wilcoxon p 0.9375
+n_refined = 0                      pooled -0.0008 [-0.0021, +0.0002]  site-mean -0.0010  >0 at 3/7  Wilcoxon p 0.2188
+== VAL x2p0: graph stats not on disk any more, refinement split skipped
+== VAL x3p0: graph stats not on disk any more, refinement split skipped
+== VAL x4p0: graph stats not on disk any more, refinement split skipped
+
+== VAL x0.5 base, all: 76400 pairs, 7 sites
+sp_k1 - px                         pooled -0.0015 [-0.0025, -0.0007]  site-mean -0.0018  >0 at 1/7  Wilcoxon p 0.0312
+grid_k1 - sp_k1                    pooled +0.0001 [-0.0002, +0.0004]  site-mean +0.0000  >0 at 2/7  Wilcoxon p 1.0000
+oracle - px                        pooled +0.3174 [+0.1913, +0.4424]  site-mean +0.2981  >0 at 7/7  Wilcoxon p 0.0156
+oracle - sp_k1                     pooled +0.3189 [+0.1929, +0.4435]  site-mean +0.2999  >0 at 7/7  Wilcoxon p 0.0156
+sp_k1 - straight                   pooled +0.0702 [+0.0316, +0.1161]  site-mean +0.0782  >0 at 6/7  Wilcoxon p 0.0312
+px - straight                      pooled +0.0716 [+0.0326, +0.1183]  site-mean +0.0800  >0 at 6/7  Wilcoxon p 0.0312
+Dijkstra expansions ratio px/sp_k1: median 2.822 p10 2.067 p90 3.798; median px 169738, sp_k1 56581, grid_k1 55564
+corridor area share: sp_k1 median 0.241 mean 0.248; grid_k1 median 0.238
+in-run search time px/sp_k1 ratio of medians 3.405 (shards in parallel, not the timing run)
+failed px routes: 45989; mean CNN prob on crossed hazard px: median 0.317, share < 0.5: 0.874
+length sp_k1/px ratio: median 1.0000, mean 1.0067, p90 1.0164
+easy: n 24937 (0.326) straight 1.000 px 0.897 sp_k1 0.893 oracle 1.000
+hard: n 51463 (0.674) straight 0.000 px 0.156 sp_k1 0.156 oracle 0.578

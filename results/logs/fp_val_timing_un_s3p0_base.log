@@ -1,0 +1,18 @@
+----- [2026-11-07 00:14:43] timing un_s3p0_base: conda run --no-capture-output -n research python scripts/corridor_p0.py --mode timing --set val --cnn_set recipe2 --graph_dir data/processed/graphs_A_un_s3p0 --cost_family base --cost_knob 1.0 --setting_name base --out_prefix results/tables/fp_timing_val_un_s3p0_base --timing_per_location 50 --repeats 3
+             cnn_gpu  median     14.08 ms  p90     15.44 ms  n 350
+             cnn_cpu  median    726.19 ms  p90    770.54 ms  n 350
+   graph_build_noCNN  median    870.38 ms  p90   2118.43 ms  n 350
+        coarse_graph  median     59.82 ms  p90     91.55 ms  n 350
+       coarse_search  median      0.43 ms  p90      0.78 ms  n 350
+         corridor_k0  median      2.97 ms  p90      5.09 ms  n 350
+         corridor_k1  median      6.13 ms  p90      9.67 ms  n 350
+         corridor_k2  median      9.57 ms  p90     14.97 ms  n 350
+             px_full  median     40.39 ms  p90     53.96 ms  n 350
+               cnn_s  median     14.08 ms  p90     15.44 ms  n 350
+       graph_build_s  median    870.38 ms  p90   2118.43 ms  n 350
+      coarse_graph_s  median     59.82 ms  p90     91.55 ms  n 350
+     coarse_search_s  median      0.43 ms  p90      0.78 ms  n 350
+       corridor_k1_s  median      6.13 ms  p90      9.67 ms  n 350
+           px_full_s  median     40.39 ms  p90     53.96 ms  n 350
+        astar_full_s  median    194.16 ms  p90    414.22 ms  n 350
+----- [2026-11-07 00:57:11] timing un_s3p0_base: exit 0

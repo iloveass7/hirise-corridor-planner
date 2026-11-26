@@ -1,0 +1,4 @@
+seed,gnn_auc_roc,gnn_mae,path_found,success_rate,n_tiles,split,elapsed_s
+42,0.115157,0.260582,0.0,0.0,9741.0,test,5186.6
+123,0.115157,0.260582,0.0,0.0,9741.0,test,5698.4
+7,0.115157,0.260582,0.0,0.0,9741.0,test,5515.8

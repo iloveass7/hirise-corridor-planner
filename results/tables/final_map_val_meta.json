@@ -1,0 +1,18 @@
+{
+  "rule": "D049",
+  "split": "val",
+  "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+  "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+  "px_per_tile": 2048,
+  "seed": 0,
+  "n_tiles": 3820,
+  "max_abs_auroc_diff_to_reference": 0.0,
+  "reference": [
+    "results/tables/cnn_recipe2_val_per_location.csv",
+    "auroc",
+    "new"
+  ],
+  "minutes": 1.8282102465629577,
+  "torch": "2.5.1+cu121",
+  "device": "cuda"
+}

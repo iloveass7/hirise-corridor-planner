@@ -1,0 +1,244 @@
+{
+  "median_s": {
+    "cnn_gpu": 0.02589435000118101,
+    "cnn_cpu": 2.187808099995891,
+    "graph_build_noCNN": 0.1930080000020098,
+    "coarse_graph": 0.02159034999931464,
+    "coarse_search": 9.564999345457181e-05,
+    "corridor_k0": 0.004787749996467028,
+    "corridor_k1": 0.012433150004653726,
+    "corridor_k2": 0.020650250000471715,
+    "px_full": 0.04106275000231108,
+    "segment_only": 0.0860941500068293,
+    "cnn_s": 0.02589435000118101,
+    "graph_build_s": 0.1930080000020098,
+    "coarse_graph_s": 0.02159034999931464,
+    "coarse_search_s": 9.564999345457181e-05,
+    "corridor_k1_s": 0.012433150004653726,
+    "px_full_s": 0.04106275000231108,
+    "segment_s": 0.0860941500068293,
+    "astar_full_s": 0.1803333499992732
+  },
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.5.1+cu121",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "n_tiles": 650,
+    "repeats": 3,
+    "cpu_threads_cnn": 1
+  },
+  "canonical": {
+    "cnn_s": "cnn_gpu: one CnnMapper.prob on the run's device (cuda), cuda-synchronized, median of repeats",
+    "graph_build_s": "same measurement as stage graph_build_noCNN",
+    "coarse_graph_s": "same measurement as stage coarse_graph",
+    "coarse_search_s": "same measurement as stage coarse_search",
+    "corridor_k1_s": "same measurement as stage corridor_k1",
+    "px_full_s": "same measurement as stage px_full",
+    "segment_s": "same measurement as stage segment_only",
+    "graph_build_s_note": "build_graph without the CNN, budget_scale=0.5, allocation=adaptive",
+    "segment_s_note": "partition only (segment_only = the adaptive_slic_segmentation call build_graph makes), no GNN node features or KNN edges; the corridor reads only the partition",
+    "astar_full_s": "src.planning.astar_effort.astar_count(cost, s, g, use_h=True) on the full tile = the E030 engine scripts/astar_p0c.py times (py_astar_full); seconds = search loop only, setup excluded; median of repeats; no separate warm-up call",
+    "cost": "cost_pred_for(family=base, knob=1.0) on the cnn_cpu map (base/1.0 = pixel_cost_grid(prob, isfinite(prob)), as before)"
+  },
+  "setting": {
+    "cost_family": "base",
+    "cost_knob": 1.0,
+    "setting_name": "base",
+    "graph_dir": "data/processed/graphs_native_final_ad_s0p5",
+    "cnn_set": "native_final",
+    "budget_scale": 0.5,
+    "allocation": "adaptive",
+    "budget_scale_allocation_defaulted": false,
+    "cnn_ckpt_sha256": {
+      "checkpoints/cnn_native_s42_epoch_0008.pt": "efdf06593654e26db2fcac1c8a182f15f49114ecbfc9c4281e9aed74cf242dd2"
+    },
+    "set": "test"
+  },
+  "busy_check": {
+    "busy": false,
+    "reasons": [],
+    "gpu_python_others": [],
+    "python_job_others": [],
+    "gpu_compute_apps": [
+      {
+        "pid": 8568,
+        "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\CrossDeviceResume.exe"
+      },
+      {
+        "pid": 5416,
+        "name": "C:\\Windows\\explorer.exe"
+      },
+      {
+        "pid": 9548,
+        "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe"
+      },
+      {
+        "pid": 10404,
+        "name": "C:\\Windows\\SystemApps\\Microsoft.Windows.StartMenuExperienceHost_cw5n1h2txyewy\\StartMenuExperienceHost.exe"
+      },
+      {
+        "pid": 10396,
+        "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\SearchHost.exe"
+      },
+      {
+        "pid": 12964,
+        "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+      },
+      {
+        "pid": 13828,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.QuickAccess.exe"
+      },
+      {
+        "pid": 13456,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.AdvancedPaste.exe"
+      },
+      {
+        "pid": 13972,
+        "name": "C:\\Program Files\\WindowsApps\\Microsoft.CommandPalette_0.13.13096.0_x64__8wekyb3d8bbwe\\Microsoft.CmdPal.UI.exe"
+      },
+      {
+        "pid": 6900,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.ColorPickerUI.exe"
+      },
+      {
+        "pid": 15020,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.Peek.UI.exe"
+      },
+      {
+        "pid": 11548,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\PowerToys.exe"
+      },
+      {
+        "pid": 14668,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\WinUI3Apps\\PowerToys.ShortcutGuide.exe"
+      },
+      {
+        "pid": 16340,
+        "name": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\TextInputHost.exe"
+      },
+      {
+        "pid": 14788,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\PowerToys.PowerLauncher.exe"
+      },
+      {
+        "pid": 16912,
+        "name": "C:\\Program Files\\Riot Vanguard\\vgtray.exe"
+      },
+      {
+        "pid": 7104,
+        "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA Broadcast\\NVIDIA Broadcast.exe"
+      },
+      {
+        "pid": 16864,
+        "name": "C:\\Windows\\SystemApps\\ShellExperienceHost_cw5n1h2txyewy\\ShellExperienceHost.exe"
+      },
+      {
+        "pid": 18044,
+        "name": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\157.0.4341.60\\msedgewebview2.exe"
+      },
+      {
+        "pid": 17360,
+        "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA Broadcast\\NVIDIA Broadcast.exe"
+      },
+      {
+        "pid": 18908,
+        "name": "C:\\Program Files\\WindowsApps\\MSTeams_26288.2004.5269.3420_x64__8wekyb3d8bbwe\\ms-teams.exe"
+      },
+      {
+        "pid": 11392,
+        "name": "C:\\Program Files\\WindowsApps\\MSTeams_26288.2004.5269.3420_x64__8wekyb3d8bbwe\\ms-teams.exe"
+      },
+      {
+        "pid": 20336,
+        "name": "C:\\Program Files\\WindowsApps\\Microsoft.YourPhone_1.26101.118.0_x64__8wekyb3d8bbwe\\PhoneExperienceHost.exe"
+      },
+      {
+        "pid": 21000,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\Discord\\app-1.0.9269\\Discord.exe"
+      },
+      {
+        "pid": 20768,
+        "name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.3838.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe"
+      },
+      {
+        "pid": 21540,
+        "name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.3838.0_x64__2p2nqsd0c76g0\\app\\resources\\cua_node\\bin\\node_modules\\@oai\\sky\\bin\\windows\\swift\\x64\\codex-computer-use-swift.exe"
+      },
+      {
+        "pid": 24252,
+        "name": "C:\\Program Files\\WindowsApps\\OpenAI.Codex_26.1117.3838.0_x64__2p2nqsd0c76g0\\app\\ChatGPT.exe"
+      },
+      {
+        "pid": 26164,
+        "name": "C:\\Windows\\System32\\ShellHost.exe"
+      },
+      {
+        "pid": 22776,
+        "name": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      },
+      {
+        "pid": 25180,
+        "name": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+      },
+      {
+        "pid": 6160,
+        "name": "E:\\SteamLibrary\\steamapps\\common\\wallpaper_engine\\wallpaper64.exe"
+      },
+      {
+        "pid": 9932,
+        "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA App\\CEF\\NVIDIA Overlay.exe"
+      },
+      {
+        "pid": 13848,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\PowerToys\\PowerToys.FancyZones.exe"
+      },
+      {
+        "pid": 28288,
+        "name": "C:\\Program Files\\WindowsApps\\Claude_6.28899.6.0_x64__pzs8sxrjxfjjc\\app\\claude.exe"
+      },
+      {
+        "pid": 31992,
+        "name": "C:\\Program Files\\WindowsApps\\Claude_6.28899.6.0_x64__pzs8sxrjxfjjc\\app\\claude.exe"
+      },
+      {
+        "pid": 26476,
+        "name": "C:\\Program Files (x86)\\Steam\\bin\\cef\\cef.win64\\steamwebhelper.exe"
+      },
+      {
+        "pid": 28124,
+        "name": "C:\\Program Files (x86)\\Steam\\steam.exe"
+      },
+      {
+        "pid": 4196,
+        "name": "C:\\Program Files\\NVIDIA Corporation\\NVIDIA Broadcast\\NVIDIA Broadcast.exe"
+      },
+      {
+        "pid": 2888,
+        "name": "C:\\Users\\borsh\\AppData\\Local\\Programs\\Antigravity IDE\\Antigravity IDE.exe"
+      },
+      {
+        "pid": 32400,
+        "name": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe"
+      }
+    ],
+    "nvidia_smi_error": null,
+    "cpu_percent_1s": 7.1,
+    "n_processes": 301,
+    "excluded_pids": [
+      15592,
+      21416,
+      23976,
+      31348,
+      31608,
+      36704
+    ],
+    "cmdline_pattern": "precompute_graphs|corridor_p0|train_",
+    "time": "2026-11-22T17:21:38",
+    "forced": false
+  },
+  "segment_only_check": {
+    "tiles": 650,
+    "partition_equal_to_build_graph": 650
+  }
+}

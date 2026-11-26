@@ -1,0 +1,62 @@
+{
+  "cost_family": "base",
+  "cost_knob": 1.0,
+  "setting_name": "base",
+  "graph_dir": "data/processed/graphs_N_ad_s0p5",
+  "cnn_set": "native",
+  "budget_scale": 0.5,
+  "allocation": "adaptive",
+  "budget_scale_allocation_defaulted": false,
+  "cnn_ckpt_sha256": {
+    "checkpoints/cnn_native_s42_best.pt": "95e16cb0c3f2169b09cda9796d2aaaee8818674a99ee1a9becc49eceef37e2a8"
+  },
+  "keys": [
+    "oracle",
+    "px",
+    "sp_k1",
+    "grid_k1"
+  ],
+  "keys_flag": "oracle,px,sp_k1,grid_k1",
+  "set": "val",
+  "split": "val",
+  "manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+  "pairs": "results/pairs/pairs_val.csv",
+  "num_shards": 5,
+  "shard_index": 0,
+  "max_tiles": null,
+  "n_tiles": 764,
+  "n_pairs": 15280,
+  "wall_s": 2564.742255926132,
+  "argv": [
+    "scripts/corridor_p0.py",
+    "--mode",
+    "plan",
+    "--set",
+    "val",
+    "--cnn_set",
+    "native",
+    "--graph_dir",
+    "data/processed/graphs_N_ad_s0p5",
+    "--num_shards",
+    "5",
+    "--shard_index",
+    "0",
+    "--keys",
+    "oracle,px,sp_k1,grid_k1",
+    "--cost_family",
+    "base",
+    "--cost_knob",
+    "1.0",
+    "--setting_name",
+    "base",
+    "--out_prefix",
+    "results/tables/fp_val_native_ad_s0p5_base"
+  ],
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.5.1+cu121",
+    "numpy": "2.4.4",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Ti"
+  }
+}

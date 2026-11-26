@@ -1,0 +1,78 @@
+----- [2026-11-21 23:52:19] threshold A: conda run --no-capture-output -n research python scripts/bennu_threshold_metrics.py --ckpt checkpoints/cnn_recipe2_s42_best.pt --reference_csv results/tables/cnn_recipe2_val_per_location.csv --reference_model new --out_prefix results/tables/bennu_threshold_val_A
+23:52:29 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+500/3820 tiles | 0.6 min
+1000/3820 tiles | 1.0 min
+1500/3820 tiles | 1.5 min
+2000/3820 tiles | 2.0 min
+2500/3820 tiles | 2.4 min
+3000/3820 tiles | 2.9 min
+3500/3820 tiles | 3.3 min
+{
+  "summary": [
+    {
+      "aggregate": "pooled",
+      "ts": 789688189,
+      "fs": 75873069,
+      "tu": 77537734,
+      "fu": 55995283,
+      "precision_safe": 0.9123423463114381,
+      "sensitivity_safe": 0.9337869488361007,
+      "accuracy": 0.8680121032622272,
+      "miou": 0.6135907169270494,
+      "precision_hazard": 0.5806633875425731,
+      "recall_hazard": 0.505425514264468,
+      "pred_hazard_share": 0.1336540708333055,
+      "prevalence": 0.15354987696231168,
+      "n_px": 999094275
+    },
+    {
+      "aggregate": "mean_over_locations",
+      "ts": "",
+      "fs": "",
+      "tu": "",
+      "fu": "",
+      "precision_safe": 0.9184518559708182,
+      "sensitivity_safe": 0.9368242757573737,
+      "accuracy": 0.888238593927854,
+      "miou": 0.5528408301079097,
+      "precision_hazard": 0.41517757444132314,
+      "recall_hazard": 0.3115188528627753,
+      "pred_hazard_share": 0.10739881395797725,
+      "prevalence": 0.12409990936236659,
+      "n_px": 142727753.57142857
+    },
+    {
+      "aggregate": "pooled_without_Canyon Walls_059382",
+      "ts": 697151929,
+      "fs": 40191522,
+      "tu": 56466884,
+      "fu": 31795019,
+      "precision_safe": 0.9454914504963847,
+      "sensitivity_safe": 0.9563822592477608,
+      "accuracy": 0.9128075651990019,
+      "miou": 0.672998300243892,
+      "precision_hazard": 0.6397650864155966,
+      "recall_hazard": 0.5841901013761803,
+      "pred_hazard_share": 0.10690568147647937,
+      "prevalence": 0.11707579842075491,
+      "n_px": 825605354
+    }
+  ],
+  "meta": {
+    "rule": "D030",
+    "threshold": 0.5,
+    "positive_class": "safe",
+    "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+    "manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "partial": false,
+    "n_tiles": 3820,
+    "n_locations": 7,
+    "d014_auroc_max_abs_diff": 0.0,
+    "reference_csv": "results/tables/cnn_recipe2_val_per_location.csv",
+    "reference_model": "new",
+    "minutes": 3.7355228304862975,
+    "torch": "2.5.1+cu121",
+    "device": "cuda"
+  }
+}
+----- [2026-11-21 23:56:06] threshold A: exit 0

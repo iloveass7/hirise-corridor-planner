@@ -1,0 +1,78 @@
+----- [2026-11-21 23:56:07] threshold native: conda run --no-capture-output -n research python scripts/bennu_threshold_metrics.py --ckpt checkpoints/cnn_native_s42_best.pt --manifest data/processed/tile_manifest_physical_v3_val_native2.csv --reference_csv results/tables/cnn_native_val_per_location.csv --reference_model new --out_prefix results/tables/bennu_threshold_val_native
+23:56:16 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+500/3820 tiles | 0.5 min
+1000/3820 tiles | 0.8 min
+1500/3820 tiles | 1.2 min
+2000/3820 tiles | 1.5 min
+2500/3820 tiles | 1.8 min
+3000/3820 tiles | 2.2 min
+3500/3820 tiles | 2.6 min
+{
+  "summary": [
+    {
+      "aggregate": "pooled",
+      "ts": 802152057,
+      "fs": 82746301,
+      "tu": 70664502,
+      "fu": 43531415,
+      "precision_safe": 0.9064906152758394,
+      "sensitivity_safe": 0.9485251675818491,
+      "accuracy": 0.8736078074313858,
+      "miou": 0.6113980811830719,
+      "precision_hazard": 0.6188006003752305,
+      "recall_hazard": 0.460622724202806,
+      "pred_hazard_share": 0.1142994408610739,
+      "prevalence": 0.15354987696231168,
+      "n_px": 999094275
+    },
+    {
+      "aggregate": "mean_over_locations",
+      "ts": "",
+      "fs": "",
+      "tu": "",
+      "fu": "",
+      "precision_safe": 0.9161109343114654,
+      "sensitivity_safe": 0.9512175236475346,
+      "accuracy": 0.8921409581581303,
+      "miou": 0.5644698323274419,
+      "precision_hazard": 0.4426931386491098,
+      "recall_hazard": 0.3862108936320599,
+      "pred_hazard_share": 0.09213002675020786,
+      "prevalence": 0.12409990936236659,
+      "n_px": 142727753.57142857
+    },
+    {
+      "aggregate": "pooled_without_Canyon Walls_059382",
+      "ts": 702931223,
+      "fs": 42832219,
+      "tu": 53826187,
+      "fu": 26015725,
+      "precision_safe": 0.942565944389642,
+      "sensitivity_safe": 0.9643105371778029,
+      "accuracy": 0.9166091357493789,
+      "miou": 0.674783472693934,
+      "precision_hazard": 0.6741595441752447,
+      "recall_hazard": 0.5568702115778735,
+      "pred_hazard_share": 0.09670711510429474,
+      "prevalence": 0.11707579842075491,
+      "n_px": 825605354
+    }
+  ],
+  "meta": {
+    "rule": "D030",
+    "threshold": 0.5,
+    "positive_class": "safe",
+    "ckpt": "checkpoints/cnn_native_s42_best.pt",
+    "manifest": "data/processed/tile_manifest_physical_v3_val_native2.csv",
+    "partial": false,
+    "n_tiles": 3820,
+    "n_locations": 7,
+    "d014_auroc_max_abs_diff": 0.0,
+    "reference_csv": "results/tables/cnn_native_val_per_location.csv",
+    "reference_model": "new",
+    "minutes": 2.904498835404714,
+    "torch": "2.5.1+cu121",
+    "device": "cuda"
+  }
+}
+----- [2026-11-21 23:59:04] threshold native: exit 0

@@ -1,0 +1,18 @@
+----- [2026-11-06 20:58:14] timing ad_s2p0_base: conda run --no-capture-output -n research python scripts/corridor_p0.py --mode timing --set val --cnn_set recipe2 --graph_dir data/processed/graphs_A_ad_s2p0 --cost_family base --cost_knob 1.0 --setting_name base --out_prefix results/tables/fp_timing_val_ad_s2p0_base --timing_per_location 50 --repeats 3
+             cnn_gpu  median     14.04 ms  p90     14.68 ms  n 350
+             cnn_cpu  median    718.83 ms  p90    740.20 ms  n 350
+   graph_build_noCNN  median    364.26 ms  p90   1105.07 ms  n 350
+        coarse_graph  median     49.41 ms  p90     73.19 ms  n 350
+       coarse_search  median      0.28 ms  p90      0.47 ms  n 350
+         corridor_k0  median      3.28 ms  p90      5.50 ms  n 350
+         corridor_k1  median      7.50 ms  p90     11.50 ms  n 350
+         corridor_k2  median     11.83 ms  p90     18.04 ms  n 350
+             px_full  median     40.71 ms  p90     54.50 ms  n 350
+               cnn_s  median     14.04 ms  p90     14.68 ms  n 350
+       graph_build_s  median    364.26 ms  p90   1105.07 ms  n 350
+      coarse_graph_s  median     49.41 ms  p90     73.19 ms  n 350
+     coarse_search_s  median      0.28 ms  p90      0.47 ms  n 350
+       corridor_k1_s  median      7.50 ms  p90     11.50 ms  n 350
+           px_full_s  median     40.71 ms  p90     54.50 ms  n 350
+        astar_full_s  median    196.62 ms  p90    419.22 ms  n 350
+----- [2026-11-06 21:28:44] timing ad_s2p0_base: exit 0

@@ -1,0 +1,97 @@
+tables results/tables  logs results/logs
+run-once guard: no started marker, no test outputs -> FRESH start (marker written after the preflight)
+final-test runner (D040 / E033) start 2026-11-07 14:19:24  mode=fresh  shards=5  DRY_RUN=0
+=== [2026-11-07 14:19:24] START preflight ckpt + busy
+    ok   checkpoints/cnn_recipe2_s42_best.pt sha256 f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42
+=== [2026-11-07 14:19:29] END   preflight ckpt + busy | 0h00m05s | 5 s | ckpt sha256 ok; machine not busy
+=== [2026-11-07 14:19:29] START val lean timing ad_s0p5_base
+=== [2026-11-07 14:46:37] END   val lean timing ad_s0p5_base | 0h27m08s | 1628 s | written results/tables/fp_timing_val_ad_s0p5_base_lean_timing.json; partition equal 350/350
+=== [2026-11-07 14:46:37] START preflight test inputs
+    ok   data/processed/tile_manifest_physical_v3_test.csv exists
+    ok   check_graphs: counts: {'test': 9741, 'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+    ok   results/pairs/pairs_test.csv exists
+=== [2026-11-07 14:47:45] END   preflight test inputs | 0h01m08s | 68 s | graphs ok; graph stats cover the manifest; pairs exist
+wrote started marker results/logs/fp_test_runner.started
+=== [2026-11-07 14:47:46] START corridor ad_s0p5_dist
+=== [2026-11-07 16:34:51] END   corridor ad_s0p5_dist | 1h47m06s | 6426 s | 5 shard(s) run, 0 skipped
+=== [2026-11-07 16:34:51] START corridor ad_s0p5_base
+=== [2026-11-07 18:21:47] END   corridor ad_s0p5_base | 1h46m56s | 6416 s | 5 shard(s) run, 0 skipped
+=== [2026-11-07 18:21:47] START corridor ad_s0p5_safe
+=== [2026-11-07 20:15:20] END   corridor ad_s0p5_safe | 1h53m33s | 6813 s | 5 shard(s) run, 0 skipped
+=== [2026-11-07 20:15:21] START corridor ad_s0p5_unc
+!!! [2026-11-07 22:17:06] STOPPED at step 'corridor ad_s0p5_unc': failed: shard 4 (results/logs/fp_test_corridor_ad_s0p5_unc_shard4.log)
+!!! log: results/logs/fp_test_corridor_ad_s0p5_unc_shard4.log
+tables results/tables  logs results/logs
+run-once guard: started marker results/logs/fp_test_runner.started exists -> RESUME (finished work is skipped). Marker:
+    | started 2026-11-07 14:47:45
+    | protocol D040 (frozen 2026-11-07), result E033
+    | cnn_ckpt checkpoints/cnn_recipe2_s42_best.pt sha256 f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42
+    | pid 845 host AssLovingPc
+run-once guard: 57 test output(s) already present
+final-test runner (D040 / E033) start 2026-11-08 09:07:12  mode=resume  shards=5  DRY_RUN=0
+=== [2026-11-08 09:07:12] START preflight ckpt + busy
+    ok   checkpoints/cnn_recipe2_s42_best.pt sha256 f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42
+=== [2026-11-08 09:07:19] END   preflight ckpt + busy | 0h00m07s | 7 s | ckpt sha256 ok; machine not busy
+=== [2026-11-08 09:07:19] START val lean timing ad_s0p5_base
+    SKIP results/tables/fp_timing_val_ad_s0p5_base_lean_timing.json exists
+=== [2026-11-08 09:07:19] END   val lean timing ad_s0p5_base | 0h00m00s | 0 s | skipped (results/tables/fp_timing_val_ad_s0p5_base_lean_timing.json exists); partition equal 350/350
+=== [2026-11-08 09:07:19] START preflight test inputs
+    ok   data/processed/tile_manifest_physical_v3_test.csv exists
+    ok   check_graphs: counts: {'test': 9741, 'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+    info data/processed/graphs_A_ad_s0p5/graph_stats_test_combined.csv exists; fp_merge_graph_stats still runs (coverage check; identical csv left unchanged, different csv refused)
+    ok   results/pairs/pairs_test.csv exists
+=== [2026-11-08 09:09:13] END   preflight test inputs | 0h01m54s | 114 s | graphs ok; graph stats cover the manifest; pairs exist
+=== [2026-11-08 09:09:13] START corridor ad_s0p5_dist
+    SKIP ad_s0p5_dist shard 0 (done: per_pair + meta.json)
+    SKIP ad_s0p5_dist shard 1 (done: per_pair + meta.json)
+    SKIP ad_s0p5_dist shard 2 (done: per_pair + meta.json)
+    SKIP ad_s0p5_dist shard 3 (done: per_pair + meta.json)
+    SKIP ad_s0p5_dist shard 4 (done: per_pair + meta.json)
+=== [2026-11-08 09:09:14] END   corridor ad_s0p5_dist | 0h00m01s | 1 s | 0 shard(s) run, 5 skipped
+=== [2026-11-08 09:09:14] START corridor ad_s0p5_base
+    SKIP ad_s0p5_base shard 0 (done: per_pair + meta.json)
+    SKIP ad_s0p5_base shard 1 (done: per_pair + meta.json)
+    SKIP ad_s0p5_base shard 2 (done: per_pair + meta.json)
+    SKIP ad_s0p5_base shard 3 (done: per_pair + meta.json)
+    SKIP ad_s0p5_base shard 4 (done: per_pair + meta.json)
+=== [2026-11-08 09:09:14] END   corridor ad_s0p5_base | 0h00m00s | 0 s | 0 shard(s) run, 5 skipped
+=== [2026-11-08 09:09:14] START corridor ad_s0p5_safe
+    SKIP ad_s0p5_safe shard 0 (done: per_pair + meta.json)
+    SKIP ad_s0p5_safe shard 1 (done: per_pair + meta.json)
+    SKIP ad_s0p5_safe shard 2 (done: per_pair + meta.json)
+    SKIP ad_s0p5_safe shard 3 (done: per_pair + meta.json)
+    SKIP ad_s0p5_safe shard 4 (done: per_pair + meta.json)
+=== [2026-11-08 09:09:14] END   corridor ad_s0p5_safe | 0h00m00s | 0 s | 0 shard(s) run, 5 skipped
+=== [2026-11-08 09:09:15] START corridor ad_s0p5_unc
+    SKIP ad_s0p5_unc shard 0 (done: per_pair + meta.json)
+    SKIP ad_s0p5_unc shard 1 (done: per_pair + meta.json)
+    SKIP ad_s0p5_unc shard 2 (done: per_pair + meta.json)
+    SKIP ad_s0p5_unc shard 3 (done: per_pair + meta.json)
+=== [2026-11-08 10:36:30] END   corridor ad_s0p5_unc | 1h27m14s | 5234 s | 1 shard(s) run, 4 skipped
+=== [2026-11-08 10:36:30] START timing ad_s0p5_dist
+=== [2026-11-08 11:30:57] END   timing ad_s0p5_dist | 0h54m27s | 3267 s | written results/tables/fp_timing_test_ad_s0p5_dist_timing.json; partition equal 700/700
+=== [2026-11-08 11:30:57] START timing ad_s0p5_base
+=== [2026-11-08 12:26:25] END   timing ad_s0p5_base | 0h55m28s | 3328 s | written results/tables/fp_timing_test_ad_s0p5_base_timing.json; partition equal 700/700
+=== [2026-11-08 12:26:25] START timing ad_s0p5_safe
+=== [2026-11-08 13:26:12] END   timing ad_s0p5_safe | 0h59m47s | 3587 s | written results/tables/fp_timing_test_ad_s0p5_safe_timing.json; partition equal 700/700
+=== [2026-11-08 13:26:12] START timing ad_s0p5_unc
+=== [2026-11-08 14:27:34] END   timing ad_s0p5_unc | 1h01m22s | 3682 s | written results/tables/fp_timing_test_ad_s0p5_unc_timing.json; partition equal 700/700
+=== [2026-11-08 14:27:35] START map metrics bennu
+=== [2026-11-08 14:35:59] END   map metrics bennu | 0h08m24s | 504 s | written results/tables/fp_test_bennu_{per_location,summary}.csv + _meta.json
+=== [2026-11-08 14:36:00] START readout settings
+=== [2026-11-08 14:36:48] END   readout settings | 0h00m48s | 48 s | written results/tables/fp_readout_test_settings_{summary,per_location,cost}.csv + _readout.json
+final-test runner done 2026-11-08 14:36:48, total 5h29m36s
+stage | duration | seconds | note
+preflight ckpt + busy | 0h00m07s | 7 s | ckpt sha256 ok; machine not busy
+val lean timing ad_s0p5_base | 0h00m00s | 0 s | skipped (results/tables/fp_timing_val_ad_s0p5_base_lean_timing.json exists); partition equal 350/350
+preflight test inputs | 0h01m54s | 114 s | graphs ok; graph stats cover the manifest; pairs exist
+corridor ad_s0p5_dist | 0h00m01s | 1 s | 0 shard(s) run, 5 skipped
+corridor ad_s0p5_base | 0h00m00s | 0 s | 0 shard(s) run, 5 skipped
+corridor ad_s0p5_safe | 0h00m00s | 0 s | 0 shard(s) run, 5 skipped
+corridor ad_s0p5_unc | 1h27m14s | 5234 s | 1 shard(s) run, 4 skipped
+timing ad_s0p5_dist | 0h54m27s | 3267 s | written results/tables/fp_timing_test_ad_s0p5_dist_timing.json; partition equal 700/700
+timing ad_s0p5_base | 0h55m28s | 3328 s | written results/tables/fp_timing_test_ad_s0p5_base_timing.json; partition equal 700/700
+timing ad_s0p5_safe | 0h59m47s | 3587 s | written results/tables/fp_timing_test_ad_s0p5_safe_timing.json; partition equal 700/700
+timing ad_s0p5_unc | 1h01m22s | 3682 s | written results/tables/fp_timing_test_ad_s0p5_unc_timing.json; partition equal 700/700
+map metrics bennu | 0h08m24s | 504 s | written results/tables/fp_test_bennu_{per_location,summary}.csv + _meta.json
+readout settings | 0h00m48s | 48 s | written results/tables/fp_readout_test_settings_{summary,per_location,cost}.csv + _readout.json

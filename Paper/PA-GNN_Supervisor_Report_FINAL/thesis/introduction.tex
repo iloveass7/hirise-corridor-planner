@@ -1,0 +1,168 @@
+% !TEX root = main.tex
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Background and Motivation}
+Mars routes are planned at two scales. Strategic routes of hundreds of metres to
+kilometres are drawn on the ground from orbital images and elevation models and
+sent to the rover. Local navigation then runs on board from stereo cameras. In
+the Perseverance Rapid Traverse campaign, onboard software planned 94.8\% of
+more than 5~km of driving, along strategic routes that ground planners had
+chosen \cite{Rankin2023}. Onboard navigation sees only tens of metres and can
+enter a dead end that an orbital image would show. Communication delay prevents
+interactive driving \cite{Maimone2006}, so the rover waits for a new strategic
+plan.
+
+This thesis studies a planner for the strategic scale that is light enough to sit
+next to the rover's own navigation. Given one HiRISE tile and a goal, it
+predicts large-scale hazards and returns a route, and it can do so again whenever
+the goal changes. The orbital route handles hazards that a 1--2~m elevation model
+can resolve: slope of at least $20^{\circ}$ or local roughness of at least 2.0~m.
+Rocks and other sub-metre hazards stay with the onboard cameras.
+
+Rover processors are slow and power is limited: Perseverance carries RAD750
+processors running at up to 200~MHz and a radioisotope source of about 110~W at
+launch \cite{NASAPerseverance}. These limits motivate a small network (11.7~million
+parameters) and a reduced search. The argument has a bound. Perseverance's
+autonomous driving speed is reported to be limited by its drive motors and no
+longer by sensing or computing \cite{Rankin2023}, so the argument concerns
+strategic planning on orbital maps. This work measures desktop times and
+operation counts and makes no energy or flight claim.
+
+Where a stereo elevation model exists, hazards can be computed directly. HiRISE
+stereo products exist for selected sites only \cite{McEwen2007,Kirk2008}. A
+map predicted from one image is the option where only an image exists. We train
+and score where stereo exists because that is where the truth is known.
+
+\section{Problem Statement}
+\subsection{Operational Problem}
+Given an orbital image tile and a start--goal pair, the system predicts a
+per-pixel hazard probability, builds a compact region graph, and returns a
+route. The route is scored on a DEM-derived hazard map that the system never
+receives. Applying the same start--goal pairs to the full-map and corridor
+searches attributes their difference to the search restriction.
+
+The experiments are an offline benchmark on held-out sites. The intended use is
+long-range guidance next to onboard sensing; no rover hardware was used.
+
+\subsection{Why the Task Is Difficult}
+\begin{itemize}[leftmargin=1.3em]
+    \item Orbital imagery is indirect evidence of traversability; hazards can
+    be visually subtle or absent from the image signal.
+    \item DEM-derived labels are imperfect proxies, affected by finite spatial
+    resolution, registration error, and terrain-model artefacts.
+    \item Pixel-level classification metrics do not establish whether a
+    planned route intersects a hazard; safety must also be measured at route
+    level.
+    \item A predicted map can miss hazards, and no planner can avoid a hazard
+    that the map fails to represent.
+    \item Pixel-level search can be expensive for many start--goal queries on
+    one large tile.
+    \item A compressed graph may introduce abstraction loss by excluding
+    alternatives available to full-map search.
+\end{itemize}
+
+These difficulties interact. A missed hazard in the predicted map is a
+perception error; a safe alternative omitted by the corridor is an abstraction
+effect. Both can change the selected path, while neither is fully described by
+a pooled pixel score. The paired route comparisons in this thesis are designed
+to keep these sources distinguishable under a fixed cost formulation.
+
+\subsection{Scope and Operational Assumptions}
+The study uses Mars HiRISE imagery and labels generated under the slope--roughness
+rule described in Chapter~\ref{chap:dataset}. A pixel is
+hazardous when DEM-derived slope is at least $20^{\circ}$ \textbf{or}
+seven-pixel local roughness is at least $2.0$~m. NoData pixels are excluded from
+supervision and route scoring, not treated as safe. Labels cover only hazards
+resolvable at DEM scale. Claims are limited to map and route-planning
+experiments: no rover hardware, wheel--terrain interaction, localisation
+error, or closed-loop vehicle trial is modelled.
+
+The resulting claims concern the defined image, label, and planner protocol.
+A route that is safe with respect to these labels is not thereby certified
+safe for a physical vehicle: the evaluation cannot resolve features absent
+from the DEM or account for rover dynamics and local sensing.
+
+\section{Research Questions}
+\label{sec:research-questions}
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Research questions and short answers. Details are in Chapter~\ref{chap:evaluation}.}
+\label{tab:research-questions}
+\begin{tabular}{|p{0.07\textwidth}|p{0.47\textwidth}|p{0.34\textwidth}|}
+\hline
+RQ & Research question & Short answer \\ \hline
+RQ1 & How well does a small CNN rank DEM hazards from one image at unseen sites, and does a Mars foundation model (MOMO) do better? & Test site-mean AUROC 0.712 and PR-AUC 0.269. MOMO is lower on validation (0.736 against 0.781). \\ \hline
+RQ2 & How much search does the one-ring corridor save, against Dijkstra and against A*? & 2.84$\times$ fewer expansions than Dijkstra and 1.58$\times$ fewer than A*. \\ \hline
+RQ3 & After how many routes per tile does the preprocessing pay off? & 8 against compiled Dijkstra and 29 against compiled A*. \\ \hline
+RQ4 & Does risk-guided refinement help at matched partition size? & No measurable difference. \\ \hline
+RQ5 & How much hazard-free success does the corridor keep against full-map search on the same map? & $-0.0016$ [$-0.0030$, $-0.0005$]: small and measurable. \\ \hline
+RQ6 & How much of the gap to a true-map oracle comes from the map and how much from the corridor? & 0.386 and 0.0016. \\ \hline
+RQ7 & What do the cost settings buy, and how does the score depend on the strictness of ``hazard-free''? & \texttt{safe} gains 0.0128 for 12.5\% longer routes; success rises from 0.329 to 0.601 at a 10~m tolerance. \\ \hline
+\end{tabular}
+\end{table}
+Settings were selected on validation and fixed before the final test run.
+
+\section{Contributions}
+The thesis introduces no new network architecture or search algorithm.
+Coarse-to-fine search inside a corridor is prior art
+(Chapter~\ref{chap:background}). The contributions are measurements:
+\begin{enumerate}[leftmargin=1.6em]
+    \item \textbf{Route-level attribution on a learned map (RQ5, RQ6).} Of the
+    0.387 gap in hazard-free success between the corridor and a true-map oracle,
+    0.386 lies on the map side and 0.0016 [0.0005, 0.0030] on the planner side,
+    measured on 194,820 shared routes at 14 held-out sites by scoring the
+    corridor, full-map search, and the oracle on DEM truth.
+    \item \textbf{Safety kept at a quarter of the search area (RQ2, RQ5).}
+    Restricting the search to a one-ring superpixel corridor covers a median
+    24.6\% of the tile and gives success of 0.329 against 0.331 for full-map
+    search. The small loss is measurable, so the two are not identical.
+    \item \textbf{Search cost against two references (RQ2, RQ3).} With one
+    compiled engine, the corridor closes 2.84$\times$ fewer cells than full-map
+    Dijkstra [2.81, 2.87] and 1.58$\times$ fewer than full-map A* [1.50, 1.68],
+    and takes 3.12$\times$ and 1.58$\times$ less time per route. Once the 110~ms
+    of preprocessing per tile is counted, it pays off from 8 and 29 routes per
+    tile. The scikit-image search used in the final test run (12.0~ms) is slower than compiled
+    full-map A* (10.0~ms).
+    \item \textbf{A matched-size control (RQ4).} Risk-guided refinement did not
+    change success: uniform minus adaptive lies between $-0.0012$ and $+0.0002$
+    over a sixfold range of node counts on validation. On 73.1\% of test tiles
+    nothing is refined.
+    \item \textbf{Cost settings and scoring strictness (RQ7).} A risk exponent
+    four times larger raised test success by 0.0128 [0.0036, 0.0228] with
+    12.5\% longer median routes. MC-Dropout uncertainty changed it by $-0.0004$
+    [$-0.0017$, $+0.0007$]. Allowing 5 and 10~m of hazard contact raises success
+    from 0.329 to 0.518 and 0.601.
+    \item \textbf{A same-data comparison with a Mars foundation model (RQ1).} On
+    validation, our 11.7~million-parameter CNN ranked hazards above a fine-tuned
+    89.6~million-parameter MOMO model, with site-mean AUROC 0.781 against 0.736.
+    The site-mean difference does not exclude zero over seven sites, and each
+    model has one seed.
+\end{enumerate}
+
+\section{Scope of the Claims}
+Two thirds of the planned routes still cross a DEM hazard, so the thesis does
+not claim safe routes. It does not claim faster planning for one route per tile,
+a benefit from adaptive superpixels, or readiness for flight. The results
+describe the tested sites, labels, pairs, and settings.
+
+\subsection{Project Name and Evaluated Pipeline}
+\label{sec:project_name}
+The project was previously developed under the name \emph{Physics-Aware Graph
+Neural Navigation} (PA-GNN), which reflects earlier work on self-supervised
+pretraining, DEM-supervised mapping, superpixel graphs, graph attention, and
+uncertainty estimation. Those exploratory components are not part of the final
+evaluated system: the current pipeline uses a CNN hazard estimator, risk-guided
+superpixels, coarse graph/corridor planning, and pixel-level search. It contains
+no trained GNN. The historical name is retained for repository continuity, not
+as a description of the final method.
+
+\section{Thesis Organisation}
+Chapter~\ref{chap:background} reviews related work. Chapter~\ref{chap:dataset}
+documents the data, labels, and splits. Chapter~\ref{chap:methodology} describes
+the hazard CNN, the planner, the evaluation, and the limitations.
+Chapter~\ref{chap:evaluation} reports the results, and
+Chapter~\ref{chap:closing} concludes.

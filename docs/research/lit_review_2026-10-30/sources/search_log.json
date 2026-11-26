@@ -1,0 +1,341 @@
+{
+ "run_utc": "2026-10-30T09:23:09.889525",
+ "queries": [
+  {
+   "db": "openalex",
+   "block": "B1",
+   "q": "rover path planning orbital imagery hazard map evaluation",
+   "url": "https://api.openalex.org/works?search=rover+path+planning+orbital+imagery+hazard+map+evaluation&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 342,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B1",
+   "q": "all:rover AND all:path AND all:planning AND all:orbital AND all:imagery AND all:hazard",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Arover+AND+all%3Apath+AND+all%3Aplanning+AND+all%3Aorbital+AND+all%3Aimagery+AND+all%3Ahazard&max_results=15&sortBy=relevance",
+   "count": "1",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B1",
+   "q": "HiRISE traversability path planning",
+   "url": "https://api.openalex.org/works?search=HiRISE+traversability+path+planning&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 232,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B1",
+   "q": "all:HiRISE AND all:traversability AND all:path AND all:planning",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3AHiRISE+AND+all%3Atraversability+AND+all%3Apath+AND+all%3Aplanning&max_results=15&sortBy=relevance",
+   "count": "2",
+   "saved": 1
+  },
+  {
+   "db": "openalex",
+   "block": "B1",
+   "q": "Mars rover route planning HiRISE digital terrain model safety",
+   "url": "https://api.openalex.org/works?search=Mars+rover+route+planning+HiRISE+digital+terrain+model+safety&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 36,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B1",
+   "q": "all:Mars AND all:rover AND all:route AND all:planning AND all:HiRISE AND all:digital",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3AMars+AND+all%3Arover+AND+all%3Aroute+AND+all%3Aplanning+AND+all%3AHiRISE+AND+all%3Adigital&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B1",
+   "q": "lunar rover path planning orbital digital elevation model hazard",
+   "url": "https://api.openalex.org/works?search=lunar+rover+path+planning+orbital+digital+elevation+model+hazard&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 239,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B1",
+   "q": "all:lunar AND all:rover AND all:path AND all:planning AND all:orbital AND all:digital",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Alunar+AND+all%3Arover+AND+all%3Apath+AND+all%3Aplanning+AND+all%3Aorbital+AND+all%3Adigital&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B1",
+   "q": "planetary rover traverse planning orbital terrain classification",
+   "url": "https://api.openalex.org/works?search=planetary+rover+traverse+planning+orbital+terrain+classification&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 417,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B1",
+   "q": "all:planetary AND all:rover AND all:traverse AND all:planning AND all:orbital AND all:terrain",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Aplanetary+AND+all%3Arover+AND+all%3Atraverse+AND+all%3Aplanning+AND+all%3Aorbital+AND+all%3Aterrain&max_results=15&sortBy=relevance",
+   "count": "2",
+   "saved": 1
+  },
+  {
+   "db": "openalex",
+   "block": "B2",
+   "q": "HiRISE terrain classification deep learning rover",
+   "url": "https://api.openalex.org/works?search=HiRISE+terrain+classification+deep+learning+rover&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 153,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B2",
+   "q": "all:HiRISE AND all:terrain AND all:classification AND all:deep AND all:learning AND all:rover",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3AHiRISE+AND+all%3Aterrain+AND+all%3Aclassification+AND+all%3Adeep+AND+all%3Alearning+AND+all%3Arover&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B2",
+   "q": "Mars terrain traversability segmentation orbital image neural network",
+   "url": "https://api.openalex.org/works?search=Mars+terrain+traversability+segmentation+orbital+image+neural+network&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 120,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B2",
+   "q": "all:Mars AND all:terrain AND all:traversability AND all:segmentation AND all:orbital AND all:image",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3AMars+AND+all%3Aterrain+AND+all%3Atraversability+AND+all%3Asegmentation+AND+all%3Aorbital+AND+all%3Aimage&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B2",
+   "q": "hazard detection single image digital terrain model slope roughness labels",
+   "url": "https://api.openalex.org/works?search=hazard+detection+single+image+digital+terrain+model+slope+roughness+labels&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 983,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B2",
+   "q": "all:hazard AND all:detection AND all:single AND all:image AND all:digital AND all:terrain",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Ahazard+AND+all%3Adetection+AND+all%3Asingle+AND+all%3Aimage+AND+all%3Adigital+AND+all%3Aterrain&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B2",
+   "q": "landing hazard detection deep learning DEM slope roughness",
+   "url": "https://api.openalex.org/works?search=landing+hazard+detection+deep+learning+DEM+slope+roughness&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 110,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B2",
+   "q": "all:landing AND all:hazard AND all:detection AND all:deep AND all:learning AND all:DEM",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Alanding+AND+all%3Ahazard+AND+all%3Adetection+AND+all%3Adeep+AND+all%3Alearning+AND+all%3ADEM&max_results=15&sortBy=relevance",
+   "count": "2",
+   "saved": 1
+  },
+  {
+   "db": "openalex",
+   "block": "B3",
+   "q": "superpixel graph path planning",
+   "url": "https://api.openalex.org/works?search=superpixel+graph+path+planning&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 1712,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B3",
+   "q": "all:superpixel AND all:graph AND all:path AND all:planning",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Asuperpixel+AND+all%3Agraph+AND+all%3Apath+AND+all%3Aplanning&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B3",
+   "q": "region adjacency graph path planning terrain",
+   "url": "https://api.openalex.org/works?search=region+adjacency+graph+path+planning+terrain&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 12125,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B3",
+   "q": "all:region AND all:adjacency AND all:graph AND all:path AND all:planning AND all:terrain",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Aregion+AND+all%3Aadjacency+AND+all%3Agraph+AND+all%3Apath+AND+all%3Aplanning+AND+all%3Aterrain&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B3",
+   "q": "hierarchical coarse-to-fine path planning corridor A* search space reduction",
+   "url": "https://api.openalex.org/works?search=hierarchical+coarse-to-fine+path+planning+corridor+A%2A+search+space+reduction&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": null,
+   "saved": 0
+  },
+  {
+   "db": "arxiv",
+   "block": "B3",
+   "q": "all:hierarchical AND all:coarse-to-fine AND all:path AND all:planning AND all:corridor AND all:A*",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Ahierarchical+AND+all%3Acoarse-to-fine+AND+all%3Apath+AND+all%3Aplanning+AND+all%3Acorridor+AND+all%3AA%2A&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B3",
+   "q": "neural network guided A* search space reduction planetary rover",
+   "url": "https://api.openalex.org/works?search=neural+network+guided+A%2A+search+space+reduction+planetary+rover&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": null,
+   "saved": 0
+  },
+  {
+   "db": "arxiv",
+   "block": "B3",
+   "q": "all:neural AND all:network AND all:guided AND all:A* AND all:search AND all:space",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Aneural+AND+all%3Anetwork+AND+all%3Aguided+AND+all%3AA%2A+AND+all%3Asearch+AND+all%3Aspace&max_results=15&sortBy=relevance",
+   "count": "245",
+   "saved": 7
+  },
+  {
+   "db": "openalex",
+   "block": "B3",
+   "q": "graph neural network path planning terrain cost",
+   "url": "https://api.openalex.org/works?search=graph+neural+network+path+planning+terrain+cost&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 10905,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B3",
+   "q": "all:graph AND all:neural AND all:network AND all:path AND all:planning AND all:terrain",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Agraph+AND+all%3Aneural+AND+all%3Anetwork+AND+all%3Apath+AND+all%3Aplanning+AND+all%3Aterrain&max_results=15&sortBy=relevance",
+   "count": "1",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B4",
+   "q": "multiple alternative routes rover operator path planning",
+   "url": "https://api.openalex.org/works?search=multiple+alternative+routes+rover+operator+path+planning&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 1632,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B4",
+   "q": "all:multiple AND all:alternative AND all:routes AND all:rover AND all:operator AND all:path",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Amultiple+AND+all%3Aalternative+AND+all%3Aroutes+AND+all%3Arover+AND+all%3Aoperator+AND+all%3Apath&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B4",
+   "q": "diverse paths generation k shortest dissimilar paths robot",
+   "url": "https://api.openalex.org/works?search=diverse+paths+generation+k+shortest+dissimilar+paths+robot&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 598,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B4",
+   "q": "all:diverse AND all:paths AND all:generation AND all:k AND all:shortest AND all:dissimilar",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Adiverse+AND+all%3Apaths+AND+all%3Ageneration+AND+all%3Ak+AND+all%3Ashortest+AND+all%3Adissimilar&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B4",
+   "q": "Mars rover strategic traverse planning operations",
+   "url": "https://api.openalex.org/works?search=Mars+rover+strategic+traverse+planning+operations&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 659,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B4",
+   "q": "all:Mars AND all:rover AND all:strategic AND all:traverse AND all:planning AND all:operations",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3AMars+AND+all%3Arover+AND+all%3Astrategic+AND+all%3Atraverse+AND+all%3Aplanning+AND+all%3Aoperations&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B5",
+   "q": "Mars rover energy-aware path planning",
+   "url": "https://api.openalex.org/works?search=Mars+rover+energy-aware+path+planning&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 1761,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B5",
+   "q": "all:Mars AND all:rover AND all:energy-aware AND all:path AND all:planning",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3AMars+AND+all%3Arover+AND+all%3Aenergy-aware+AND+all%3Apath+AND+all%3Aplanning&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B5",
+   "q": "Mars 2020 enhanced autonomous navigation onboard path planning",
+   "url": "https://api.openalex.org/works?search=Mars+2020+enhanced+autonomous+navigation+onboard+path+planning&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 1068,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B5",
+   "q": "all:Mars AND all:2020 AND all:enhanced AND all:autonomous AND all:navigation AND all:onboard",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3AMars+AND+all%3A2020+AND+all%3Aenhanced+AND+all%3Aautonomous+AND+all%3Anavigation+AND+all%3Aonboard&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B5",
+   "q": "rover onboard computation energy budget navigation",
+   "url": "https://api.openalex.org/works?search=rover+onboard+computation+energy+budget+navigation&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 491,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B5",
+   "q": "all:rover AND all:onboard AND all:computation AND all:energy AND all:budget AND all:navigation",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3Arover+AND+all%3Aonboard+AND+all%3Acomputation+AND+all%3Aenergy+AND+all%3Abudget+AND+all%3Anavigation&max_results=15&sortBy=relevance",
+   "count": "1",
+   "saved": 0
+  },
+  {
+   "db": "openalex",
+   "block": "B5",
+   "q": "Perseverance rover drive planning orbital data ground operations",
+   "url": "https://api.openalex.org/works?search=Perseverance+rover+drive+planning+orbital+data+ground+operations&per_page=25&select=id%2Cdoi%2Cdisplay_name%2Cpublication_year%2Cprimary_location%2Ccited_by_count%2Ctype",
+   "count": 299,
+   "saved": 25
+  },
+  {
+   "db": "arxiv",
+   "block": "B5",
+   "q": "all:Perseverance AND all:rover AND all:drive AND all:planning AND all:orbital AND all:data",
+   "url": "http://export.arxiv.org/api/query?search_query=all%3APerseverance+AND+all%3Arover+AND+all%3Adrive+AND+all%3Aplanning+AND+all%3Aorbital+AND+all%3Adata&max_results=15&sortBy=relevance",
+   "count": "0",
+   "saved": 0
+  }
+ ]
+}

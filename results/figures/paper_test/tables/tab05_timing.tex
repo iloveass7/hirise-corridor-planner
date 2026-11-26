@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Median times per route (ms). Pixel A* uses a separate pure-Python engine; its wall time is not comparable to the compiled search. For unc the GPU CNN time is the MC-dropout time (all passes); the CPU CNN time is one pass.}
+\label{tab:tab05_timing}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllllllllllll}
+\toprule
+setting & cnn\_gpu\_ms & cnn\_cpu\_1thread\_ms & graph\_build\_ms & coarse\_graph\_ms & coarse\_search\_ms & corridor\_search\_ms & full\_map\_search\_ms & pixel\_astar\_ms & ours\_one\_route\_ms & full\_map\_one\_route\_ms & search\_speedup & gpu & cpu \\
+\midrule
+dist & 13.75 & 722.11 & 193.14 & 21.41 & 0.10 & 11.68 & 38.91 & 158.01 & 240.07 & 52.66 & 3.33 & NVIDIA GeForce RTX 3060 Ti & AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD \\
+base & 13.69 & 722.56 & 190.80 & 21.14 & 0.10 & 11.63 & 38.61 & 195.50 & 237.37 & 52.30 & 3.32 & NVIDIA GeForce RTX 3060 Ti & AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD \\
+safe & 14.03 & 719.02 & 191.42 & 21.14 & 0.09 & 12.53 & 39.04 & 332.09 & 239.22 & 53.08 & 3.12 & NVIDIA GeForce RTX 3060 Ti & AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD \\
+unc & 137.78 & 719.28 & 191.61 & 21.20 & 0.10 & 11.85 & 39.44 & 203.86 & 362.54 & 177.22 & 3.33 & NVIDIA GeForce RTX 3060 Ti & AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD \\
+\bottomrule
+\end{tabular}}
+\end{table}

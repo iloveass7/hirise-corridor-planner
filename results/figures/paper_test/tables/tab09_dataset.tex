@@ -1,0 +1,62 @@
+\begin{table}[t]
+\centering
+\caption{Dataset: HiRISE tiles (512 × 512 px) with DEM-derived hazard labels, per split and site.}
+\label{tab:tab09_dataset}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllllllll}
+\toprule
+split & location & terrain & tiles & hazard\_share\_mean & nodata\_share\_mean & pixel\_size\_m & note & pairs & hard\_pair\_share \\
+\midrule
+train & Canyon Walls\_036307 & Canyon Walls & 377 & 0.581 & 0.003 & 1.011 & excluded from CNN training (D010/D011) & -- & -- \\
+train & Canyon Walls\_067718 & Canyon Walls & 771 & 0.626 & 0.002 & 1.010 & excluded from CNN training (D010/D011) & -- & -- \\
+train & Canyon Walls\_082989 & Canyon Walls & 100 & 0.419 & 0.004 & 2.020 &  & -- & -- \\
+train & Canyon Walls\_088616 & Canyon Walls & 170 & 0.069 & 0.004 & 2.023 &  & -- & -- \\
+train & Craters\_003125 & Craters & 812 & 0.321 & 0.002 & 1.011 &  & -- & -- \\
+train & Craters\_003156 & Craters & 867 & 0.121 & 0.002 & 0.997 &  & -- & -- \\
+train & Craters\_033968 & Craters & 810 & 0.330 & 0.002 & 1.007 &  & -- & -- \\
+train & Craters\_076968 & Craters & 237 & 0.116 & 0.005 & 2.010 &  & -- & -- \\
+train & Dunes\_003101 & Dunes & 219 & 0.039 & 0.004 & 1.998 &  & -- & -- \\
+train & Dunes\_017417 & Dunes & 914 & 0.004 & 0.002 & 1.011 &  & -- & -- \\
+train & Dunes\_027216 & Dunes & 262 & 0.375 & 0.004 & 2.024 &  & -- & -- \\
+train & Dunes\_039932 & Dunes & 362 & 0.036 & 0.004 & 1.000 &  & -- & -- \\
+train & Gullies\_012241 & Gullies & 855 & 0.549 & 0.002 & 1.004 &  & -- & -- \\
+train & Gullies\_014081 & Gullies & 424 & 0.322 & 0.003 & 2.007 &  & -- & -- \\
+train & Gullies\_022986 & Gullies & 159 & 0.223 & 0.004 & 1.997 &  & -- & -- \\
+train & Gullies\_048983 & Gullies & 615 & 0.363 & 0.002 & 1.003 &  & -- & -- \\
+train & Polar\_005721 & Polar & 776 & 0.412 & 0.003 & 1.000 &  & -- & -- \\
+train & Polar\_009980 & Polar & 1342 & 0.027 & 0.002 & 1.000 &  & -- & -- \\
+train & Polar\_010109 & Polar & 195 & 0.066 & 0.007 & 2.000 &  & -- & -- \\
+train & Polar\_048808 & Polar & 536 & 0.144 & 0.003 & 1.000 &  & -- & -- \\
+train & Valleys\_003495 & Valleys & 1784 & 0.080 & 0.001 & 1.007 &  & -- & -- \\
+train & Valleys\_009280 & Valleys & 1065 & 0.125 & 0.001 & 1.011 &  & -- & -- \\
+train & Valleys\_033682 & Valleys & 253 & 0.003 & 0.004 & 2.002 &  & -- & -- \\
+train & Valleys\_042725 & Valleys & 296 & 0.031 & 0.003 & 2.003 &  & -- & -- \\
+train & Volcanic\_002671 & Volcanic & 1791 & 0.040 & 0.001 & 1.012 &  & -- & -- \\
+train & Volcanic\_006712 & Volcanic & 1582 & 0.423 & 0.002 & 1.009 & excluded from CNN training (D010/D011) & -- & -- \\
+train & Volcanic\_024877 & Volcanic & 336 & 0.179 & 0.003 & 1.005 &  & -- & -- \\
+train & Volcanic\_035811 & Volcanic & 402 & 0.179 & 0.003 & 2.016 &  & -- & -- \\
+train & Volcanic\_046252 & Volcanic & 763 & 0.117 & 0.002 & 1.010 &  & -- & -- \\
+val & Canyon Walls\_059382 & Canyon Walls & 663 & 0.327 & 0.002 & 1.012 & misregistered (D042/K016) & 13260.000 & 0.995 \\
+val & Craters\_017719 & Craters & 839 & 0.255 & 0.002 & 1.011 &  & 16780.000 & 0.884 \\
+val & Dunes\_022534 & Dunes & 518 & 0.006 & 0.003 & 1.000 &  & 10360.000 & 0.299 \\
+val & Gullies\_012459 & Gullies & 557 & 0.213 & 0.002 & 1.004 &  & 11140.000 & 0.506 \\
+val & Polar\_057851 & Polar & 291 & 0.005 & 0.004 & 1.000 &  & 5820.000 & 0.203 \\
+val & Valleys\_042016 & Valleys & 617 & 0.040 & 0.002 & 1.006 &  & 12340.000 & 0.779 \\
+val & Volcanic\_046700 & Volcanic & 335 & 0.022 & 0.004 & 2.018 &  & 6700.000 & 0.583 \\
+test & Canyon Walls\_074396 & Canyon Walls & 573 & 0.408 & 0.002 & 1.003 &  & 11460.000 & 1.000 \\
+test & Canyon Walls\_074900 & Canyon Walls & 549 & 0.129 & 0.002 & 0.996 & misregistered (D042/K016) & 10980.000 & 0.815 \\
+test & Craters\_010245 & Craters & 349 & 0.126 & 0.003 & 1.996 &  & 6980.000 & 0.301 \\
+test & Craters\_089104 & Craters & 156 & 0.123 & 0.003 & 2.006 &  & 3120.000 & 0.959 \\
+test & Dunes\_020135 & Dunes & 860 & 0.029 & 0.002 & 1.009 &  & 17200.000 & 0.456 \\
+test & Dunes\_023106 & Dunes & 747 & 0.030 & 0.003 & 1.002 &  & 14940.000 & 0.865 \\
+test & Gullies\_005943 & Gullies & 1286 & 0.382 & 0.001 & 1.002 &  & 25720.000 & 0.978 \\
+test & Gullies\_025322 & Gullies & 1204 & 0.084 & 0.001 & 0.995 &  & 24080.000 & 0.475 \\
+test & Polar\_023009 & Polar & 102 & 0.063 & 0.008 & 2.000 &  & 2040.000 & 0.951 \\
+test & Polar\_049106 & Polar & 457 & 0.011 & 0.004 & 1.000 &  & 9140.000 & 0.753 \\
+test & Valleys\_002814 & Valleys & 1337 & 0.093 & 0.001 & 1.009 &  & 26740.000 & 0.528 \\
+test & Valleys\_029246 & Valleys & 791 & 0.175 & 0.002 & 1.000 & misregistered (D042/K016) & 15820.000 & 0.870 \\
+test & Volcanic\_060706 & Volcanic & 734 & 0.032 & 0.002 & 1.003 &  & 14680.000 & 0.902 \\
+test & Volcanic\_064700 & Volcanic & 596 & 0.013 & 0.002 & 1.010 &  & 11920.000 & 0.729 \\
+\bottomrule
+\end{tabular}}
+\end{table}

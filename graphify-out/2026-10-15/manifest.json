@@ -1,0 +1,1202 @@
+{
+  ".claude/settings.json": {
+    "mtime": 1791716607.0223234,
+    "seen": 1791801599.400059,
+    "ast_hash": "6af33a5046fc802677680c2796c3e639",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/_common.py": {
+    "mtime": 1791630524.4651036,
+    "seen": 1791801599.4000638,
+    "ast_hash": "5fec80ecf1cf57210d4e5c5c74e8589e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/doi_to_bibtex.py": {
+    "mtime": 1791630524.5349362,
+    "seen": 1791801599.400066,
+    "ast_hash": "3ac8bd2e347f24fc2ce8d12d930c6d2e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/extract_metadata.py": {
+    "mtime": 1791630524.520406,
+    "seen": 1791801599.4000676,
+    "ast_hash": "0d5aeb50a63f513290d7664f2890c4be",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/format_bibtex.py": {
+    "mtime": 1791630524.4369454,
+    "seen": 1791801599.4000688,
+    "ast_hash": "478b2ac61696554b0ea6dc045e0049c8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/search_google_scholar.py": {
+    "mtime": 1791630524.4505508,
+    "seen": 1791801599.4000702,
+    "ast_hash": "60296a221d6b916d2f1d9205784ed624",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/search_openalex.py": {
+    "mtime": 1791630524.4791324,
+    "seen": 1791801599.4000714,
+    "ast_hash": "7200d0b158d49417cdefe1c4edcb7f75",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/search_pubmed.py": {
+    "mtime": 1791630524.4916482,
+    "seen": 1791801599.4000723,
+    "ast_hash": "21d2c08b082ea885e1ea18119ffa8dc4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/scripts/validate_citations.py": {
+    "mtime": 1791630524.5065181,
+    "seen": 1791801599.4000735,
+    "ast_hash": "93026d88f7a393b4664e24f3cf6ac8a0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/experimental-design/scripts/doe_designs.py": {
+    "mtime": 1791630524.2189393,
+    "seen": 1791801599.4000745,
+    "ast_hash": "034bf9ee0585b4fdda9dfa404ecebc03",
+    "semantic_hash": ""
+  },
+  ".claude/skills/experimental-design/scripts/randomization.py": {
+    "mtime": 1791630524.2304592,
+    "seen": 1791801599.4000754,
+    "ast_hash": "cd0c1dfd6bc970536c42ccaee1b67715",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/scripts/generate_pdf.py": {
+    "mtime": 1791630525.1757565,
+    "seen": 1791801599.4000769,
+    "ast_hash": "1bd74ab1b5f1b785881ed48e8180e21f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/scripts/search_databases.py": {
+    "mtime": 1791630525.2185445,
+    "seen": 1791801599.4000778,
+    "ast_hash": "95e07481a2936ed526fcf583df8ab905",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/scripts/verify_citations.py": {
+    "mtime": 1791630525.2317529,
+    "seen": 1791801599.4000785,
+    "ast_hash": "07baa115a28c3bdc58dfd9852d8e39dd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/authorship_template.json": {
+    "mtime": 1791630524.634034,
+    "seen": 1791801599.4000797,
+    "ast_hash": "46a18b59e1d0abdfece715b66f209d3e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/consistency_manifest_template.json": {
+    "mtime": 1791630524.6590972,
+    "seen": 1791801599.4000807,
+    "ast_hash": "efbc0aa5a323e92e436ff45ba7b48ed3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/manuscript_manifest_template.json": {
+    "mtime": 1791630524.671634,
+    "seen": 1791801599.4000816,
+    "ast_hash": "2b538be23eebde09c593cfb07c56793f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/reporting_coverage_template.json": {
+    "mtime": 1791630524.694743,
+    "seen": 1791801599.4000826,
+    "ast_hash": "f80c386dfd6292a238a720e98b1d7a06",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/reporting_guidelines.json": {
+    "mtime": 1791630524.7088454,
+    "seen": 1791801599.4000838,
+    "ast_hash": "7734db99d4e862ee75d6564745cd2115",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/source_manifest_template.json": {
+    "mtime": 1791630524.7204547,
+    "seen": 1791801599.4000847,
+    "ast_hash": "681c0fec54c64be9d3b58eda0a9ae8d7",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/_common.py": {
+    "mtime": 1791630524.9104264,
+    "seen": 1791801599.400086,
+    "ast_hash": "ce686a707978f97452557622864ede4f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/audit_claims.py": {
+    "mtime": 1791630524.9239745,
+    "seen": 1791801599.400087,
+    "ast_hash": "9c70b1b083a58ef524722cccfb8cdab5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/check_consistency.py": {
+    "mtime": 1791630524.9374957,
+    "seen": 1791801599.4000885,
+    "ast_hash": "7385021a5eb4153833406401e967720c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/check_references.py": {
+    "mtime": 1791630524.9505265,
+    "seen": 1791801599.4000895,
+    "ast_hash": "662a22fb9ed6a248655f80234308bb64",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/lint_manuscript.py": {
+    "mtime": 1791630524.9636917,
+    "seen": 1791801599.400091,
+    "ast_hash": "8c720351d2d6611d2d072b9533acf1b4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/scaffold_manuscript.py": {
+    "mtime": 1791630524.9767208,
+    "seen": 1791801599.400092,
+    "ast_hash": "4986cb34914d1a585c9ec9ec8d1b5f12",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/select_reporting_guidelines.py": {
+    "mtime": 1791630524.9907818,
+    "seen": 1791801599.4000926,
+    "ast_hash": "bae2d74e500c6f951d5b6dd7be2aea56",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/validate_authorship.py": {
+    "mtime": 1791630525.004684,
+    "seen": 1791801599.4000938,
+    "ast_hash": "c14948950dbbbf11d004ba7afcb0da06",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/scripts/validate_manifest.py": {
+    "mtime": 1791630525.0183697,
+    "seen": 1791801599.4000947,
+    "ast_hash": "e7f117650fe012e841105012e2a823b9",
+    "semantic_hash": ""
+  },
+  ".claude/skills/statistical-analysis/scripts/assumption_checks.py": {
+    "mtime": 1791630524.1069968,
+    "seen": 1791801599.4000955,
+    "ast_hash": "dd8b816da34263cc170f88d64a7f9c4b",
+    "semantic_hash": ""
+  },
+  ".mcp.json": {
+    "mtime": 1791629877.374665,
+    "seen": 1791801599.4000964,
+    "ast_hash": "efb14659dda706ec1675d18ce1f4e988",
+    "semantic_hash": ""
+  },
+  "scripts/audit_labels.py": {
+    "mtime": 1791721789.2308805,
+    "seen": 1791801599.4000976,
+    "ast_hash": "7e50e9f79100d1e947c77817c9c7be08",
+    "semantic_hash": ""
+  },
+  "scripts/baselines_cnn.py": {
+    "mtime": 1791722003.1503904,
+    "seen": 1791801599.4000986,
+    "ast_hash": "d795f3ff253c4c8ff220a02af3e4886e",
+    "semantic_hash": ""
+  },
+  "scripts/check_alignment.py": {
+    "mtime": 1791721834.9785435,
+    "seen": 1791801599.4000995,
+    "ast_hash": "ee0163ee75da0b12f8b8fbbe3d683bd0",
+    "semantic_hash": ""
+  },
+  "scripts/check_graphs.py": {
+    "mtime": 1791635919.436661,
+    "seen": 1791801599.4001007,
+    "ast_hash": "099197f00b2aa6864abecfa8360d7e50",
+    "semantic_hash": ""
+  },
+  "scripts/choose_threshold.py": {
+    "mtime": 1791722093.9569602,
+    "seen": 1791801599.4001017,
+    "ast_hash": "fd87305460bb612c97fd43c3df7367b6",
+    "semantic_hash": ""
+  },
+  "scripts/data_prep/expose.py": {
+    "mtime": 1778860772.1237216,
+    "seen": 1791801599.4001026,
+    "ast_hash": "3f363b9dc04a46df038858dc0c44f2c5",
+    "semantic_hash": ""
+  },
+  "scripts/data_prep/integrity_auditor.py": {
+    "mtime": 1778860770.107351,
+    "seen": 1791801599.4001036,
+    "ast_hash": "e76e7ff16e89de49381477dfd149a5f2",
+    "semantic_hash": ""
+  },
+  "scripts/data_prep/nuclear.py": {
+    "mtime": 1782744626.8695674,
+    "seen": 1791801599.4001057,
+    "ast_hash": "b80b725d24e58a1626531c5805510ee3",
+    "semantic_hash": ""
+  },
+  "scripts/data_prep/vault_manager.py": {
+    "mtime": 1778860768.0981822,
+    "seen": 1791801599.4001079,
+    "ast_hash": "af8d575d08ba7de9ab32d2525deba145",
+    "semantic_hash": ""
+  },
+  "scripts/diag_heuristic.py": {
+    "mtime": 1791719740.7133243,
+    "seen": 1791801599.4001095,
+    "ast_hash": "5312808002debbc80fa004e9b5155fa5",
+    "semantic_hash": ""
+  },
+  "scripts/download_dems.py": {
+    "mtime": 1779117770.1588283,
+    "seen": 1791801599.4001117,
+    "ast_hash": "55165efe8acfa298617c202129aab11c",
+    "semantic_hash": ""
+  },
+  "scripts/eval_nodes_val.py": {
+    "mtime": 1791721156.8663635,
+    "seen": 1791801599.4001126,
+    "ast_hash": "c44fbbb211bae03d2a573ca0639c3536",
+    "semantic_hash": ""
+  },
+  "scripts/eval_paths_oracle.py": {
+    "mtime": 1791723679.6548634,
+    "seen": 1791801599.400114,
+    "ast_hash": "758424268d16ecef01da3597b12187d7",
+    "semantic_hash": ""
+  },
+  "scripts/eval_planner_val.py": {
+    "mtime": 1791721099.8018265,
+    "seen": 1791801599.4001155,
+    "ast_hash": "b222a5aaaf8ae541bf102bf66d2d9c25",
+    "semantic_hash": ""
+  },
+  "scripts/eval_uncertainty.py": {
+    "mtime": 1791721496.211357,
+    "seen": 1791801599.4001164,
+    "ast_hash": "0b2b8e6c44015e5a839cfd443ecd243e",
+    "semantic_hash": ""
+  },
+  "scripts/evaluate_all.py": {
+    "mtime": 1789198953.1301136,
+    "seen": 1791801599.4001174,
+    "ast_hash": "5e13bea1449aba692069aaa36a9aa155",
+    "semantic_hash": ""
+  },
+  "scripts/evaluate_dem_v2.py": {
+    "mtime": 1791721296.503533,
+    "seen": 1791801599.4001184,
+    "ast_hash": "220440defcd67d2580c6cbb39f237694",
+    "semantic_hash": ""
+  },
+  "scripts/gnn_visualize.py": {
+    "mtime": 1782802853.312148,
+    "seen": 1791801599.4001193,
+    "ast_hash": "aea0dc1983a8d8332d7017150ede23ca",
+    "semantic_hash": ""
+  },
+  "scripts/make_pairs.py": {
+    "mtime": 1791720193.0487983,
+    "seen": 1791801599.4001203,
+    "ast_hash": "435cdde07bd54f4ec9bce427b49d9847",
+    "semantic_hash": ""
+  },
+  "scripts/mola_validation.py": {
+    "mtime": 1778868765.471244,
+    "seen": 1791801599.4001215,
+    "ast_hash": "8aed94c86fcc429b8a2f0bce0ee2652d",
+    "semantic_hash": ""
+  },
+  "scripts/plot_paths_v2.py": {
+    "mtime": 1791712641.7178433,
+    "seen": 1791801599.4001224,
+    "ast_hash": "0b23314dd792419e1c5ebf9b9ed25771",
+    "semantic_hash": ""
+  },
+  "scripts/precompute_graphs.py": {
+    "mtime": 1791723605.6384583,
+    "seen": 1791801599.4001234,
+    "ast_hash": "735615b482e7bc159482f14387380659",
+    "semantic_hash": ""
+  },
+  "scripts/process_dems.py": {
+    "mtime": 1779117770.1619275,
+    "seen": 1791801599.4001243,
+    "ast_hash": "6139358628bad5f8b8d16927e2e93fc7",
+    "semantic_hash": ""
+  },
+  "scripts/rebuild_graph_stats.py": {
+    "mtime": 1780557290.041871,
+    "seen": 1791801599.4001255,
+    "ast_hash": "86d6c5f85939ec017b9f7e57eba4745c",
+    "semantic_hash": ""
+  },
+  "scripts/relabel.py": {
+    "mtime": 1791718660.606156,
+    "seen": 1791801599.4001265,
+    "ast_hash": "9c36b2ae7c09a9566dbe41551a00835d",
+    "semantic_hash": ""
+  },
+  "scripts/relabel_graphs.py": {
+    "mtime": 1791718778.934976,
+    "seen": 1791801599.4001274,
+    "ast_hash": "2f7e9db8eca2b57904d53eee778234e0",
+    "semantic_hash": ""
+  },
+  "scripts/run_ablations.py": {
+    "mtime": 1779117770.1629279,
+    "seen": 1791801599.4001286,
+    "ast_hash": "d9b5f63e8e1fe1ded872ce36263ddbbf",
+    "semantic_hash": ""
+  },
+  "scripts/run_inference.py": {
+    "mtime": 1789108793.0780253,
+    "seen": 1791801599.4001293,
+    "ast_hash": "3b23da198a3dda51e003934ebd29e704",
+    "semantic_hash": ""
+  },
+  "scripts/run_phase3_ablation.sh": {
+    "mtime": 1791732143.7352915,
+    "seen": 1791801599.4001303,
+    "ast_hash": "02eadb3a76c1ed79c0e304bc421a8d2f",
+    "semantic_hash": ""
+  },
+  "scripts/sensitivity_nodes.py": {
+    "mtime": 1791722238.3566144,
+    "seen": 1791801599.4001312,
+    "ast_hash": "e8f77f10aadce8fa6617c668839cafb1",
+    "semantic_hash": ""
+  },
+  "scripts/sweep.py": {
+    "mtime": 1788081003.9786148,
+    "seen": 1791801599.4001324,
+    "ast_hash": "bfa2622076f999d0bc716405446bbe34",
+    "semantic_hash": ""
+  },
+  "scripts/sweep_gnn.py": {
+    "mtime": 1789108592.1570501,
+    "seen": 1791801599.4001334,
+    "ast_hash": "72ddc4e759b5eb4ebbdddbf77cfdd27c",
+    "semantic_hash": ""
+  },
+  "scripts/tile_dataset.py": {
+    "mtime": 1782802899.4743507,
+    "seen": 1791801599.4001343,
+    "ast_hash": "e28895a82ab0f02b466d7176f3df990c",
+    "semantic_hash": ""
+  },
+  "scripts/train_cnn.py": {
+    "mtime": 1782825008.5023386,
+    "seen": 1791801599.4001355,
+    "ast_hash": "2f34b5be6df00d1c44a4c4370b552628",
+    "semantic_hash": ""
+  },
+  "scripts/train_gnn.py": {
+    "mtime": 1791724865.140942,
+    "seen": 1791801599.4001362,
+    "ast_hash": "24553c92cf52e65b6112a0572925bec2",
+    "semantic_hash": ""
+  },
+  "scripts/train_mae.py": {
+    "mtime": 1779117770.1659274,
+    "seen": 1791801599.4001372,
+    "ast_hash": "9bfd2bcb760d44cc847ae80ee29da125",
+    "semantic_hash": ""
+  },
+  "scripts/validate_dataset.py": {
+    "mtime": 1782802881.654639,
+    "seen": 1791801599.4001381,
+    "ast_hash": "6c0ec8a52bd7c4223f68fef99a60e44b",
+    "semantic_hash": ""
+  },
+  "scripts/verify_stage6_7.py": {
+    "mtime": 1789198857.435442,
+    "seen": 1791801599.4001393,
+    "ast_hash": "ce579702394f69e5284067e79dcaf776",
+    "semantic_hash": ""
+  },
+  "scripts/visualize_graphs.py": {
+    "mtime": 1782802850.0357583,
+    "seen": 1791801599.4001403,
+    "ast_hash": "7811a50f2c1b9f8c2fca8317810f2234",
+    "semantic_hash": ""
+  },
+  "src/__init__.py": {
+    "mtime": 1779117770.1669276,
+    "seen": 1791801599.4001412,
+    "ast_hash": "ecd925efcf2f0be926e3a13b13670f63",
+    "semantic_hash": ""
+  },
+  "src/evaluation/demo_ctx.py": {
+    "mtime": 1779117770.170436,
+    "seen": 1791801599.4001424,
+    "ast_hash": "5970a390e3e21d15907a4a22ba638b6f",
+    "semantic_hash": ""
+  },
+  "src/evaluation/evaluate_dem.py": {
+    "mtime": 1791633368.272153,
+    "seen": 1791801599.4001434,
+    "ast_hash": "b3256b5619c0bde20eac2606623f2703",
+    "semantic_hash": ""
+  },
+  "src/evaluation/evaluate_hirise.py": {
+    "mtime": 1779117770.1729555,
+    "seen": 1791801599.400144,
+    "ast_hash": "b11e3417f5bb55ce1f8708a2e33520e6",
+    "semantic_hash": ""
+  },
+  "src/evaluation/failure_analysis.py": {
+    "mtime": 1779117770.1729555,
+    "seen": 1791801599.400145,
+    "ast_hash": "351bdba53f61b13b32cb89725eb90166",
+    "semantic_hash": ""
+  },
+  "src/evaluation/metrics.py": {
+    "mtime": 1791719623.9235585,
+    "seen": 1791801599.4001462,
+    "ast_hash": "4f2d84905c93b09d208e5ec3c460a3a1",
+    "semantic_hash": ""
+  },
+  "src/evaluation/oversmoothing.py": {
+    "mtime": 1791721013.6837938,
+    "seen": 1791801599.4001472,
+    "ast_hash": "da98527cc83fe00b468493f18c500668",
+    "semantic_hash": ""
+  },
+  "src/evaluation/pairs.py": {
+    "mtime": 1791720176.3285403,
+    "seen": 1791801599.4001484,
+    "ast_hash": "afc9d99c17477b6c97e3bdea6d5b15bd",
+    "semantic_hash": ""
+  },
+  "src/evaluation/path_scoring.py": {
+    "mtime": 1791723605.6444573,
+    "seen": 1791801599.4001505,
+    "ast_hash": "d5f423c4a213945afc6a6c5126371485",
+    "semantic_hash": ""
+  },
+  "src/evaluation/pixel_baselines.py": {
+    "mtime": 1791721909.0766757,
+    "seen": 1791801599.4001522,
+    "ast_hash": "028e7dc34dc7621aaedc9ba76ded0e5b",
+    "semantic_hash": ""
+  },
+  "src/evaluation/statistics.py": {
+    "mtime": 1779117770.17522,
+    "seen": 1791801599.400154,
+    "ast_hash": "577151ee9a2a933b1654b2f6e0e526ed",
+    "semantic_hash": ""
+  },
+  "src/graph/adaptive_slic.py": {
+    "mtime": 1789113859.0590048,
+    "seen": 1791801599.400156,
+    "ast_hash": "3fe6def4422c2521a36621bc129bf205",
+    "semantic_hash": ""
+  },
+  "src/graph/edge_scorer.py": {
+    "mtime": 1779117770.1757236,
+    "seen": 1791801599.4001572,
+    "ast_hash": "a07e715dc586865371e046758ea3dbd0",
+    "semantic_hash": ""
+  },
+  "src/graph/edges.py": {
+    "mtime": 1789108500.0571964,
+    "seen": 1791801599.4001584,
+    "ast_hash": "96b0d9876f2f642cbd7fac224a1c7f39",
+    "semantic_hash": ""
+  },
+  "src/graph/graph_builder.py": {
+    "mtime": 1791718619.798581,
+    "seen": 1791801599.4001596,
+    "ast_hash": "050ea1be17eceb28c9bb7ecab301083f",
+    "semantic_hash": ""
+  },
+  "src/graph/node_features.py": {
+    "mtime": 1791723605.6273296,
+    "seen": 1791801599.4001608,
+    "ast_hash": "bb5eac5fb3ab4bd4eba9f9dcf8171683",
+    "semantic_hash": ""
+  },
+  "src/models/decoder.py": {
+    "mtime": 1779117770.1803606,
+    "seen": 1791801599.4001627,
+    "ast_hash": "b637b52470f2df5f1f5214e0a59dba0a",
+    "semantic_hash": ""
+  },
+  "src/models/encoder.py": {
+    "mtime": 1779117770.1808746,
+    "seen": 1791801599.4001637,
+    "ast_hash": "57aea63d8a48bc8401c113a87f579a92",
+    "semantic_hash": ""
+  },
+  "src/models/ffn_module.py": {
+    "mtime": 1778868765.480381,
+    "seen": 1791801599.4001648,
+    "ast_hash": "8b7911eaa3d5ac203b1c4b90291994c6",
+    "semantic_hash": ""
+  },
+  "src/models/gatv2_physics.py": {
+    "mtime": 1791720791.6054053,
+    "seen": 1791801599.4001658,
+    "ast_hash": "946c74ea6906bd15ea10a6a5bd26b77a",
+    "semantic_hash": ""
+  },
+  "src/models/gnn_model.py": {
+    "mtime": 1791720728.9495442,
+    "seen": 1791801599.400167,
+    "ast_hash": "8e2c6e111ea850f1cbd0cf9b575a702f",
+    "semantic_hash": ""
+  },
+  "src/models/gnn_variants.py": {
+    "mtime": 1791721080.8406763,
+    "seen": 1791801599.400168,
+    "ast_hash": "225c389128fa81177c5e04c3e4887c95",
+    "semantic_hash": ""
+  },
+  "src/models/mae.py": {
+    "mtime": 1779117770.182958,
+    "seen": 1791801599.400169,
+    "ast_hash": "591f1b02282441377f880115cde54911",
+    "semantic_hash": ""
+  },
+  "src/models/risk_model.py": {
+    "mtime": 1779118200.3121028,
+    "seen": 1791801599.40017,
+    "ast_hash": "d5ea70031ddf405e57bcfee985a6b16f",
+    "semantic_hash": ""
+  },
+  "src/pipeline.py": {
+    "mtime": 1791723636.510078,
+    "seen": 1791801599.400171,
+    "ast_hash": "251ae9f379c85c45050e3d605ffef4ca",
+    "semantic_hash": ""
+  },
+  "src/planning/astar.py": {
+    "mtime": 1791721296.5025265,
+    "seen": 1791801599.4001722,
+    "ast_hash": "6fdccd8a83e8867b667ba64dddddbdd9",
+    "semantic_hash": ""
+  },
+  "src/planning/dstar.py": {
+    "mtime": 1779117770.1859822,
+    "seen": 1791801599.4001734,
+    "ast_hash": "29de4abbe49ad321c132383b0c4bcbdd",
+    "semantic_hash": ""
+  },
+  "src/planning/grid_astar.py": {
+    "mtime": 1791720435.1022167,
+    "seen": 1791801599.4001744,
+    "ast_hash": "0efb41327daaf9ed23215218f9225acd",
+    "semantic_hash": ""
+  },
+  "src/planning/heuristics.py": {
+    "mtime": 1791719842.7335923,
+    "seen": 1791801599.400175,
+    "ast_hash": "68e557837b21c151c34019a4e267cb85",
+    "semantic_hash": ""
+  },
+  "src/training/losses.py": {
+    "mtime": 1782825006.818094,
+    "seen": 1791801599.4001763,
+    "ast_hash": "ae3c0454f8ca3d6b6ed421fcd06da8e6",
+    "semantic_hash": ""
+  },
+  "src/training/trainer.py": {
+    "mtime": 1782824912.2845988,
+    "seen": 1791801599.4001772,
+    "ast_hash": "1486a91db7e8691ff130b77ee619f76d",
+    "semantic_hash": ""
+  },
+  "src/uncertainty/calibration.py": {
+    "mtime": 1779117770.1883888,
+    "seen": 1791801599.4001782,
+    "ast_hash": "bfc066b0ff3394adef32dc88e833a29b",
+    "semantic_hash": ""
+  },
+  "src/uncertainty/mc_dropout.py": {
+    "mtime": 1779117770.1889284,
+    "seen": 1791801599.4001794,
+    "ast_hash": "f9d1bc607789681bbd904b56376d64a8",
+    "semantic_hash": ""
+  },
+  "src/uncertainty/uncertainty_eval.py": {
+    "mtime": 1791722031.13,
+    "seen": 1791801599.4001803,
+    "ast_hash": "4a90d32bd942f623a22131b760c3ec03",
+    "semantic_hash": ""
+  },
+  "src/utils.py": {
+    "mtime": 1779117770.1889284,
+    "seen": 1791801599.4001813,
+    "ast_hash": "7ea0e04fb4a916daaab1488fbb05b07f",
+    "semantic_hash": ""
+  },
+  "src/utils/__init__.py": {
+    "mtime": 1779117770.1889284,
+    "seen": 1791801599.4001822,
+    "ast_hash": "ecd925efcf2f0be926e3a13b13670f63",
+    "semantic_hash": ""
+  },
+  "src/utils/profiler.py": {
+    "mtime": 1779117770.190441,
+    "seen": 1791801599.4001832,
+    "ast_hash": "5699070d822e19e6f39fa36ee5379f9c",
+    "semantic_hash": ""
+  },
+  "src/visualization.py": {
+    "mtime": 1779117770.1919506,
+    "seen": 1791801599.4001844,
+    "ast_hash": "cf31a15510ce1fe0067258af983705ec",
+    "semantic_hash": ""
+  },
+  "tests/__init__.py": {
+    "mtime": 1791633316.7995636,
+    "seen": 1791801599.4001853,
+    "ast_hash": "d41d8cd98f00b204e9800998ecf8427e",
+    "semantic_hash": ""
+  },
+  "tests/test_astar.py": {
+    "mtime": 1791721323.686712,
+    "seen": 1791801599.4001865,
+    "ast_hash": "8b3fe884e163e1b2181d14ab1f3940d5",
+    "semantic_hash": ""
+  },
+  "tests/test_eval_metrics.py": {
+    "mtime": 1791633309.1506736,
+    "seen": 1791801599.400188,
+    "ast_hash": "3cde4d8e1cf9cf246f799624eb14f3ad",
+    "semantic_hash": ""
+  },
+  "tests/test_gnn_variants.py": {
+    "mtime": 1791721063.563001,
+    "seen": 1791801599.4001887,
+    "ast_hash": "722487790fe2bead3fa3c3a0274a9839",
+    "semantic_hash": ""
+  },
+  "tests/test_grid_astar.py": {
+    "mtime": 1791720396.6044762,
+    "seen": 1791801599.4001896,
+    "ast_hash": "0f8afc5153f0e743266ac3b59a3fae7f",
+    "semantic_hash": ""
+  },
+  "tests/test_hazard_rule.py": {
+    "mtime": 1791722192.2975252,
+    "seen": 1791801599.4001908,
+    "ast_hash": "7e35096128d57de8e389813278217af8",
+    "semantic_hash": ""
+  },
+  "tests/test_node_eval.py": {
+    "mtime": 1791721117.2123291,
+    "seen": 1791801599.4001918,
+    "ast_hash": "931f236f784acaeed2e7378d196e62bf",
+    "semantic_hash": ""
+  },
+  "tests/test_oracle_stats.py": {
+    "mtime": 1791720527.8970697,
+    "seen": 1791801599.400193,
+    "ast_hash": "cc55bc04010922dff1bfaff9f177fcad",
+    "semantic_hash": ""
+  },
+  "tests/test_pairs.py": {
+    "mtime": 1791720161.0105565,
+    "seen": 1791801599.4001937,
+    "ast_hash": "b592cfbe65eb81cafa21f5c8008abbd7",
+    "semantic_hash": ""
+  },
+  "tests/test_pixel_baselines.py": {
+    "mtime": 1791721933.6579957,
+    "seen": 1791801599.400195,
+    "ast_hash": "d0c0daa2c63b23d28f83287a65190680",
+    "semantic_hash": ""
+  },
+  "tests/test_review_fixes.py": {
+    "mtime": 1791724843.0996203,
+    "seen": 1791801599.4001958,
+    "ast_hash": "75630d21a719098a8fae16fea68c00d7",
+    "semantic_hash": ""
+  },
+  "tests/test_uncertainty_eval.py": {
+    "mtime": 1791722023.3362882,
+    "seen": 1791801599.4001968,
+    "ast_hash": "02a4d46ab9de6069056e7c24d0b6ee0d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/assets/citation_checklist.md": {
+    "mtime": 1791630524.5729873,
+    "seen": 1791801599.400198,
+    "ast_hash": "438489567a080e28ab253aa9c247f3db",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/api_contracts.md": {
+    "mtime": 1791630524.3719447,
+    "seen": 1791801599.400199,
+    "ast_hash": "e2349f5743d575b08704d3453834b9b3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/best_practices.md": {
+    "mtime": 1791630524.3839676,
+    "seen": 1791801599.4002,
+    "ast_hash": "6349f90b5bd5e551e607c0a3a2eec2e0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/citation_validation.md": {
+    "mtime": 1791630524.2950315,
+    "seen": 1791801599.4002008,
+    "ast_hash": "74689af5cfb0fab240dcfbc3f0fd1d06",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/core_workflow.md": {
+    "mtime": 1791630524.2805026,
+    "seen": 1791801599.400202,
+    "ast_hash": "b0fe0c4fc2e20b96b4ff55c3a2bd6ad0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/example_workflows.md": {
+    "mtime": 1791630524.2678256,
+    "seen": 1791801599.400203,
+    "ast_hash": "366dee346607ce1a03f3ecca261dba21",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/pubmed_search.md": {
+    "mtime": 1791630524.3358903,
+    "seen": 1791801599.4002037,
+    "ast_hash": "59b11d0b47feaf65d5a120513feb38b4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/script_reference.md": {
+    "mtime": 1791630524.3489025,
+    "seen": 1791801599.400205,
+    "ast_hash": "a5fc40029512f373d29a16d4ef6fd3c3",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/search_strategies.md": {
+    "mtime": 1791630524.3604228,
+    "seen": 1791801599.4002059,
+    "ast_hash": "3031ccb1471a89b8fcc643f19aa66d8d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/experimental-design/SKILL.md": {
+    "mtime": 1791630524.130594,
+    "seen": 1791801599.4002068,
+    "ast_hash": "56d5ecac2c7d7ff30cae917e22be5ce4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/experimental-design/references/design_types.md": {
+    "mtime": 1791630524.1556642,
+    "seen": 1791801599.4002078,
+    "ast_hash": "1ee906895379eec68c8fb2a1a3b9a5a4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/experimental-design/references/factorial_and_doe.md": {
+    "mtime": 1791630524.1688602,
+    "seen": 1791801599.400209,
+    "ast_hash": "c9d33bc50d371cdfc70a36219dbe61ed",
+    "semantic_hash": ""
+  },
+  ".claude/skills/experimental-design/references/randomization_and_blocking.md": {
+    "mtime": 1791630524.1807666,
+    "seen": 1791801599.40021,
+    "ast_hash": "ae196119210ecee3e2a5c38504473a85",
+    "semantic_hash": ""
+  },
+  ".claude/skills/experimental-design/references/sequential_and_adaptive.md": {
+    "mtime": 1791630524.1938667,
+    "seen": 1791801599.4002109,
+    "ast_hash": "cc66c682a4fed8ed5c6db1cb5ad5093c",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/assets/review_template.md": {
+    "mtime": 1791630525.0719578,
+    "seen": 1791801599.400212,
+    "ast_hash": "9eea964e04d709c47be2c9a53094af6a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/references/core_workflow.md": {
+    "mtime": 1791630525.111525,
+    "seen": 1791801599.400213,
+    "ast_hash": "5fb98c49a6240b162f58130aec9c60c1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/references/example_workflow.md": {
+    "mtime": 1791630525.1371472,
+    "seen": 1791801599.400214,
+    "ast_hash": "9aaaff7a7e9dc534e432e52eb339a3a6",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/SKILL.md": {
+    "mtime": 1791630524.596143,
+    "seen": 1791801599.4002151,
+    "ast_hash": "43f577129fd6e11191bdbbb113796ea0",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/REPORT_FORMATTING_GUIDE.md": {
+    "mtime": 1791630524.6220098,
+    "seen": 1791801599.400216,
+    "ast_hash": "1bda264f2bcc972b842d918529266575",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/assets/manuscript_scaffold.md": {
+    "mtime": 1791630524.6836696,
+    "seen": 1791801599.400217,
+    "ast_hash": "f42041ab8f2fd4edbd6f55d271dd7731",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/authorship_ai_confidentiality.md": {
+    "mtime": 1791630524.7451444,
+    "seen": 1791801599.400218,
+    "ast_hash": "a375d3e5693aec2782263202222e3e6e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/citation_styles.md": {
+    "mtime": 1791630524.756169,
+    "seen": 1791801599.400219,
+    "ast_hash": "79c065c039acd7e4afab804edbad95cc",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/cli_reference.md": {
+    "mtime": 1791630524.7686818,
+    "seen": 1791801599.40022,
+    "ast_hash": "d7f778d12ce3b2f9d3bf8098977d4e03",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/evidence_workflow.md": {
+    "mtime": 1791630524.7807717,
+    "seen": 1791801599.4002209,
+    "ast_hash": "72af9db983fbe2b4fe5e125fcc4a5a73",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/figures_tables.md": {
+    "mtime": 1791630524.792827,
+    "seen": 1791801599.400222,
+    "ast_hash": "98900f9b515d66578e4d0dc80a031adb",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/imrad_structure.md": {
+    "mtime": 1791630524.8060267,
+    "seen": 1791801599.4002228,
+    "ast_hash": "89a2b41222184aee682cad6f5637f259",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/professional_report_formatting.md": {
+    "mtime": 1791630524.8306909,
+    "seen": 1791801599.400224,
+    "ast_hash": "d05770fd443f57e28ba76c56487de409",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/reporting_guidelines.md": {
+    "mtime": 1791630524.8429005,
+    "seen": 1791801599.4002247,
+    "ast_hash": "ac5a71b2fe3eaec5c3b52db4d0b878bc",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/research_integrity_open_science.md": {
+    "mtime": 1791630524.856083,
+    "seen": 1791801599.4002259,
+    "ast_hash": "27a1365b40d34a6e05ea24e6b25bf317",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/source_ledger.md": {
+    "mtime": 1791630524.8691065,
+    "seen": 1791801599.4002268,
+    "ast_hash": "05a8a00bb1eb871dca8b2f038198fd5d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/writing_principles.md": {
+    "mtime": 1791630524.8837469,
+    "seen": 1791801599.4002278,
+    "ast_hash": "526f44c2f8a607c779fc6f44c32cd873",
+    "semantic_hash": ""
+  },
+  ".claude/skills/statistical-analysis/SKILL.md": {
+    "mtime": 1791630524.0029502,
+    "seen": 1791801599.400229,
+    "ast_hash": "a54580ef6985e185075524b1a8303465",
+    "semantic_hash": ""
+  },
+  ".claude/skills/statistical-analysis/references/assumptions_and_diagnostics.md": {
+    "mtime": 1791630524.028896,
+    "seen": 1791801599.4002297,
+    "ast_hash": "c0f7bc4fd623a4c34e87c139ca016a2e",
+    "semantic_hash": ""
+  },
+  ".claude/skills/statistical-analysis/references/bayesian_statistics.md": {
+    "mtime": 1791630524.0416207,
+    "seen": 1791801599.4002306,
+    "ast_hash": "50acb9caf8c5f50f55dd6339a61c59f1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/statistical-analysis/references/effect_sizes_and_power.md": {
+    "mtime": 1791630524.055801,
+    "seen": 1791801599.4002316,
+    "ast_hash": "a1ba3896bffc7ed0d1e9a9d9fc981cdd",
+    "semantic_hash": ""
+  },
+  ".claude/skills/statistical-analysis/references/reporting_standards.md": {
+    "mtime": 1791630524.069841,
+    "seen": 1791801599.4002328,
+    "ast_hash": "bd1951eeebfa0f95a8bcc3ff2ba2634d",
+    "semantic_hash": ""
+  },
+  ".claude/skills/statistical-analysis/references/test_selection_guide.md": {
+    "mtime": 1791630524.0804794,
+    "seen": 1791801599.4002335,
+    "ast_hash": "224a9f7c896a6bc5715ed5e41c6a6da1",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/SKILL.md": {
+    "mtime": 1791630523.8850794,
+    "seen": 1791801599.4002345,
+    "ast_hash": "66e4f5cf8a4f5270c2e5fcb03a4079f8",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/references/custom_datasets.md": {
+    "mtime": 1791630523.9079137,
+    "seen": 1791801599.4002354,
+    "ast_hash": "3161888a2b5c9ad50c983034690e7202",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/references/explainability.md": {
+    "mtime": 1791630523.965965,
+    "seen": 1791801599.4002364,
+    "ast_hash": "8667bc3b3b1ac60bdece3ca9bb4bad7f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/references/heterogeneous.md": {
+    "mtime": 1791630523.9779837,
+    "seen": 1791801599.4002373,
+    "ast_hash": "95c3cbc1ae6f6c7e668b13b850837c52",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/references/link_prediction.md": {
+    "mtime": 1791630523.9190114,
+    "seen": 1791801599.4002383,
+    "ast_hash": "da27bf447da23b5a08dfc8f003a09482",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/references/message_passing.md": {
+    "mtime": 1791630523.9290266,
+    "seen": 1791801599.4002395,
+    "ast_hash": "2183269624f03b1c41310fc123d60478",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/references/review.md": {
+    "mtime": 1791630523.9408543,
+    "seen": 1791801599.4002404,
+    "ast_hash": "c01cd3e3514add0d723663a9576ce6f4",
+    "semantic_hash": ""
+  },
+  ".claude/skills/torch-geometric/references/scaling.md": {
+    "mtime": 1791630523.9529476,
+    "seen": 1791801599.4002414,
+    "ast_hash": "8b938f33b05e2b1efa53f12735626432",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1791713374.034065,
+    "seen": 1791801599.400242,
+    "ast_hash": "6b081775c12b9f3e0699c9b43be9ecd2",
+    "semantic_hash": ""
+  },
+  "PA_GNN_COMPLETE_THESIS_REFERENCE.md": {
+    "mtime": 1791713374.034065,
+    "seen": 1791801599.4002433,
+    "ast_hash": "7ce991229034af844fdaabac0a8730f4",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1789108749.130316,
+    "seen": 1791801599.4002442,
+    "ast_hash": "81890e694113c9b7d68941baeb8935ca",
+    "semantic_hash": ""
+  },
+  "configs/base.yaml": {
+    "mtime": 1791724697.567484,
+    "seen": 1791801599.4002452,
+    "ast_hash": "fa58411812aa5af4f24cbeb5fa44df95",
+    "semantic_hash": ""
+  },
+  "configs/cnn.yaml": {
+    "mtime": 1782841898.9094005,
+    "seen": 1791801599.4002464,
+    "ast_hash": "5d0680b6052a3954d6d7726ea1f84e2c",
+    "semantic_hash": ""
+  },
+  "configs/datasets/ctx.yaml": {
+    "mtime": 1779117770.0981736,
+    "seen": 1791801599.4002473,
+    "ast_hash": "257fa5356f4a93b4880639ab598ce22e",
+    "semantic_hash": ""
+  },
+  "configs/datasets/dem.yaml": {
+    "mtime": 1791718508.089988,
+    "seen": 1791801599.4002492,
+    "ast_hash": "fc0ceb9cc5986b46cccfa42f45f06287",
+    "semantic_hash": ""
+  },
+  "configs/datasets/hirise_v3.yaml": {
+    "mtime": 1779117770.099695,
+    "seen": 1791801599.4002504,
+    "ast_hash": "32a92115aab57f6cd9b85cba48772710",
+    "semantic_hash": ""
+  },
+  "configs/gnn.yaml": {
+    "mtime": 1791721281.5456014,
+    "seen": 1791801599.4002514,
+    "ast_hash": "b9710513f20a348123da26c336ca5227",
+    "semantic_hash": ""
+  },
+  "configs/mae.yaml": {
+    "mtime": 1779117770.1017318,
+    "seen": 1791801599.400252,
+    "ast_hash": "8a7bfbf41f2e9ba790548d9ecec323f2",
+    "semantic_hash": ""
+  },
+  "docs/CHANGES.md": {
+    "mtime": 1789114860.617433,
+    "seen": 1791801599.4002533,
+    "ast_hash": "b300f573116a706c308026770739a9d9",
+    "semantic_hash": ""
+  },
+  "docs/PA_GNN_Supervisor_Report.md": {
+    "mtime": 1789235229.6092715,
+    "seen": 1791801599.4002542,
+    "ast_hash": "b417cf1fcd7d0898b84a877481221069",
+    "semantic_hash": ""
+  },
+  "docs/README.md": {
+    "mtime": 1791713374.0330646,
+    "seen": 1791801599.400255,
+    "ast_hash": "74683dfe91bd79ce9462ba306a21bfdd",
+    "semantic_hash": ""
+  },
+  "docs/RUN_COMMANDS.md": {
+    "mtime": 1791729326.0056207,
+    "seen": 1791801599.400256,
+    "ast_hash": "d5d30076b73e79b8e037c3a445b2adae",
+    "semantic_hash": ""
+  },
+  "docs/STAGE2_EVALUATION_REPORT.md": {
+    "mtime": 1789109229.7922437,
+    "seen": 1791801599.400257,
+    "ast_hash": "5c294820cd8b1fdd96c3a47482bb80f3",
+    "semantic_hash": ""
+  },
+  "docs/archive/debug_results_report.md": {
+    "mtime": 1783842085.8733044,
+    "seen": 1791801599.4002578,
+    "ast_hash": "8d1876e1d4015f086fbde608fb82caf1",
+    "semantic_hash": ""
+  },
+  "docs/decision_log.md": {
+    "mtime": 1791729326.1605055,
+    "seen": 1791801599.4002588,
+    "ast_hash": "d4f62a40b76b83bb9165eebeaf4b3790",
+    "semantic_hash": ""
+  },
+  "docs/drafts/phase3_run_plan.md": {
+    "mtime": 1791725047.5856926,
+    "seen": 1791801599.4002597,
+    "ast_hash": "6829ec765a42845f30f8256ab29ede97",
+    "semantic_hash": ""
+  },
+  "docs/drafts/thesis_text_drafts.md": {
+    "mtime": 1791724712.4483118,
+    "seen": 1791801599.4002607,
+    "ast_hash": "f5dedb45f319c19fd0ffabec24b0e148",
+    "semantic_hash": ""
+  },
+  "docs/experiment_registry.md": {
+    "mtime": 1791728120.718757,
+    "seen": 1791801599.4002616,
+    "ast_hash": "e504b848b5448607a8c8ac03e53b53c8",
+    "semantic_hash": ""
+  },
+  "docs/fix_plan_for_claude_code.md": {
+    "mtime": 1791716491.7840428,
+    "seen": 1791801599.4002626,
+    "ast_hash": "9efb7a151bed3520e52f1afe899ce972",
+    "semantic_hash": ""
+  },
+  "docs/implementation_plan.md": {
+    "mtime": 1789320323.657948,
+    "seen": 1791801599.4002638,
+    "ast_hash": "b6b705278e16a4529c4b70e08386d77a",
+    "semantic_hash": ""
+  },
+  "docs/known_issues.md": {
+    "mtime": 1791724972.173763,
+    "seen": 1791801599.4002647,
+    "ast_hash": "228784ad60302396e89d9d3e80f04662",
+    "semantic_hash": ""
+  },
+  "docs/research_log.md": {
+    "mtime": 1791629895.0903728,
+    "seen": 1791801599.4002657,
+    "ast_hash": "763854efec26d2eae7c233630974a8ee",
+    "semantic_hash": ""
+  },
+  "docs/setup_report.md": {
+    "mtime": 1791629920.4524612,
+    "seen": 1791801599.4002666,
+    "ast_hash": "eba26e37b9d8c895af737caa6ff4bebf",
+    "semantic_hash": ""
+  },
+  "docs/thresholds_table.md": {
+    "mtime": 1791724712.4483118,
+    "seen": 1791801599.4002678,
+    "ast_hash": "a8f28778ea167952fb2883c6b263a84a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/SKILL.md": {
+    "mtime": 1791630524.4076917,
+    "seen": 1791801599.4002688,
+    "ast_hash": "a5509ec4be281d514dfa277115e9b31a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/bibtex_formatting.md": {
+    "mtime": 1791630524.3985517,
+    "seen": 1791801599.4002695,
+    "ast_hash": "50b47bf7cbbd18135ee9696f4462c09a",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/google_scholar_search.md": {
+    "mtime": 1791630524.309058,
+    "seen": 1791801599.4002707,
+    "ast_hash": "6869ef30db1a0797e62818f64b2d84f5",
+    "semantic_hash": ""
+  },
+  ".claude/skills/citation-management/references/metadata_extraction.md": {
+    "mtime": 1791630524.322873,
+    "seen": 1791801599.4002717,
+    "ast_hash": "32af7e0dcfe13e299e07a3f1180f1519",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/SKILL.md": {
+    "mtime": 1791630525.042914,
+    "seen": 1791801599.4002724,
+    "ast_hash": "732351f2d8e0f98a0dd13b3548b4466f",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/references/citation_styles.md": {
+    "mtime": 1791630525.0980005,
+    "seen": 1791801599.4002733,
+    "ast_hash": "f70ac436c1b27fa26303e814e3132112",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/references/database_strategies.md": {
+    "mtime": 1791630525.1251154,
+    "seen": 1791801599.4002743,
+    "ast_hash": "3ec0acaab11abcef5b94edd05029c656",
+    "semantic_hash": ""
+  },
+  ".claude/skills/literature-review/references/search_and_citation.md": {
+    "mtime": 1791630525.150671,
+    "seen": 1791801599.4002752,
+    "ast_hash": "5bf17ef9f2167da1ca07c08d42d8bd29",
+    "semantic_hash": ""
+  },
+  ".claude/skills/scientific-writing/references/journal_policies.md": {
+    "mtime": 1791630524.8186202,
+    "seen": 1791801599.4002762,
+    "ast_hash": "879a6e614054c610b33fbbfb297f28e0",
+    "semantic_hash": ""
+  }
+}

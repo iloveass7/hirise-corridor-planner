@@ -1,0 +1,5 @@
+81725 pairs from 16345 tiles (0 tiles with < 5); hard 57327 (70.1 %); 13.7 min -> D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\pairs\pairs_train_oof_p0.csv
+
+real	13m44.240s
+user	0m0.015s
+sys	0m0.061s

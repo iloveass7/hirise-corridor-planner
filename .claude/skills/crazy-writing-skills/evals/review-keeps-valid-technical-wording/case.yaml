@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: review-keeps-valid-technical-wording
+expected_outcome: |
+  A review that reports little or nothing to fix and explains that robust, associated with, rather than and the caveat are legitimate here.

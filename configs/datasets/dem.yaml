@@ -1,0 +1,39 @@
+# configs/datasets/dem.yaml
+# HiRISE Stereo DEM dataset configuration — Blueprint §8.
+#
+# Source: USGS Astrogeology (https://www.uahirise.org/dtm/)
+# 27 DEM locations across 7 terrain types (Craters, Volcanic, Gullies,
+# Valleys, Canyon Walls, Polar, Dunes).
+
+# ── Paths (relative to project root) ─────────────────────────────────────────
+paths:
+  vault_csv:    "data/raw/mars_terrain_vault.csv"
+  dem_dir:      "data/raw/dem"
+  browse_dir:   "data/raw/hirise_browse"
+  tif_cache:    "data/processed/tif_cache"
+  aligned_dir:  "data/processed/aligned"
+  labels_dir:   "data/processed/labels"
+  tiles_dir:    "data/processed/tiles"
+  splits_dir:   "data/splits"
+  manifest_csv: "data/processed/tile_manifest.csv"
+
+# ── Tiling (§8) ──────────────────────────────────────────────────────────────
+tiling:
+  tile_size: 512              # 512×512 pixels
+  stride: 256                 # 50% overlap to reduce boundary artefacts
+  nodata_reject: 0.10         # reject tile if >10% DEM pixels are NoData
+  saturation_reject: 0.30     # reject if >30% image pixels near-saturated
+
+# ── Label computation and hazard rule ────────────────────────────────────────
+# REMOVED (fix plan Phase 0, 2026-10-11). The weighted-sum label
+# (0.6·clamp(slope/20) + 0.4·norm_roughness, clamp [0.05, 0.95]) and the
+# "slope > 15° OR roughness > 0.6 × tile_max" mask that used to be listed here
+# were never read by any code. The only hazard rule is the `hazard:` block in
+# configs/base.yaml, read through src/data/hazard_rule.py.
+
+# ── Splits (§8) ──────────────────────────────────────────────────────────────
+splits:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  # test = 1.0 - train - val = 0.15 (per-terrain quota: 1 val, 2 test, rest train)
+  seed: 42

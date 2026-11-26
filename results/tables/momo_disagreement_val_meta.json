@@ -1,0 +1,45 @@
+{
+  "args": {
+    "val_manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "cnn_set": "recipe2",
+    "momo_ckpt": "checkpoints/momo_vitb16_s42_best.pt",
+    "px_per_tile": 2048,
+    "seed": 0,
+    "n_bins": 10,
+    "device": "auto",
+    "max_tiles_per_location": null,
+    "out_prefix": "results/tables/momo_disagreement_val"
+  },
+  "cnn_ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+  "ckpt_identity": {
+    "cnn": {
+      "path": "checkpoints/cnn_recipe2_s42_best.pt",
+      "sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+      "epoch": 23,
+      "best_metric": 0.34567999811946465,
+      "monitor": "val_pr_auc_loc_mean"
+    },
+    "momo": {
+      "path": "checkpoints/momo_vitb16_s42_best.pt",
+      "sha256": "38924dc6cb2feb2d916d487f2ffc42339e7014895f0b26e744dfaea2dcbe0e52",
+      "epoch": 30,
+      "best_metric": 0.3199589605661876,
+      "monitor": "val_pr_auc_loc_mean"
+    }
+  },
+  "ckpt_sha256_rechecked_at_end": true,
+  "n_tiles": 3820,
+  "n_px_sampled": 7823360,
+  "n_dropped_nonfinite": 0,
+  "threshold": 0.5,
+  "threshold_note": "0.5 error threshold: a fixed, arbitrary choice (not tuned)",
+  "u_definition": "u = 1 - |2 p_cnn - 1|",
+  "n_u_bins": 10,
+  "smoke": false,
+  "device": "cuda",
+  "torch": "2.5.1+cu121",
+  "python": "3.12.13",
+  "runtime_s": 275.5,
+  "code": "uncommitted working tree",
+  "note": "reported, not deciding (D045 Amendment 2); u baseline per Amendment 3 item 3"
+}

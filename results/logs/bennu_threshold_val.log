@@ -1,0 +1,74 @@
+21:52:27 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+500/3820 tiles | 0.6 min
+1000/3820 tiles | 1.1 min
+1500/3820 tiles | 1.6 min
+2000/3820 tiles | 2.1 min
+2500/3820 tiles | 2.6 min
+3000/3820 tiles | 3.1 min
+3500/3820 tiles | 3.5 min
+{
+  "summary": [
+    {
+      "aggregate": "pooled",
+      "ts": 751458519,
+      "fs": 63103079,
+      "tu": 90307724,
+      "fu": 94224953,
+      "precision_safe": 0.9225312374718652,
+      "sensitivity_safe": 0.88858130007299,
+      "accuracy": 0.8425293428890882,
+      "miou": 0.5957804342513273,
+      "precision_hazard": 0.48938608309464887,
+      "recall_hazard": 0.5886660015722621,
+      "pred_hazard_share": 0.18469996437523375,
+      "prevalence": 0.15354987696231168,
+      "n_px": 999094275
+    },
+    {
+      "aggregate": "mean_over_locations",
+      "ts": "",
+      "fs": "",
+      "tu": "",
+      "fu": "",
+      "precision_safe": 0.9206011928107218,
+      "sensitivity_safe": 0.8935867351705371,
+      "accuracy": 0.8668407935952863,
+      "miou": 0.5222784368769756,
+      "precision_hazard": 0.3163786542874499,
+      "recall_hazard": 0.3115393246777086,
+      "pred_hazard_share": 0.1475537327185541,
+      "prevalence": 0.12409990936236659,
+      "n_px": 142727753.57142857
+    },
+    {
+      "aggregate": "pooled_without_Canyon Walls_059382",
+      "ts": 678521195,
+      "fs": 37716221,
+      "tu": 58942185,
+      "fu": 50425753,
+      "precision_safe": 0.9473411746475976,
+      "sensitivity_safe": 0.930823836853488,
+      "accuracy": 0.8932395804206473,
+      "miou": 0.6428847508641955,
+      "precision_hazard": 0.5389347744674495,
+      "recall_hazard": 0.6097988518453326,
+      "pred_hazard_share": 0.13246999607030166,
+      "prevalence": 0.11707579842075491,
+      "n_px": 825605354
+    }
+  ],
+  "meta": {
+    "rule": "D030",
+    "threshold": 0.5,
+    "positive_class": "safe",
+    "ckpt": "checkpoints/cnn_v3clean_s42_best.pt",
+    "manifest": "data/processed/tile_manifest_physical_v3_val.csv",
+    "partial": false,
+    "n_tiles": 3820,
+    "n_locations": 7,
+    "d014_auroc_max_abs_diff": 0.0,
+    "minutes": 3.9932862281799317,
+    "torch": "2.5.1+cu121",
+    "device": "cuda"
+  }
+}

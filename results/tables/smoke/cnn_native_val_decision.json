@@ -1,0 +1,37 @@
+{
+  "verdict": "keep_old_cnn",
+  "mean_location_auroc_old": 0.7919229382386772,
+  "mean_location_auroc_new": 0.5965804381161336,
+  "delta_mean_location_auroc": -0.19534250012254362,
+  "tie_margin": 0.0,
+  "rule": "accept iff mean_new - mean_old > 0, i.e. strictly higher (D043 / D045)",
+  "decision_id": "D014 (to be written from this file)",
+  "new_ckpt": "results/logs/crashed/cnn_native_cpusmoke/attempt2/checkpoints/cnn_native_cpusmoke_best.pt",
+  "new_ckpt_epoch": 1,
+  "old_ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+  "secondary_not_deciding": {
+    "without_canyon_walls_d_mean_location_auroc": -0.21262341017643793,
+    "pooled_d_auroc": -0.3500625625829046,
+    "pooled_d_prauc": -0.4398289753370111,
+    "wilcoxon_p_location_auroc": 0.015625,
+    "n_locations_auroc_higher": 0,
+    "polar": {
+      "old": {
+        "auroc": 0.7573188997821351,
+        "prauc": 0.16391228406029676,
+        "prevalence": 0.00390625
+      },
+      "new": {
+        "auroc": 0.7127893518518518,
+        "prauc": 0.05571428454345566,
+        "prevalence": 0.00390625
+      }
+    },
+    "new_beats_head_refit_at": [
+      "Polar_057851"
+    ]
+  },
+  "selection_caveat": "both CNNs selected their epoch on val PR-AUC and are compared on val (D013 f)",
+  "smoke": true,
+  "note": "smoke run \u2014 verdict NOT valid"
+}

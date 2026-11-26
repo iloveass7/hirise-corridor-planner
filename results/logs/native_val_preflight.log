@@ -1,0 +1,3 @@
+----- [2026-11-21 21:52:26] busy check: conda run --no-capture-output -n research python scripts/fp_busy_check.py
+{"busy": false, "reasons": [], "cpu_percent_1s": 11.4, "nvidia_smi_error": null, "time": "2026-11-21T21:52:31"}
+----- [2026-11-21 21:52:31] busy check: exit 0

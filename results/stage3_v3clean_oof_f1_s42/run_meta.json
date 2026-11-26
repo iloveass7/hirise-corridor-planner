@@ -1,0 +1,158 @@
+{
+  "run_name": "cnn_v3clean_oof_f1_s42",
+  "target": "v3",
+  "seed": 42,
+  "init_mode": "mae",
+  "exclude_locations": [
+    "Volcanic_006712",
+    "Canyon Walls_067718",
+    "Canyon Walls_036307",
+    "Craters_003156",
+    "Dunes_003101",
+    "Gullies_048983",
+    "Polar_005721",
+    "Valleys_009280",
+    "Volcanic_035811"
+  ],
+  "manifest_train": "data\\processed\\tile_manifest_physical_v3_train.csv",
+  "manifest_val": "data\\processed\\tile_manifest_physical_v3_val.csv",
+  "max_train_tiles": null,
+  "max_val_tiles": null,
+  "max_epochs": null,
+  "resume": false,
+  "argv": [
+    "scripts/train_cnn.py",
+    "--init",
+    "mae",
+    "--target",
+    "v3",
+    "--manifest_train",
+    "data/processed/tile_manifest_physical_v3_train.csv",
+    "--manifest_val",
+    "data/processed/tile_manifest_physical_v3_val.csv",
+    "--exclude_locations",
+    "Volcanic_006712,Canyon Walls_067718,Canyon Walls_036307,Craters_003156,Dunes_003101,Gullies_048983,Polar_005721,Valleys_009280,Volcanic_035811",
+    "--seed",
+    "42",
+    "--run_name",
+    "cnn_v3clean_oof_f1_s42"
+  ],
+  "config": {
+    "model": {
+      "pretrained_imagenet": false,
+      "mae_checkpoint": "checkpoints/mae_best.pt"
+    },
+    "training": {
+      "optimizer": "AdamW",
+      "lr": 0.0001,
+      "weight_decay": 0.0001,
+      "lr_schedule": "cosine",
+      "batch_size": 8,
+      "max_epochs": 60,
+      "grad_clip": 1.0,
+      "use_amp": true
+    },
+    "early_stopping": {
+      "patience": 15,
+      "monitor": "val_pr_auc",
+      "mode": "max"
+    },
+    "loss": {
+      "type": "focal_tv",
+      "hazard_threshold": 0.7,
+      "focal_alpha": 0.75,
+      "focal_gamma": 2.0,
+      "tv_coeff": 0.01
+    },
+    "dataloader": {
+      "num_workers": 2,
+      "pin_memory": true
+    },
+    "checkpoints": {
+      "save_dir": "checkpoints",
+      "best_name": "cnn_best.pt",
+      "periodic_every": 1,
+      "periodic_name": "cnn_epoch_{epoch:04d}.pt"
+    },
+    "logging": {
+      "results_dir": "results/stage3",
+      "loss_curve_name": "cnn_loss_curve.png",
+      "prediction_samples": 5,
+      "log_csv": "data/processed/cnn_train_log.csv"
+    },
+    "ablation": {
+      "init_modes": [
+        "mae"
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "cudnn": 90100,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false,
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Ti",
+    "conda_env": "research",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "data": {
+    "target": "v3",
+    "manifest_train": "data\\processed\\tile_manifest_physical_v3_train.csv",
+    "manifest_val": "data\\processed\\tile_manifest_physical_v3_val.csv",
+    "train_tiles_before_exclusion": 19075,
+    "excluded_tiles": {
+      "Canyon Walls_036307": 377,
+      "Canyon Walls_067718": 771,
+      "Craters_003156": 867,
+      "Dunes_003101": 219,
+      "Gullies_048983": 615,
+      "Polar_005721": 776,
+      "Valleys_009280": 1065,
+      "Volcanic_006712": 1582,
+      "Volcanic_035811": 402
+    },
+    "train_tiles": 12401,
+    "train_locations": 20,
+    "val_tiles": 3820,
+    "val_locations": 7,
+    "train_per_location": {
+      "Canyon Walls_082989": 100,
+      "Canyon Walls_088616": 170,
+      "Craters_003125": 812,
+      "Craters_033968": 810,
+      "Craters_076968": 237,
+      "Dunes_017417": 914,
+      "Dunes_027216": 262,
+      "Dunes_039932": 362,
+      "Gullies_012241": 855,
+      "Gullies_014081": 424,
+      "Gullies_022986": 159,
+      "Polar_009980": 1342,
+      "Polar_010109": 195,
+      "Polar_048808": 536,
+      "Valleys_003495": 1784,
+      "Valleys_033682": 253,
+      "Valleys_042725": 296,
+      "Volcanic_002671": 1791,
+      "Volcanic_024877": 336,
+      "Volcanic_046252": 763
+    },
+    "val_per_location": {
+      "Canyon Walls_059382": 663,
+      "Craters_017719": 839,
+      "Dunes_022534": 518,
+      "Gullies_012459": 557,
+      "Polar_057851": 291,
+      "Valleys_042016": 617,
+      "Volcanic_046700": 335
+    },
+    "train_prevalence_manifest": 0.15026562124475204,
+    "val_prevalence_manifest": 0.15354902934801523,
+    "val_prevalence_measured": 0.15354987696231168
+  },
+  "code_state": "uncommitted working tree (see git status)",
+  "started": "2026-10-15 00:37:05"
+}

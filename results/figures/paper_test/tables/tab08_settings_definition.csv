@@ -1,0 +1,5 @@
+setting,description,cost_family,cost_knob,budget_scale,allocation,cnn_set,cnn_ckpt_sha256
+dist,dist (risk ×0.5),scale,0.5,0.5,adaptive,recipe2,f1c732b240cb
+base,base,base,1.0,0.5,adaptive,recipe2,f1c732b240cb
+safe,safe (risk ×4),scale,4.0,0.5,adaptive,recipe2,f1c732b240cb
+unc,unc (MC mean + 1·σ),ucb_mc,1.0,0.5,adaptive,recipe2,f1c732b240cb

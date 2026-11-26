@@ -1,0 +1,9 @@
+comparison,row,col,n_pairs,fraction
+sp_k1 vs px,sp_k1 safe,px safe,62269,0.31962324196694386
+sp_k1 vs px,sp_k1 safe,px crosses hazard,1862,0.009557540293604352
+sp_k1 vs px,sp_k1 crosses hazard,px safe,2183,0.011205215070321323
+sp_k1 vs px,sp_k1 crosses hazard,px crosses hazard,128506,0.6596140026691305
+sp_k1 vs straight,sp_k1 safe,straight safe,44821,0.23006364849604763
+sp_k1 vs straight,sp_k1 safe,straight crosses hazard,19310,0.09911713376450057
+sp_k1 vs straight,sp_k1 crosses hazard,straight safe,8497,0.04361461862231804
+sp_k1 vs straight,sp_k1 crosses hazard,straight crosses hazard,122192,0.6272045991171338

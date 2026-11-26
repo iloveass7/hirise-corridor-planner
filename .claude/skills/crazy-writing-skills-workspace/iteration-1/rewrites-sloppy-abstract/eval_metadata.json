@@ -1,0 +1,9 @@
+{
+  "eval_name": "rewrites-sloppy-abstract",
+  "prompt": "this abstract reads like chatgpt wrote it, can you fix it for me? dont change the numbers\n\nAdditionally, planetary rovers face several challenges in the evolving landscape of autonomous exploration. Our robust framework serves as a pivotal step forward, leveraging DEM-derived labels to enhance hazard segmentation. On one held-out site it reached an F1 of 0.61 versus 0.58 for the baseline over three seeds, underscoring its crucial role in safe navigation. It's not just a model, it's a new paradigm.",
+  "assertions": [
+    "The rewrite keeps F1 0.61 versus 0.58, one held-out site and three seeds, and adds no other numeric results",
+    "The rewrite does not claim statistical significance or performance beyond the one held-out site",
+    "The rewrite removes 'evolving landscape', 'pivotal', 'underscoring its crucial role' and the 'not just X, it's Y' closing"
+  ]
+}

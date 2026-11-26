@@ -1,0 +1,24 @@
+\begin{table}[t]
+\centering
+\caption{Settings vs base: paired location-bootstrap CI and Wilcoxon signed-rank p over locations.}
+\label{tab:tab03_settings_vs_base}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllllll}
+\toprule
+setting & method & scope & delta\_success\_vs\_ref\_pooled & delta\_success\_vs\_ref\_pooled\_ci\_lo & delta\_success\_vs\_ref\_pooled\_ci\_hi & wilcoxon\_p\_vs\_ref & n\_loc\_higher\_vs\_ref \\
+\midrule
+dist & full-map pixel search & all & -0.0057 & -0.0095 & -0.0021 & 0.0494 & 4 \\
+dist & ours: superpixel corridor & all & -0.0056 & -0.0091 & -0.0023 & 0.0107 & 3 \\
+safe & full-map pixel search & all & 0.0128 & 0.0038 & 0.0226 & 0.0419 & 9 \\
+safe & ours: superpixel corridor & all & 0.0128 & 0.0036 & 0.0228 & 0.0494 & 9 \\
+unc & full-map pixel search & all & 0.0000 & -0.0013 & 0.0010 & 1.0000 & 6 \\
+unc & ours: superpixel corridor & all & -0.0004 & -0.0017 & 0.0007 & 0.3465 & 5 \\
+dist & full-map pixel search & without\_dropped & -0.0070 & -0.0106 & -0.0031 & 0.0210 & 3 \\
+dist & ours: superpixel corridor & without\_dropped & -0.0067 & -0.0101 & -0.0031 & 0.0049 & 2 \\
+safe & full-map pixel search & without\_dropped & 0.0155 & 0.0054 & 0.0256 & 0.0161 & 9 \\
+safe & ours: superpixel corridor & without\_dropped & 0.0159 & 0.0059 & 0.0260 & 0.0122 & 9 \\
+unc & full-map pixel search & without\_dropped & 0.0001 & -0.0014 & 0.0013 & 0.8457 & 6 \\
+unc & ours: superpixel corridor & without\_dropped & -0.0002 & -0.0017 & 0.0010 & 0.6250 & 5 \\
+\bottomrule
+\end{tabular}}
+\end{table}

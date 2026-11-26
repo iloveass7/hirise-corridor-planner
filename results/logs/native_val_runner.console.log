@@ -1,0 +1,25 @@
+cnn native val runner  SMOKE=0  decision results/tables/cnn_native_val_decision.json
+GATE: decision file results/tables/cnn_native_val_decision.json  verdict=accept_new_cnn  smoke=false
+GATE: open
+ckpt checkpoints/cnn_native_s42_best.pt sha256 95e16cb0c3f2169b09cda9796d2aaaee8818674a99ee1a9becc49eceef37e2a8
+=== [2026-11-21 21:52:31] START graphs native_ad_s0p5
+check_graphs: counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-21 22:17:33] END   graphs native_ad_s0p5 | 0h25m02s | 1502 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+=== [2026-11-21 22:17:33] START corridor native_ad_s0p5_base
+=== [2026-11-21 23:00:32] END   corridor native_ad_s0p5_base | 0h42m59s | 2579 s | 5 shard(s) run, 0 skipped
+=== [2026-11-21 23:00:32] START timing native_ad_s0p5_base
+=== [2026-11-21 23:52:19] END   timing native_ad_s0p5_base | 0h51m47s | 3107 s | written results/tables/fp_timing_val_native_ad_s0p5_base_timing.json
+=== [2026-11-21 23:52:19] START threshold metrics A
+=== [2026-11-21 23:56:06] END   threshold metrics A | 0h03m47s | 227 s | written results/tables/bennu_threshold_val_A_{per_location,summary}.csv + _meta.json
+=== [2026-11-21 23:56:06] START threshold metrics native
+=== [2026-11-21 23:59:04] END   threshold metrics native | 0h02m58s | 178 s | written results/tables/bennu_threshold_val_native_{per_location,summary}.csv + _meta.json
+=== [2026-11-21 23:59:04] START readout native_vs_A
+=== [2026-11-21 23:59:22] END   readout native_vs_A | 0h00m18s | 18 s | written results/tables/fp_readout_val_native_vs_A_{summary,per_location,cost}.csv + _readout.json
+cnn native val runner done 2026-11-21 23:59:22, total 2h06m57s
+stage | duration | seconds | note
+graphs native_ad_s0p5 | 0h25m02s | 1502 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+corridor native_ad_s0p5_base | 0h42m59s | 2579 s | 5 shard(s) run, 0 skipped
+timing native_ad_s0p5_base | 0h51m47s | 3107 s | written results/tables/fp_timing_val_native_ad_s0p5_base_timing.json
+threshold metrics A | 0h03m47s | 227 s | written results/tables/bennu_threshold_val_A_{per_location,summary}.csv + _meta.json
+threshold metrics native | 0h02m58s | 178 s | written results/tables/bennu_threshold_val_native_{per_location,summary}.csv + _meta.json
+readout native_vs_A | 0h00m18s | 18 s | written results/tables/fp_readout_val_native_vs_A_{summary,per_location,cost}.csv + _readout.json

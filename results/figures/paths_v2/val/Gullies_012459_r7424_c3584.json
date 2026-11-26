@@ -1,0 +1,147 @@
+{
+  "stem": "Gullies_012459_r7424_c3584",
+  "split": "val",
+  "selection_rule": "every 318th sorted file from index 0",
+  "start_rc": [
+    50,
+    50
+  ],
+  "goal_rc": [
+    460,
+    460
+  ],
+  "start_node": 12,
+  "goal_node": 108,
+  "gnn_ckpt": "checkpoints/gnn_noleak_s42.pt",
+  "seed": 42,
+  "with_uncertainty": false,
+  "baseline": {
+    "waypoints": [
+      {
+        "row": 70.0,
+        "col": 70.0,
+        "node": 12,
+        "tier": 1,
+        "risk": 0.2646573781967163
+      },
+      {
+        "row": 117.0,
+        "col": 164.0,
+        "node": 25,
+        "tier": 1,
+        "risk": 0.2793673276901245
+      },
+      {
+        "row": 211.0,
+        "col": 164.0,
+        "node": 47,
+        "tier": 1,
+        "risk": 0.29542276263237
+      },
+      {
+        "row": 305.0,
+        "col": 211.0,
+        "node": 70,
+        "tier": 1,
+        "risk": 0.315449059009552
+      },
+      {
+        "row": 305.0,
+        "col": 258.0,
+        "node": 71,
+        "tier": 1,
+        "risk": 0.31465521454811096
+      },
+      {
+        "row": 352.0,
+        "col": 352.0,
+        "node": 84,
+        "tier": 1,
+        "risk": 0.26514092087745667
+      },
+      {
+        "row": 444.0,
+        "col": 444.0,
+        "node": 108,
+        "tier": 1,
+        "risk": 0.3188033998012543
+      }
+    ],
+    "metrics": {
+      "path_found": 1.0,
+      "hcr": 0.0,
+      "plr": 1.1086701368694492,
+      "hcr_model": 0.0,
+      "tier_hcr_dem_flat": NaN,
+      "tier_hcr_dem_complex": 0.0,
+      "tier_hcr_dem_hazard": NaN,
+      "hcr_n_invalid": 0.0,
+      "n_waypoints": 7.0
+    }
+  },
+  "gnn": {
+    "waypoints": [
+      {
+        "row": 70.0,
+        "col": 70.0,
+        "node": 12,
+        "tier": 1,
+        "risk": 0.00455419160425663
+      },
+      {
+        "row": 117.0,
+        "col": 164.0,
+        "node": 25,
+        "tier": 1,
+        "risk": 0.005026930011808872
+      },
+      {
+        "row": 211.0,
+        "col": 164.0,
+        "node": 47,
+        "tier": 1,
+        "risk": 0.004822791554033756
+      },
+      {
+        "row": 305.0,
+        "col": 211.0,
+        "node": 70,
+        "tier": 1,
+        "risk": 0.005920567084103823
+      },
+      {
+        "row": 305.0,
+        "col": 258.0,
+        "node": 71,
+        "tier": 1,
+        "risk": 0.007483466994017363
+      },
+      {
+        "row": 352.0,
+        "col": 352.0,
+        "node": 84,
+        "tier": 1,
+        "risk": 0.0065696220844984055
+      },
+      {
+        "row": 444.0,
+        "col": 444.0,
+        "node": 108,
+        "tier": 1,
+        "risk": 0.007765491027384996
+      }
+    ],
+    "metrics": {
+      "path_found": 1.0,
+      "hcr": 0.0,
+      "plr": 1.1086701368694492,
+      "hcr_model": 0.0,
+      "tier_hcr_dem_flat": NaN,
+      "tier_hcr_dem_complex": 0.0,
+      "tier_hcr_dem_hazard": NaN,
+      "hcr_n_invalid": 0.0,
+      "n_waypoints": 7.0
+    }
+  },
+  "identical_paths": true
+}

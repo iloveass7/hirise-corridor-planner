@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/JV6TB7UhCtmuefBCY/gwhrTGwzc</id>
+  <title>arXiv Query: search_query=all:landing AND all:hazard AND all:detection AND all:deep AND all:learning AND all:DEM&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-10-30T09:21:49Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:landing+AND+(all:hazard+AND+(all:detection+AND+(all:deep+AND+(all:learning+AND+all:DEM))))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2102.10545v3</id>
+    <title>Bayesian Deep Learning for Segmentation for Autonomous Safe Planetary Landing</title>
+    <updated>2025-08-25T19:09:15Z</updated>
+    <link href="https://arxiv.org/abs/2102.10545v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.10545v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hazard detection is critical for enabling autonomous landing on planetary surfaces. Current state-of-the-art methods leverage traditional computer vision approaches to automate the identification of safe terrain from input digital elevation models (DEMs). However, performance for these methods can degrade for input DEMs with increased sensor noise. In the last decade, deep learning techniques have been developed for various applications. Nevertheless, their applicability to safety-critical space missions has often been limited due to concerns regarding their outputs' reliability. In response to these limitations, this paper proposes an application of the Bayesian deep-learning segmentation method for hazard detection. The developed approach enables reliable, safe landing site detection by: (i) generating simultaneously a safety prediction map and its uncertainty map via Bayesian deep learning and semantic segmentation; and (ii) using the uncertainty map to filter out the uncertain pixels in the prediction map so that the safe site identification is performed only based on the certain pixels (i.e., pixels for which the model is certain about its safety prediction). Experiments are presented with simulated data based on a Mars HiRISE digital terrain model by varying uncertainty threshold and noise levels to demonstrate the performance of the proposed approach.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-21T08:13:49Z</published>
+    <arxiv:comment>18 pages, 9 figures, Accepted by the AIAA Journal of Spacecraft and Rockets, revised from Paper AAS 21-253 presented at the AAS/AIAA Space Flight Mechanics Meeting in 2021</arxiv:comment>
+    <arxiv:primary_category term="cs.RO"/>
+    <arxiv:journal_ref>Journal of Spacecraft and Rockets, Volume 59, Number 6, November 2022</arxiv:journal_ref>
+    <author>
+      <name>Kento Tomita</name>
+    </author>
+    <author>
+      <name>Katherine A. Skinner</name>
+    </author>
+    <author>
+      <name>Koki Ho</name>
+    </author>
+    <arxiv:doi>10.2514/1.A35104</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.2514/1.A35104" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.02448v1</id>
+    <title>Adapting a Foundation Model for Lunar Surface Height Estimation</title>
+    <updated>2026-09-02T11:11:38Z</updated>
+    <link href="https://arxiv.org/abs/2609.02448v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.02448v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Digital elevation models (DEMs) can provide accurate height information, making it invaluable for analyzing the lunar surface. As the European Space Agency (ESA) prepares for future lunar missions that aim to land on the Moon, a precise method for height estimation will be essential for hazardous terrain that could endanger the landing approach. Traditional approaches to generate DEMs from imagery, such as shape from shading (SfS) and stereophotogrammetry (SPG) have been proven highly valuable for this task. However, due to advancements in machine learning, especially computer vision, the focus has shifted towards monocular depth estimation via deep learning. The lunar surface is covered by rocks and craters, and classic hazard detection methods rely solely on 2D image data. Our goal is to address this issue by developing a relative lunar surface height estimator that can provide additional information for hazard localization. In this letter, we present a methodology that builds on the well-known zero-shot relative depth estimation model Depth Anything V2 (DAV2). Other works have been using it as a state-of-the-art comparison for their proposed lunar DEM estimation method, but without adaptations to the target domain. Thus, it may underperform. Therefore, we propose a fine-tuning strategy with publicly available SPG-derived DEM data of the lunar surface. Our results demonstrate a significant improvement in performance compared to the zero-shot model, effectively transforming DAV2 into a reliable relative depth estimator of the lunar surface.</summary>
+    <category term="cs.CV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-02T11:11:38Z</published>
+    <arxiv:primary_category term="cs.CV"/>
+    <author>
+      <name>Patrick Bauer</name>
+    </author>
+    <author>
+      <name>Marius Schwinning</name>
+    </author>
+    <author>
+      <name>Melanie Siegel</name>
+    </author>
+    <author>
+      <name>Andreas Weinmann</name>
+    </author>
+    <author>
+      <name>Hichem Snoussi</name>
+    </author>
+  </entry>
+</feed>

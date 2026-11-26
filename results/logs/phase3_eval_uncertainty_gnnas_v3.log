@@ -1,0 +1,14 @@
+03:09:36 [INFO] evaluate_dem_v2 — GNN gnnas_v3_s42.pt: epoch=23 val_AUC=0.918310096394314 graph_dir=data/processed/graphs_physical_v3
+03:09:36 [INFO] evaluate_dem_v2 — GNN gnnas_v3_s123.pt: epoch=86 val_AUC=0.9214268872926842 graph_dir=data/processed/graphs_physical_v3
+03:09:36 [INFO] evaluate_dem_v2 — GNN gnnas_v3_s7.pt: epoch=62 val_AUC=0.9203626669384842 graph_dir=data/processed/graphs_physical_v3
+03:09:36 [INFO] evaluate_dem_v2 — GNN gnnas_v3_s42.pt: epoch=23 val_AUC=0.918310096394314 graph_dir=data/processed/graphs_physical_v3
+{'score': 'baseline', 'calibration': 'raw', 'auroc': 0.9208, 'ece_equal_count': 0.2325, 'brier': 0.1536, 'T_full': 0.3776, 'n_nodes': 735447}
+{'score': 'baseline', 'calibration': 'temp_loo', 'auroc': 0.9171, 'ece_equal_count': 0.1576, 'brier': 0.133, 'T_full': 0.3776, 'n_nodes': 735447}
+{'score': 'baseline', 'calibration': 'temp_full_in_sample', 'auroc': 0.9208, 'ece_equal_count': 0.1536, 'brier': 0.129, 'T_full': 0.3776, 'n_nodes': 735447}
+{'score': 'ensemble', 'calibration': 'raw', 'auroc': 0.9204, 'ece_equal_count': 0.0494, 'brier': 0.0975, 'T_full': 1.3965, 'n_nodes': 735447}
+{'score': 'ensemble', 'calibration': 'temp_loo', 'auroc': 0.9149, 'ece_equal_count': 0.0354, 'brier': 0.0963, 'T_full': 1.3965, 'n_nodes': 735447, 'ause': 0.0266, 'unc_auroc_wrong': 0.8089, 'unc_mean': 0.0162, 'unc_p99': 0.0931, 'unc_max': 0.2589}
+{'score': 'ensemble', 'calibration': 'temp_full_in_sample', 'auroc': 0.9204, 'ece_equal_count': 0.0337, 'brier': 0.0949, 'T_full': 1.3965, 'n_nodes': 735447}
+{'score': 'mc', 'calibration': 'raw', 'auroc': 0.9182, 'ece_equal_count': 0.0511, 'brier': 0.1004, 'T_full': 1.3477, 'n_nodes': 735447}
+{'score': 'mc', 'calibration': 'temp_loo', 'auroc': 0.9126, 'ece_equal_count': 0.0448, 'brier': 0.0997, 'T_full': 1.3477, 'n_nodes': 735447, 'ause': 0.0254, 'unc_auroc_wrong': 0.804, 'unc_mean': 0.0091, 'unc_p99': 0.0371, 'unc_max': 0.158}
+{'score': 'mc', 'calibration': 'temp_full_in_sample', 'auroc': 0.9182, 'ece_equal_count': 0.0441, 'brier': 0.098, 'T_full': 1.3477, 'n_nodes': 735447}
+scale {'ensemble_std_p99': 0.09311453545301136, 'mc_std_p99': 0.037098678658744035} | corr {'ensemble': {'spearman_rho': -0.8928571428571429, 'p': 0.006807187408935393, 'n_locations': 7}, 'mc': {'spearman_rho': -0.8214285714285715, 'p': 0.0234488083456915, 'n_locations': 7}} | 2.3 min

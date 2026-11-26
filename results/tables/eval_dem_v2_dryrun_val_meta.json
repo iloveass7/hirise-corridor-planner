@@ -1,0 +1,86 @@
+{
+  "args": {
+    "graph_dir": "data/processed/graphs_noleak_e7",
+    "cnn_ckpt": "checkpoints/cnn_epoch_0007.pt",
+    "gnn_ckpts": [
+      "checkpoints/gnn_noleak_s42.pt",
+      "checkpoints/gnn_noleak_s123.pt",
+      "checkpoints/gnn_noleak_s7.pt"
+    ],
+    "seeds": [
+      42,
+      123,
+      7
+    ],
+    "split": "val",
+    "max_tiles": 50,
+    "mc_passes": 5,
+    "start": [
+      50,
+      50
+    ],
+    "goal": [
+      460,
+      460
+    ],
+    "hazard_threshold": 0.7,
+    "min_valid_frac": 0.5,
+    "n_boot": 2000,
+    "n_bins": 4096,
+    "boot_seed": 0,
+    "out_prefix": "results/tables/eval_dem_v2_dryrun_val",
+    "overwrite": false,
+    "device": "auto"
+  },
+  "split": "val",
+  "n_tiles": 50,
+  "n_locations": 7,
+  "locations": [
+    "Canyon Walls_059382",
+    "Craters_017719",
+    "Dunes_022534",
+    "Gullies_012459",
+    "Polar_057851",
+    "Valleys_042016",
+    "Volcanic_046700"
+  ],
+  "n_graphs_without_noleak_flag": 0,
+  "cnn_ckpt": "checkpoints/cnn_epoch_0007.pt",
+  "cnn_ckpt_sha256": "7360563842cbc909be92058cf8619c04b2b8a8967cbc0a66ec85f1c271197cec",
+  "gnn_ckpts": {
+    "42": {
+      "path": "checkpoints/gnn_noleak_s42.pt",
+      "sha256": "306f0bdb12ab64fce4d3af35e2a1b0ae3a61c1771534198be3a632393c439bd0"
+    },
+    "123": {
+      "path": "checkpoints/gnn_noleak_s123.pt",
+      "sha256": "b70a7fc7032d5a9c660ea7a7be81c7754c89cb36750a5fbe567d4a5bbcd28bcc"
+    },
+    "7": {
+      "path": "checkpoints/gnn_noleak_s7.pt",
+      "sha256": "96b3f115503fae6531c27b4b38d6ce827207c51b12bcae33aa15c7db5bfdd819"
+    }
+  },
+  "git_commit": "6ccd0d7c113c5a1bb8dc9aedcd9736cabef33919 (+ uncommitted working-tree changes)",
+  "runtime_s": 12.4,
+  "env": {
+    "python": "3.12.13",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "pyg": "2.7.0",
+    "sklearn": "1.7.1",
+    "scipy": "1.17.1",
+    "numpy": "2.4.4",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3060 Ti"
+  },
+  "notes": [
+    "Baseline = node-mean H_learned (x[:,5]); seed-independent, std reported as 0.",
+    "Bootstrap resamples locations (aliases); the same resamples are used for all metrics so paired deltas are paired at the location level.",
+    "Bootstrap AUC uses n_bins-bin histograms; compare auc_binned with auc_pooled.",
+    "HCR samples superpixel-centroid waypoints only, not path segments.",
+    "MC Dropout wall-clock early stop disabled (max_time_ms=inf).",
+    "astar.py applies the uncertainty penalty only for variance > 0.3.",
+    "Node labels y average DEM risk including NoData pixels filled with 0.05."
+  ]
+}

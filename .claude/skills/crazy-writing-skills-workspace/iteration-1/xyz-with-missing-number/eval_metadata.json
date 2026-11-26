@@ -1,0 +1,9 @@
+{
+  "eval_name": "xyz-with-missing-number",
+  "prompt": "turn this into a google xyz bullet for my resume: worked on making our graph preprocessing faster using caching",
+  "assertions": [
+    "The bullet follows accomplished X, measured by Y, by doing Z, with caching as Z",
+    "The speed figure is a visible placeholder and no number is invented",
+    "The response asks the user for the missing before and after values"
+  ]
+}

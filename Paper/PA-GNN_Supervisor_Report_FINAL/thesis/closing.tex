@@ -1,0 +1,30 @@
+% !TEX root = main.tex
+\chapter{Conclusion}
+\label{chap:closing}
+
+This thesis evaluated a coarse-to-fine route planner on hazard maps predicted
+from single orbital images and scored 194,820 routes at 14 held-out Mars sites
+against stereo-derived hazards.
+
+\paragraph{Map.} A CNN with 11.7~million parameters ranks hazards with a site-mean
+AUROC of 0.712 and PR-AUC of 0.269 on test. On validation, a fine-tuned Mars
+foundation model did not rank them better (0.736 against 0.781, one seed each).
+
+\paragraph{Corridor.} Restricting pixel search to a one-ring superpixel corridor
+changed hazard-free success by $-0.0016$ [$-0.0030$, $-0.0005$] while searching a
+median 24.6\% of the tile. With one compiled engine it closed 2.84 times fewer
+cells than full-map Dijkstra and 1.58 times fewer than full-map A*. Preprocessing
+pays off from 8 routes per tile against compiled Dijkstra and 29 against compiled
+A*. Risk-guided refinement could not be distinguished from a uniform partition.
+
+\paragraph{Routes.} Success was 0.329 for the corridor, 0.331 for full-map search,
+0.274 for the straight line, and 0.716 for the oracle. The map side accounts for
+0.386 of the gap to the oracle and the corridor for 0.0016. A larger risk exponent
+gained 0.0128 for 12.5\% longer routes, and MC-Dropout uncertainty gained nothing
+measurable.
+
+Two thirds of the planned routes still cross a DEM hazard. The test split was used
+five times, validation was reused for every choice, and the CNN has one seed. No
+rover processor, energy use, vehicle, or larger map was tested. Within these
+limits, the corridor is an efficient way to reuse a predicted map for many routes,
+and better routes need a better map.

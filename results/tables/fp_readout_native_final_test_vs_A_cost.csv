@@ -1,0 +1,3 @@
+run,n_tiles,node_count_column,n_nodes_mean,n_nodes_median,n_nodes_p10,n_nodes_p90,pixels_per_node_median,n_edges_median,graph_stats_budget_scale,graph_stats_allocation,graph_stats_cnn_seconds_median,graph_stats_slic_seconds_median,graph_stats_graph_seconds_median,cnn_s,cnn_mc_s,graph_build_s,coarse_graph_s,coarse_search_s,corridor_k1_s,px_full_s,astar_full_s,pipeline_s,graph_stats_uniform_slic_seconds_median,match_ratio_median,match_ratio_min,match_ratio_max,segment_s,pipeline_lean_s
+A,nan,,nan,nan,nan,nan,nan,nan,,,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan
+native_final,nan,,nan,nan,nan,nan,nan,nan,,,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan

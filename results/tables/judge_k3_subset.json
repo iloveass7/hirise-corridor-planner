@@ -1,0 +1,176 @@
+{
+ "subset": [
+  "base|1|k1",
+  "scale|6|k1",
+  "ucb_mc|8|k1"
+ ],
+ "forced": "base|1|k1",
+ "k": 3,
+ "pooled_success_steps": [
+  0.3284796573875803,
+  0.373912511471398,
+  0.3962434995411441
+ ],
+ "pooled_success": 0.3962434995411441,
+ "per_variant_pooled_success": {
+  "base|1|k1": 0.3284796573875803,
+  "scale|1.5|k1": 0.33069440195778527,
+  "scale|2|k1": 0.33237075558274704,
+  "scale|3|k1": 0.3334597736310798,
+  "scale|4|k1": 0.3353930865708168,
+  "scale|6|k1": 0.33403487304986235,
+  "ucb_mc|0.5|k1": 0.3284184765983481,
+  "ucb_mc|1|k1": 0.3278311410217192,
+  "ucb_mc|2|k1": 0.3272315692872438,
+  "ucb_mc|4|k1": 0.32616702355460386,
+  "ucb_mc|8|k1": 0.3214928112572652
+ },
+ "ceiling_all": 0.4186111960844295,
+ "lolo": {
+  "Canyon Walls_082989": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Canyon Walls_088616": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Craters_003125": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Craters_003156": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Craters_033968": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Craters_076968": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Dunes_003101": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Dunes_017417": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Dunes_027216": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Dunes_039932": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Gullies_012241": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Gullies_014081": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Gullies_022986": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Gullies_048983": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Polar_005721": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Polar_009980": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Polar_010109": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Polar_048808": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Valleys_003495": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Valleys_009280": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Valleys_033682": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Valleys_042725": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Volcanic_002671": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Volcanic_024877": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Volcanic_035811": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ],
+  "Volcanic_046252": [
+   "base|1|k1",
+   "scale|6|k1",
+   "ucb_mc|8|k1"
+  ]
+ },
+ "lolo_agree": 26,
+ "lolo_agree_ordered": 26,
+ "n_locations": 26,
+ "n_pairs": 81725,
+ "basis": "TRAIN raw k1 success, not found = 0, no px fallback (D038); pair-pooled",
+ "data": {
+  "shards": [
+   [
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\judge\\cands_train_shard0of1.npz",
+    "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\tables\\judge_cands_train_shard0of1_outcomes.csv"
+   ]
+  ]
+ },
+ "smoke": false,
+ "wall_s": 4.109455585479736
+}

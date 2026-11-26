@@ -1,0 +1,16 @@
+physics_weighted_legacy (w=1.5) on 50 val graphs from data/processed/graphs_noleak_e7
+  ratio_start                median   165.6752  min    11.6438  max   648.1302
+  ratio_max_all_nodes        median   246.8747  min    13.4669  max   803.7251
+  frac_nodes_overestimated   median     1.0000  min     1.0000  max     1.0000
+  astar_cost_over_opt        median     1.2050  min     1.0000  max     2.1600
+  expanded                   median    12.0000  min     6.0000  max    32.0000
+  A* returned optimal cost (±1e-9) on 4/50 graphs
+-> D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\phase1_val_diag_heuristic_physics_weighted_legacy.csv
+admissible (w=1.0) on 50 val graphs from data/processed/graphs_noleak_e7
+  ratio_start                median     0.4007  min     0.1325  max     0.7020
+  ratio_max_all_nodes        median     0.5674  min     0.1493  max     1.0000
+  frac_nodes_overestimated   median     0.0000  min     0.0000  max     0.0000
+  astar_cost_over_opt        median     1.0000  min     1.0000  max     1.0000
+  expanded                   median   115.0000  min    36.0000  max   682.0000
+  A* returned optimal cost (±1e-9) on 50/50 graphs
+-> D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\phase1_val_diag_heuristic_admissible.csv

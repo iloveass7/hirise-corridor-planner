@@ -1,0 +1,58 @@
+\documentclass[12pt,notitlepage,oneside]{report}
+\usepackage{austcseugthesis}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\ToDo}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+\newcommand{\Pending}[1]{\textcolor{orange}{\textbf{[PENDING RESULT --- #1 --- to be added after final evaluation]}}}
+\newcommand{\FigPlaceholder}[2]{%
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.8\linewidth}{\centering\vspace{2cm}
+    FIGURE PLACEHOLDER: \\ \texttt{\detokenize{#1}}\vspace{2cm}}}
+    \caption{#2}
+\end{figure}
+}
+\newcommand{\IMG}{\mathbf{I}}
+% For index creation, comment this out if you do not want to create an
+% index
+%\makeindex[intoc]
+\usepackage{blindtext}
+\begin{document}
+\mystartingmaterials
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%EDIT BELOW THIS LINE
+%\input{filename} will include all the contents of file in the main book.%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{introduction}
+\input{background_study}
+\input{dataset}
+\input{methodology}
+\input{evaluation}
+\input{closing}
+% result.tex and conclusion.tex describe the retired nine-stage GNN system and are not included.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Bibliographies and appendices
+%Comment/uncomment as suits you
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{ieeetr} %% IEEE transaction style
+% \bibliographystyle{acm} %% ACM style
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%DONE
+%do not comment the next line.
+%DO NOT EDIT THE bibliography.tex file
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\input{bibliography.tex}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%index and appendix sections
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Index, comment this out if you do not want to create an index
+%\printindex
+%%%%%%%%%%%%%%%%%%%%%%%
+% Sample appendix section
+%Comment out algorithm and/or code files if not needed
+%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\input{figures_to_supply}
+ \end{document}

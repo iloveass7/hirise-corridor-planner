@@ -1,0 +1,139 @@
+% !TEX root = main.tex
+\chapter*{Appendix A: Figure Sources}
+\addcontentsline{toc}{chapter}{Appendix A: Figure Sources}
+
+The charts with success, settings, and per-site results are copies of files made by
+\path{scripts/paper_figures.py} from the stored results, and the two route panels come
+from \path{scripts/fp_path_panels.py}. Charts whose titles held internal record numbers
+were redrawn from the same data without them. Figure~\ref{fig:caution-cases}
+comes from \path{scripts/fig_caution_zones.py}, with its top line cropped. The stage figures come from
+\path{scripts/thesis_figures.py}. It reads finished tables and re-runs the frozen
+models on validation tiles. Before it draws, it checks the rebuilt labels, partition
+sizes, corridor areas, expansion counts, caution zones, and the medians quoted in
+the text against the stored runs. Figures~\ref{fig:dataset-flow} and \ref{fig:method-pipeline} are
+drawn in \LaTeX.
+
+\chapter*{Appendix B: Run Records and Command Lines}
+\addcontentsline{toc}{chapter}{Appendix B: Run Records and Command Lines}
+
+Run codes refer to \path{docs/experiment_registry.md} in the project repository.
+They appear only in this appendix.
+
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.47\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}}
+\caption*{Run records behind the results.}\\
+\toprule
+Code & Run & Used in \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+E033 & Final test: routes, stage times, threshold map metrics & Chapter~\ref{chap:evaluation} \\
+E035 & Training of Candidate A & Section~\ref{sec:cnn} \\
+E019, E039 & Earlier CNN; Candidate B & Section~\ref{sec:selection} \\
+E041, E043 & MOMO training and comparison & Section~\ref{sec:res-momo} \\
+E044, E045 & Cost settings; budgets and uniform controls (validation) & Sections~\ref{sec:partition}, \ref{sec:res-adaptive} \\
+E047 & Labels near the threshold & Chapter~\ref{chap:dataset} \\
+E048--E050, E053 & 1024-pixel CNN & Section~\ref{sec:selection} \\
+E051, E052 & Map scores, tolerance, caution zones (validation, test) & Chapter~\ref{chap:evaluation} \\
+E054, E055 & Compiled A* (validation, test) & Section~\ref{sec:res-corridor} \\
+E007, E009, E010, E015, E017, E018, E021, E025--E027, E030--E032, E034 & Development studies and checks & Sections~\ref{sec:corridor}, \ref{sec:evaldesign}, \ref{sec:negative} \\
+E005 & Early test scoring & Chapter~\ref{chap:dataset} \\
+\end{longtable}
+
+\section*{Frozen checkpoint}
+File \path{checkpoints/cnn_recipe2_s42_best.pt} (E035), SHA-256
+\begin{center}\small\ttfamily
+f1c732b240cb338e1dce28bf534d22e5\\eb16d35cd9c3a0d6c2347a29c3228b42.
+\end{center}
+
+\section*{Code state and driver}
+The runs used repository revision \texttt{6ccd0d7} with uncommitted changes, so that
+hash does not identify the evaluated code. The code, configurations, tests, splits,
+and records were committed after the runs and tagged \texttt{thesis-2026-11-26}. The
+tag is the state after the last run and not a copy of the state at each run:
+\path{scripts/corridor_p0.py} and \path{scripts/precompute_graphs.py} were edited on
+22~November, after the final test run E033 (7--8~November). Two checks link the tag
+to the results. The caution-zone run on the test split (E052) re-planned all 194,820
+corridor routes of the base setting after those edits and reproduced the stored
+routes exactly. It used the stored graphs and does not test the graph builder. The
+partition was rebuilt for the 700 timed tiles of E055 and matched on all of them. The
+three source files of the A* run (E055) and the CNN checkpoint
+have the SHA-256 values recorded at run time.
+
+The runs did not log the NVIDIA driver. The Windows device log dates the installs:
+version 617.14 from 23~September to 9~November 2026 (E033, E035, E041, E044--E046)
+and version 621.14 from 9~November (E048--E055). The file
+\path{docs/thesis_freeze_2026-11-26.md} holds the file hashes.
+
+\section*{Command lines}
+
+Commands run from the repository root with the \texttt{research} environment
+(MOMO uses the \texttt{momo} environment). The corridor settings differ from the
+base command in three arguments. Setting \texttt{dist} uses \verb|--cost_family scale|
+and \verb|--cost_knob 0.5|, \texttt{safe} uses \verb|scale| and 4.0, and \texttt{unc}
+uses \verb|ucb_mc| and 1.0, each with its own \verb|--setting_name| and output
+prefix. The test graphs were built with \path{scripts/precompute_graphs.py} and
+\verb|--final_test| (budget 0.5, adaptive allocation), as frozen before the test. The shell
+line typed for that build was not logged.
+
+\paragraph{CNN training (E035)}
+{\small
+\begin{verbatim}
+CR2_AUX_WEIGHT=0.1 bash scripts/run_cnn_recipe2.sh
+\end{verbatim}}
+
+\paragraph{Test pairs}
+{\small
+\begin{verbatim}
+python scripts/make_pairs.py --split test --final_test --seed 0 \
+    --n_per_tile 20 --min_dist 200
+\end{verbatim}}
+
+\paragraph{Final test runner (E033)}
+{\small
+\begin{verbatim}
+bash scripts/run_final_test.sh
+\end{verbatim}}
+
+\paragraph{Corridor routes, setting base, shard 0 of 5 (E033)}
+{\small
+\begin{verbatim}
+python scripts/corridor_p0.py --mode plan --set test --final_test \
+    --cnn_set recipe2 --graph_dir data/processed/graphs_A_ad_s0p5 \
+    --num_shards 5 --shard_index 0 --keys oracle,px,sp_k1,grid_k1 \
+    --cost_family base --cost_knob 1.0 --setting_name base \
+    --out_prefix results/tables/fp_test_ad_s0p5_base
+\end{verbatim}}
+
+\paragraph{Map scores and caution zones (E051, E052)}
+{\small
+\begin{verbatim}
+bash scripts/run_final_d049.sh val
+bash scripts/run_final_d049.sh test
+\end{verbatim}}
+
+\paragraph{Compiled A* (E054, E055)}
+{\small
+\begin{verbatim}
+bash scripts/run_astar_final.sh
+\end{verbatim}}
+
+\paragraph{Settings, budgets and uniform controls (E044 to E046)}
+{\small
+\begin{verbatim}
+bash scripts/run_final_pipeline_val.sh
+\end{verbatim}}
+
+\paragraph{MOMO (E041)}
+{\small
+\begin{verbatim}
+bash scripts/run_momo.sh
+\end{verbatim}}
+
+\paragraph{1024-pixel CNN (E048, E050, E053)}
+{\small
+\begin{verbatim}
+bash scripts/run_cnn_native.sh
+bash scripts/run_native_val.sh
+bash scripts/run_native_final.sh
+\end{verbatim}}

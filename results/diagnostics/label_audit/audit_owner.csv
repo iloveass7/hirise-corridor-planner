@@ -1,0 +1,9 @@
+stem,alias,reviewer,verdict (right/wrong/unclear),notes
+Valleys_042016_r00768_c02560,Valleys_042016,owner,unclear,"Hazards mostly correct; owner expected more hazard on some ridges (possible under-marking; ridges may be below 20 deg)"
+Gullies_012459_r07424_c02560,Gullies_012459,owner,right,"Large craters marked; small craters not marked (below DEM effective resolution)"
+Gullies_012459_r05376_c01536,Gullies_012459,owner,unclear,"More hazard than expected on smooth-looking area; owner suspected shadow; likely slope near 20 deg + DTM noise speckle"
+Craters_017719_r08192_c02816,Craters_017719,owner,unclear,"Hill (top right) correct; lower-left plain looks over-marked (speckle)"
+Craters_017719_r06400_c03584,Craters_017719,owner,unclear,"Scarp correct; areas above/below look over-marked by eye, may be real slope not visible in image"
+Polar (location),Polar,owner,right,"Owner saw no obstacles; labels show none"
+Dunes (location),Dunes,owner,right,"Owner saw no hazards; labels show none"
+Canyon Walls_059382 (location),Canyon Walls_059382,owner,right,"Looked OK by eye (15 px shift from K016 is too small to see)"

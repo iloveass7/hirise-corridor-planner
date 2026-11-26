@@ -1,0 +1,261 @@
+% !TEX root = main.tex
+\chapter{Dataset}
+\label{chap:dataset}
+
+\section{Overview and Inventory}
+The benchmark pairs HiRISE browse imagery with stereo-derived Digital Elevation
+Models (DEMs, also called DTMs) for 50 Mars sites \cite{McEwen2007,Kirk2008}.
+The image tile is the model input. The co-registered DEM is used offline to
+derive labels and to score planned routes; the planner never receives it (Figure~\ref{fig:dataset-flow}).
+Both products must describe the same ground, so an alignment error corrupts the
+pixel labels and can change whether a route appears to cross a hazard.
+
+Each browse image is warped onto the DEM grid with bilinear GDAL resampling.
+The DEM itself is not resampled, so one image pixel is one DEM post. Tiles
+contain $H\times W=512\times512=262{,}144$ pixels before valid-data masking,
+and the intensities of each tile are min--max normalised to $[0,1]$. Pixel size
+is about 1~m at 35 sites and about 2~m at 15 sites: 11 training sites,
+\texttt{Volcanic\_046700} in validation, and \texttt{Craters\_010245},
+\texttt{Craters\_089104}, and \texttt{Polar\_023009} in test. The nominal tile
+footprint is
+\begin{equation*}
+  L_x=512d_x,\qquad L_y=512d_y,
+\end{equation*}
+or about $512\times512$~m at 1~m and $1{,}024\times1{,}024$~m at 2~m posting.
+Physical distances use each raster's geotransform.
+
+\begin{figure}[htbp]
+\centering
+\small
+\fcolorbox{black!65}{black!5}{\parbox{0.84\linewidth}{\centering
+\textbf{Co-registered source data}\\HiRISE browse image $I$ paired with stereo DEM $z$}}
+\\[-1mm]
+\begin{tabular}{c@{\hspace{0.04\linewidth}}c}
+\makebox[0.39\linewidth][c]{$\swarrow$} & \makebox[0.39\linewidth][c]{$\searrow$}
+\end{tabular}
+\\[-1mm]
+\begin{tabular}{c@{\hspace{0.04\linewidth}}c}
+\fcolorbox{blue!55!black}{blue!7}{\parbox{0.39\linewidth}{\centering
+\textbf{IMAGE BRANCH}\\HiRISE tile $I$\\CNN input at inference time}}
+&
+\fcolorbox{orange!70!black}{orange!9}{\parbox{0.39\linewidth}{\centering
+\textbf{DEM LABEL BRANCH}\\DEM $z$ and valid-data mask $M$\\Slope $s$ and roughness $\rho$\\Hazard and risk targets $(H^*,r^*)$}}
+\end{tabular}
+\\[-1mm]
+\begin{tabular}{c@{\hspace{0.04\linewidth}}c}
+\makebox[0.39\linewidth][c]{$\Downarrow$} & \makebox[0.39\linewidth][c]{$\Downarrow$}
+\end{tabular}
+\\[-1mm]
+\fcolorbox{teal!55!black}{teal!7}{\parbox{0.88\linewidth}{\centering
+\textbf{Use and information boundary}\\Training pairs image $I$ with DEM-derived targets; inference receives $I$ only; route evaluation compares the planned route $\tau$ with $(H^*,M)$}}
+\caption[Dataset construction separates the inference-time image branch from the offline DEM-label branch]{Dataset construction separates the inference-time image branch from the offline DEM-label branch. Co-registration aligns supervision with image pixels, while DEM-derived targets remain unavailable to the planner at inference.}
+\label{fig:dataset-flow}
+\end{figure}
+
+Table~\ref{tab:dataset_splits} gives the inventory. Sites are split before
+tiling, so no site contributes tiles to two splits. Gross raster positions are
+$N_tHW$ for a split with $N_t$ tiles. This count includes NoData pixels and
+counts overlapping ground more than once.
+
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Tile inventory. Gross raster positions are before masking and overlap removal.}
+\label{tab:dataset_splits}
+\begin{tabular}{p{0.18\textwidth}c r r p{0.30\textwidth}}
+\toprule
+Split & Sites & Tiles & Gross positions & Use \\
+\midrule
+Train, all & 29 & 19,075 & 5,000,396,800 & Before exclusions \\
+Train, used & 26 & 16,345 & 4,284,743,680 & CNN fitting \\
+Validation & 7 & 3,820 & 1,001,390,080 & Model and setting selection \\
+Test & 14 & 9,741 & 2,553,544,704 & Held-out route evaluation \\
+\midrule
+All tiles & 50 & 32,636 & 8,555,331,584 & Train (all), validation, test \\
+Used & 47 & 29,906 & 7,839,678,464 & Train (used), validation, test \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The 2,730 training tiles that separate the first two rows belong to three sites with failed DTMs, which were excluded:
+\texttt{Volcanic\_006712} (1,582 tiles), \texttt{Canyon Walls\_067718} (771),
+and \texttt{Canyon Walls\_036307} (377). The sites cover seven terrain groups:
+craters, volcanic terrain, gullies, valleys, canyon walls, polar terrain, and
+dunes. All seven groups occur in every split.
+Figure~\ref{fig:dataset-sites} shows how strongly the hazard share differs between
+sites of the same terrain group, and Figure~\ref{fig:test-sites} shows a tile of each
+test site.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{images/th_dataset_sites.pdf}
+\caption[Mean hazard share of the tiles of each of the 50 sites, by terrain group and split]{Mean hazard share of the tiles of each of the 50 sites, by terrain group and split. Marker area grows with the number of tiles. Open markers are the three training sites that were excluded.}
+\label{fig:dataset-sites}
+\end{figure}
+
+Tiles are cut with a 256-pixel stride, which is 50\% linear overlap along each
+axis. For tile-grid indices $(a,b)$ the pixel support is
+\begin{equation*}
+  \mathcal{T}_{ab}=\{(i,j):256a\leq i<256a+512,\;
+  256b\leq j<256b+512\}.
+\end{equation*}
+With $N_{\mathrm{NoData}}$ invalid DEM pixels and $N_{\mathrm{sat}}$
+near-saturated image pixels, a tile is kept when
+\begin{equation*}
+  f_{\mathrm{NoData}}=\frac{N_{\mathrm{NoData}}}{512^2}\leq0.10,
+  \qquad
+  f_{\mathrm{sat}}=\frac{N_{\mathrm{sat}}}{512^2}\leq0.30,
+\end{equation*}
+where a pixel is near-saturated when its normalised intensity is at least
+0.95. The final tiles agree with both limits: the largest NoData share is 0.100
+and the largest saturated share is 0.289.
+
+An exploratory run at doubled input resolution used 8,455 test tiles at 13 sites.
+It left out \texttt{Gullies\_005943}, whose image is only 1~m per
+pixel, and it is not part of Table~\ref{tab:dataset_splits}. The HiRISE
+Map-Projected v3 image set \cite{Wagstaff2021} is not used in this thesis.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{images/th_test_sites.pdf}
+\caption[One tile per test site, with DEM hazards in red]{One tile per test site, with DEM hazards in red. Each tile has the median hazard share among the tiles of its site; the share is given in brackets. An asterisk marks a misregistered site.}
+\label{fig:test-sites}
+\end{figure}
+
+\subsection{Graph Inventory}
+The evaluated graphs are built once per tile at budget scale 0.5 from the
+image and the CNN map. The validation set has 3,820 graphs with a mean of 115.6
+nodes (median 100). The test set has 9,741 graphs with a mean of 110.9 nodes
+(median 100, 90th percentile 136, maximum 385). The integrity check reported no
+bad graph and no leaky graph in either set.
+
+\section{Label Generation}
+Let $z(p)$ be DEM elevation at pixel $p$, and let $M(p)=1$ denote a valid
+elevation sample (zero denotes NoData). The terrain derivatives use the
+physical pixel spacings $d_x,d_y$ from the raster geotransform. Slope in degrees is
+\begin{equation}
+\begin{aligned}
+  g_x(i,j)&=\frac{z_{i,j+1}-z_{i,j-1}}{2d_x},\qquad
+  g_y(i,j)=\frac{z_{i+1,j}-z_{i-1,j}}{2d_y},\\
+  s(i,j)&=\frac{180}{\pi}\tan^{-1}\!\left(\sqrt{g_x(i,j)^2+g_y(i,j)^2}\right).
+\end{aligned}
+\end{equation}
+Interior pixels use central differences; border pixels of a site raster use
+one-sided differences (\texttt{numpy.gradient}). Derivatives are computed on the
+whole site raster before tiling, so tile borders are interior pixels. NoData
+elevations are filled with the site mean before differencing, and the result is
+masked afterwards. No minimum number of valid neighbours is required. Slope and
+roughness of valid pixels next to NoData can therefore be inflated by the fill.
+
+Roughness is the population standard deviation of elevation in the centred
+$7\times7$-pixel window $W_7(p)$ of the filled raster:
+\begin{equation}
+  \bar z_7(p)=\frac{1}{49}\sum_{u\in W_7(p)}z(u),\qquad
+  \rho(p)=\sqrt{\max\!\left(\frac{1}{49}\sum_{u\in W_7(p)}z(u)^2
+  -\bar z_7(p)^2,\;0\right)}.
+\end{equation}
+The clamp removes negative round-off. Roughness is in metres and is not
+detrended, so it partly re-measures slope: a smooth $20^{\circ}$ plane at 1~m
+posting has $\rho\approx0.73$~m. Seven pixels span about 7~m or 14~m, so the
+test is physically different on 1~m and 2~m DEMs.
+
+The binary target uses an inclusive OR of the two physical thresholds:
+\begin{equation}
+  H^{*}(p)=\mathbf{1}\!\left\{s(p)\geq20^{\circ}
+  \;\lor\;\rho(p)\geq2.0\,\mathrm{m}\right\},\qquad M(p)=1.
+\end{equation}
+The $20^{\circ}$ limit follows the Mars~2020 traversability study for cohesive
+ground \cite{Ono2016Traversability}; the rule does not model the lower limit for
+sand. The 2.0~m limit is a design choice of this project, and no rover
+specification defines it. The continuous target is the clipped maximum of the
+two normalised terrain measures:
+\begin{equation}
+  r^{*}(p)=\operatorname{clip}\!\left(
+  \max\!\left(\frac{s(p)}{20^{\circ}},
+  \frac{\rho(p)}{2.0\,\mathrm{m}}\right),0,1\right),\qquad M(p)=1.
+\end{equation}
+For valid pixels, this construction makes $H^{*}(p)=1$ exactly when
+$r^{*}(p)=1$. For example, $s=10^{\circ}$ and $\rho=1.2$~m give
+$r^{*}=\max(0.5,0.6)=0.6$ and a non-hazard label, while $s=22^{\circ}$
+meets the hazard rule regardless of roughness.
+
+For any per-pixel loss contribution $\ell(p)$, the valid-data mask is applied
+as
+\begin{equation*}
+  \mathcal{L}_{\mathrm{label}}=
+  \frac{\sum_p M(p)\,\ell(p)}{\sum_p M(p)}.
+\end{equation*}
+In the stored tiles, invalid risk entries are NaN and invalid
+hazard entries are zero. The stored zero does not mark a pixel as safe: a
+separate validity mask removes invalid pixels from the loss and from every
+map metric. Route scoring also uses the mask
+(Section~\ref{sec:evaldesign}).
+Figure~\ref{fig:labels} follows the label rule on one validation tile. Rebuilding the
+label from the DEM gave the stored label on every valid pixel of this tile.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/th_labels.pdf}
+\caption[From elevation to labels on a validation tile (\texttt{Craters\_017719}, 1.01~m per pixel)]{From elevation to labels on a validation tile (\texttt{Craters\_017719}, 1.01~m per pixel). (a) Image; (b) elevation; (c) slope; (d) roughness; (e) continuous target; (f) binary target. On this tile the slope limit alone marks 12.1\% of the pixels.}
+\label{fig:labels}
+\end{figure}
+
+\section{Known Label and Data-Quality Limitations}
+These limitations arise at different stages: data acquisition and
+co-registration affect the source rasters, while thresholding converts
+continuous geometric estimates into a binary decision. They can therefore
+produce both spatially misplaced labels and unstable decisions near a
+threshold. Route results measure performance against this label construction. They do not
+confirm physical traversability.
+
+\begin{itemize}[leftmargin=1.3em]
+    \item Three training sites with failed DTMs were excluded from CNN
+    training: \texttt{Volcanic\_006712}, \texttt{Canyon
+    Walls\_067718}, and \texttt{Canyon Walls\_036307}.
+    \item Three evaluation sites are misregistered between image and DTM:
+    \texttt{Canyon Walls\_059382} in validation (about 15 pixels), and
+    \texttt{Canyon Walls\_074900} (about 10 pixels) and
+    \texttt{Valleys\_029246} (about 16 pixels) in test. They stay in the main
+    results. Sensitivity results without the two test sites are reported in
+    Chapter~\ref{chap:evaluation}.
+    \item DTM facets and noise create slope speckle near the $20^{\circ}$
+    threshold, and the DEMs mix 1~m and 2~m posting.
+    \item Hazards below the effective DEM resolution, such as rocks under 40~cm
+    and small craters, are absent from the labels.
+    \item In the label audit the project owner reviewed five tiles and three
+    locations; the other 45 sampled tiles were assessed with AI assistance. The
+    audit is not an expert annotation of the full set.
+\end{itemize}
+
+In a check of labels near the threshold, 2.55\% of valid validation pixels and 3.53\% of valid test
+pixels have continuous risk in $[0.9,1.0)$, that is, slope of 18--20$^{\circ}$
+or roughness of 1.8--2.0~m. Relative to the hazard pixels of each split, the
+near-threshold mass is 0.17 (validation) and 0.27 (test), and it reaches 0.77 at
+\texttt{Gullies\_025322}. The hazard side of the threshold cannot be measured
+because the risk is capped at one. The check reports test prevalence of 13.25\%
+on site rasters without tile overlap; the map metrics report 13.5\% over
+overlapping tiles. Both use the same label rule.
+
+\section{Splits and Leakage Controls}
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{Location separation:} training, validation, and test
+    sites are disjoint.
+    \item \textbf{Fitting and selection:} Candidate A was fitted on the 26
+    training sites. Its epoch, recipe, graph budget, and cost settings were
+    chosen on the seven validation sites. No planner parameter of the final
+    system was fitted on training routes.
+    \item \textbf{Out-of-fold maps:} four out-of-fold CNNs trained with an earlier recipe gave leakage-free training maps for development
+    studies in Section~\ref{sec:negative}. Candidate A has no out-of-fold
+    counterpart.
+    \item \textbf{Graph inputs:} the partition uses the image and the CNN map
+    and never the DEM targets. An automatic check looks
+    for leakage and damaged graphs.
+    \item \textbf{Test use:} the test split was scored five times: early
+    development (11 October 2026), the frozen final run (7--8 November), an exploratory
+    run of another CNN (22 November), map scores, tolerance and caution zones
+    (25 November), and A* search counts and times (25 November). Geometry and label
+    checks also read test data without a model. The settings of the final run, the
+    caution-zone run, and the A* run were fixed beforehand, and none of these runs changed the final system, but the test set is not
+    pristine.
+\end{itemize}

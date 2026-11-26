@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/YMTd/TBhQ9t1wmZkou4qGvG90HE</id>
+  <title>arXiv Query: search_query=all:rover AND all:onboard AND all:computation AND all:energy AND all:budget AND all:navigation&amp;id_list=&amp;start=0&amp;max_results=15</title>
+  <updated>2026-10-30T09:23:03Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=all:rover+AND+(all:onboard+AND+(all:computation+AND+(all:energy+AND+(all:budget+AND+all:navigation))))&amp;start=0&amp;max_results=15&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>15</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2606.16972v1</id>
+    <title>When Should a Robot Replan? Regret-Guided Update Scheduling in Time-Varying MDPs</title>
+    <updated>2026-06-15T17:09:07Z</updated>
+    <link href="https://arxiv.org/abs/2606.16972v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.16972v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Robots operating in non-stationary environments must continually adapt their policies as the dynamics drift, but onboard energy and compute budgets cap how often a full state estimation and re-planning step can be performed. This raises a question: \emph{when}, along a horizon, should a robot spend its limited budget? We formulate this problem in time-varying Markov decision processes (TVMDPs) with a known bound on the rate of transition drift. We model execution as a \emph{skip-update} scheme in which, at chosen update times, the agent estimates the transition kernel by maximum likelihood and computes a finite-horizon policy, and between updates reuses this policy under a propagated state estimate. We analyze the dynamic regret of this scheme and show how it grows during skip intervals in terms of the properties of the TVMDP and the skip lengths; the resulting bound answers the opening question via an online, regret-guided update rule that allocates the budget adaptively. We evaluate the rule in a simulated Mars-rover navigation task with time-varying slip dynamics and on a Crazyflie quadrotor in indoor obstacle fields. Adaptive allocation outperforms other budgeted baselines.</summary>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-15T17:09:07Z</published>
+    <arxiv:primary_category term="cs.RO"/>
+    <author>
+      <name>Negin Musavi</name>
+    </author>
+    <author>
+      <name>Gokul Puthumanaillam</name>
+    </author>
+    <author>
+      <name>Ruben Hernandez</name>
+    </author>
+    <author>
+      <name>William Schafer</name>
+    </author>
+    <author>
+      <name>Melkior Ornik</name>
+    </author>
+  </entry>
+</feed>

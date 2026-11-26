@@ -1,0 +1,7 @@
+----- [2026-11-07 14:47:44] merge stats ad_s0p5 test: conda run --no-capture-output -n research python scripts/fp_merge_graph_stats.py --graph_dir data/processed/graphs_A_ad_s0p5 --split test --manifest data/processed/tile_manifest_physical_v3_test.csv --out data/processed/graphs_A_ad_s0p5/graph_stats_test_combined.csv
+stats files: ['graph_stats_test.csv']; rows from csv 9741, filled from .pt 0, stems seen twice 0
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_A_ad_s0p5\graph_stats_test_combined.csv: 9741 rows, 27 columns
+----- [2026-11-07 14:47:45] merge stats ad_s0p5 test: exit 0
+----- [2026-11-08 09:09:11] merge stats ad_s0p5 test: conda run --no-capture-output -n research python scripts/fp_merge_graph_stats.py --graph_dir data/processed/graphs_A_ad_s0p5 --split test --manifest data/processed/tile_manifest_physical_v3_test.csv --out data/processed/graphs_A_ad_s0p5/graph_stats_test_combined.csv
+D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_A_ad_s0p5\graph_stats_test_combined.csv exists with identical content (left unchanged)
+----- [2026-11-08 09:09:13] merge stats ad_s0p5 test: exit 0

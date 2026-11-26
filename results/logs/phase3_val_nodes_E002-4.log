@@ -1,0 +1,13 @@
+baseline       auroc  0.9208 [0.8234, 0.9798]
+baseline       prauc  0.8367 [0.4907, 0.9467]
+baseline       mae    0.2673 [0.2285, 0.3276]
+baseline       brier  0.1536 [0.1088, 0.1963]
+gnn#0          auroc  0.9178 [0.8168, 0.9778]
+gnn#0          prauc  0.8319 [0.4828, 0.9442]
+gnn#0          mae    0.1394 [0.0702, 0.1945]
+gnn#0          brier  0.0960 [0.0340, 0.1469]
+gnn auroc: 0.9177 ± 0.0006 (baseline 0.9208; delta -0.0031 ± 0.0006)
+gnn prauc: 0.8306 ± 0.0012 (baseline 0.8367; delta -0.0061 ± 0.0012)
+gnn mae: 0.1405 ± 0.0011 (baseline 0.2673; delta -0.1268 ± 0.0011)
+gnn brier: 0.0954 ± 0.0010 (baseline 0.1536; delta -0.0582 ± 0.0010)
+735447 nodes, prevalence 0.2572, 7 locations, 0.9 min

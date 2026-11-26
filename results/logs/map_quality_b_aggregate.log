@@ -1,0 +1,14 @@
+{
+  "D037": {
+    "B1": "error_type_matters",
+    "B2": "corridor_auroc_not_better",
+    "B3": "reported_only"
+  },
+  "B2": {
+    "rho_global": 0.44574630036476504,
+    "rho_corridor": 0.4652283548100925,
+    "delta_rho": 0.019482054445327468,
+    "ci_lo": -0.013330515181493006,
+    "ci_hi": 0.06147772897053816
+  }
+}

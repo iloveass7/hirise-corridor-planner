@@ -1,0 +1,64 @@
+21:43:26 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+21:43:27 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+21:43:27 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+21:43:27 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+21:43:27 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+train 1000/16345 tiles | 1.0 min
+train 2000/16345 tiles | 2.0 min
+train 3000/16345 tiles | 2.9 min
+train 4000/16345 tiles | 3.9 min
+train 5000/16345 tiles | 4.8 min
+train 6000/16345 tiles | 5.8 min
+train 7000/16345 tiles | 6.8 min
+train 8000/16345 tiles | 7.7 min
+train 9000/16345 tiles | 8.6 min
+train 10000/16345 tiles | 9.5 min
+train 11000/16345 tiles | 10.2 min
+train 12000/16345 tiles | 10.9 min
+train 13000/16345 tiles | 11.6 min
+train 14000/16345 tiles | 12.5 min
+train 15000/16345 tiles | 13.4 min
+train 16000/16345 tiles | 14.2 min
+train: 16345 tiles, 26 locations, 33474560 px
+val 1000/3820 tiles | 18.7 min
+val 2000/3820 tiles | 19.4 min
+val 3000/3820 tiles | 20.1 min
+val: 3820 tiles, 7 locations, 7823360 px
+{
+  "fires": false,
+  "a_auroc_gap": -0.0391468426214574,
+  "a_fires": false,
+  "b_ece_train": 0.22915508194092682,
+  "b_ece_val": 0.18907847206656386,
+  "b_ratio": 1.2119575509381852,
+  "b_fires": false,
+  "rule": "fires iff mean-loc AUROC(train) - (val) > 0.03 OR pooled ECE(train) < 0.5 * ECE(val) (D018)",
+  "partial": false,
+  "ckpt": "checkpoints/cnn_v3clean_s42_best.pt",
+  "oof_folds": "results/tables/oof_cnn_folds.csv",
+  "oof_ckpt_pattern": "checkpoints/cnn_v3clean_oof_f{fold}_s42_best.pt",
+  "minutes": 21.435770507653555,
+  "val_reproduces_d014_max_abs_diff": 0.0,
+  "train": {
+    "mean_location_auroc": 0.6829970269254765,
+    "mean_location_prauc": 0.3703496689392591,
+    "auroc": 0.7050270951859587,
+    "prauc": 0.502656785307987,
+    "ece15": 0.22915508194092682,
+    "brier": 0.17771148638210693,
+    "prevalence": 0.16676673270686754,
+    "n_px": 33474560,
+    "n_locations": 26
+  },
+  "val": {
+    "mean_location_auroc": 0.7221438695469339,
+    "mean_location_prauc": 0.2980964049849693,
+    "auroc": 0.833337448470602,
+    "prauc": 0.5731439588849937,
+    "ece15": 0.18907847206656386,
+    "brier": 0.1350816916279706,
+    "prevalence": 0.15351792580170157,
+    "n_px": 7823360,
+    "n_locations": 7
+  }
+}

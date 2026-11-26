@@ -1,0 +1,710 @@
+% !TEX root = main.tex
+\chapter{Methodology}
+\label{chap:methodology}
+
+\section{Overview and Pipeline}
+The pipeline has three parts (Figure~\ref{fig:method-pipeline}). A CNN maps each orbital tile to pixel-level hazard
+probability. Superpixels and a coarse region graph then limit the pixel search
+to a corridor around a coarse route. A shared evaluation compares the resulting
+route with full-map search, a straight line, and an oracle that searches the
+true map.
+
+Let $I$ denote a HiRISE tile, $M$ its valid-DEM mask, and
+$q_{\theta}(p\mid I)\in[0,1]$ the predicted hazard probability at pixel $p$.
+The planner uses $I$, $q_{\theta}$, and the start--goal pair. The DEM-derived
+hazard truth $H^{*}$ and the mask $M$ are used only for label generation and
+offline scoring; the planner receives neither. The evaluated pipeline contains
+no trained GNN.
+
+The pipeline has both tile-level and query-level work. The image model and
+spatial graph are prepared for a tile, while the coarse route, corridor, and
+pixel refinement are computed for each start--goal pair. This distinction
+matters because a preprocessing cost can be amortized across repeated queries;
+a single-query timing alone would not describe the intended efficiency trade-off.
+For the search-side comparison, let $T_{\mathrm{prep,corr}}$ and
+$T_{\mathrm{prep,px}}$ be the per-tile preprocessing times for corridor and
+full-map search, respectively; shared image-model inference is reported
+separately. Let $t_{\mathrm{corr}}$ and $t_{\mathrm{px}}$ denote their
+per-route search times. The total search times for $Q$ queries are
+\begin{equation*}
+T_{\mathrm{corridor}}(Q)=T_{\mathrm{prep,corr}}+Q t_{\mathrm{corr}},\qquad
+T_{\mathrm{pixel}}(Q)=T_{\mathrm{prep,px}}+Q t_{\mathrm{px}}.
+\end{equation*}
+If corridor planning has additional per-tile setup cost and a lower per-query
+search cost, the break-even query count is
+\begin{equation*}
+Q^{*}=\frac{T_{\mathrm{prep,corr}}-T_{\mathrm{prep,px}}}
+{t_{\mathrm{px}}-t_{\mathrm{corr}}},\qquad
+T_{\mathrm{prep,corr}}>T_{\mathrm{prep,px}},\quad
+t_{\mathrm{px}}>t_{\mathrm{corr}}.
+\end{equation*}
+If there is no extra corridor setup cost, the corridor is cheaper as soon as
+its per-query search is cheaper. If the corridor is not cheaper per query,
+additional setup cost cannot be amortized under this model. CNN inference is
+common to both planner arms and is excluded from this search-only comparison.
+The comparison therefore reports one-time setup and per-route work separately.
+
+\begin{enumerate}[leftmargin=1.6em]
+    \item Hazard prediction from an image tile (Section~\ref{sec:cnn}).
+    \item Graph construction, corridor formation, and pixel refinement
+    (Sections~\ref{sec:graph}--\ref{sec:cost}).
+    \item Shared route-pair, metric, and statistical protocol
+    (Section~\ref{sec:evaldesign}).
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\small
+\begin{tabular}{c}
+\textbf{TILE-LEVEL PREPARATION (once per image tile)}\\[3pt]
+\fcolorbox{blue!55!black}{blue!7}{\parbox{0.72\linewidth}{\centering
+\textbf{HiRISE image tile} $I$\\Inference-time input only}}\\[2pt]
+$\Downarrow$\\[2pt]
+\fcolorbox{blue!55!black}{blue!7}{\parbox{0.72\linewidth}{\centering
+\textbf{CNN hazard map}\\$q_{\theta}(p\mid I)$ for all pixels $p$}}\\[2pt]
+$\Downarrow$\\[2pt]
+\fcolorbox{blue!55!black}{blue!7}{\parbox{0.72\linewidth}{\centering
+\textbf{Spatial abstraction}\\Risk-guided SLIC superpixels and touching-region graph $\mathcal{G}$}}\\[4pt]
+\textbf{QUERY-LEVEL PLANNING (repeated for each start--goal pair)}
+\end{tabular}
+\\[3pt]
+\begin{tabular}{c@{\hspace{3pt}}c@{\hspace{3pt}}c@{\hspace{3pt}}c@{\hspace{3pt}}c}
+\fcolorbox{teal!55!black}{teal!7}{\parbox{0.23\linewidth}{\centering
+\textbf{Endpoints}\\$(s,g)$}} & $\longrightarrow$ &
+\fcolorbox{teal!55!black}{teal!7}{\parbox{0.23\linewidth}{\centering
+\textbf{Coarse search}\\Dijkstra route $\pi_c$}} & $\longrightarrow$ &
+\fcolorbox{teal!55!black}{teal!7}{\parbox{0.23\linewidth}{\centering
+\textbf{Corridor}\\One-ring mask $C_1$}}
+\end{tabular}
+\\[3pt]
+$\Downarrow$\\[2pt]
+\fcolorbox{teal!55!black}{teal!7}{\parbox{0.78\linewidth}{\centering
+\textbf{Pixel-level refinement}\\Compiled Dijkstra search restricted to $C_1$ returns route $\tau$}}\\[4pt]
+\fcolorbox{orange!70!black}{orange!9}{\parbox{0.90\linewidth}{\centering
+\textbf{OFFLINE EVALUATION ONLY}\\Route $\tau$ + co-registered stereo DEM labels $(H^{*},M)$ $\longrightarrow$ route scoring\\The planner never receives DEM-derived truth}}
+\caption{Coarse-to-fine method: preparation once per tile, planning once per query, and offline DEM-based evaluation.}
+\label{fig:method-pipeline}
+\end{figure}
+
+The evaluated pipeline contains no trained graph neural network. Graph nodes
+and adjacency support coarse planning and corridor selection only. Earlier
+GNN experiments are described as development studies in
+Section~\ref{sec:negative}.
+
+\section{Hazard Prediction: CNN Hazard Map}
+\label{sec:cnn}
+
+\subsection{Architecture and Training}
+The hazard CNN (Candidate A) has a DeepLabV3+ decoder on a MobileNetV3-Large
+encoder initialised from ImageNet weights
+\cite{Chen2022DeepLabV3Plus,Howard2019MobileNetV3}. Both are existing
+architectures. The network takes a single-channel $512\times512$ tile; its first
+convolution averages the RGB kernels of the ImageNet weights. Stride-4 and
+stride-32 features feed the skip connection and an atrous spatial pyramid
+pooling (ASPP) branch with rates 6, 12, and 18, a $1\times1$ branch, and global
+pooling. Table~\ref{tab:cnn_architecture} lists the parameter counts, read from
+the frozen checkpoint.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{Candidate A for a single-channel $512\times512$ input. Parameters are counted from the frozen checkpoint.}
+\label{tab:cnn_architecture}
+\begin{tabular}{p{0.32\linewidth}p{0.43\linewidth}r}
+\toprule
+Block & Output shape & Parameters \\
+\midrule
+MobileNetV3-Large encoder & stride 4: $24\times128\times128$; stride 32: $960\times16\times16$ & 2,971,664 \\
+ASPP & $256\times16\times16$ & 7,457,792 \\
+Low-level skip projection & $48\times128\times128$ & 1,248 \\
+Decoder convolutions & $256\times128\times128$ & 1,291,264 \\
+Pixel head and upsampling & $1\times512\times512$ & 257 \\
+Total & -- & 11,722,225 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+An auxiliary $1\times1$ convolution (256 to 1 channels) on the stride-4 decoder
+map predicts the continuous risk. It is used only in training and is not part of
+the total.
+
+Let $a_{\theta}(p)$ be the hazard logit, $b_{\theta}(p)$ the auxiliary risk
+logit, $\sigma$ the logistic function, and $q_{\theta}=\sigma(a_{\theta})$. The
+training objective is
+\begin{equation*}
+  \mathcal{L}=\mathcal{L}_{\mathrm{focal}}^{(M)}
+  +0.01\,\mathcal{L}_{\mathrm{TV}}(q_{\theta})
+  +\lambda_r\,\mathcal{L}_{\mathrm{aux}}^{(M)},\qquad \lambda_r=0.1.
+\end{equation*}
+The focal term \cite{Lin2017Focal} is computed from the logits with
+$\alpha=0.75$ and $\gamma=2$. With $q_t=q_\theta$ and $\alpha_t=\alpha$ on hazard
+pixels, and $q_t=1-q_\theta$ and $\alpha_t=1-\alpha$ elsewhere,
+\begin{equation*}
+\mathcal{L}_{\mathrm{focal}}^{(M)}=-
+\frac{\sum_p M(p)\,\alpha_t(p)\bigl(1-q_t(p)\bigr)^{\gamma}\log q_t(p)}
+{\sum_p M(p)}.
+\end{equation*}
+$\mathcal{L}_{\mathrm{TV}}$ is the total variation of the probability map. The
+auxiliary term is a masked mean of binary cross-entropy between
+$\sigma(b_{\theta})$ and the continuous target $r^{*}$:
+\begin{equation*}
+\mathcal{L}_{\mathrm{aux}}^{(M)}=-
+\frac{\sum_p M(p)\left[r^*(p)\log\sigma(b_{\theta}(p))+
+\bigl(1-r^*(p)\bigr)\log\bigl(1-\sigma(b_{\theta}(p))\bigr)\right]}
+{\sum_p M(p)}.
+\end{equation*}
+The weight $\lambda_r$ was set from a gradient-balance measurement before
+training.
+
+The optimiser is AdamW with learning rate $10^{-4}$ for the encoder and
+$10^{-3}$ for the decoder, weight decay $10^{-4}$, a five-epoch linear warm-up
+followed by cosine decay to $10^{-6}$, batch size 8, gradient clipping at 1.0,
+and mixed precision. Training augmentation consists of horizontal and vertical
+flips (probability 0.5 each), rotations in $[-15^{\circ},15^{\circ}]$ with
+reflected padding, brightness and contrast changes of up to $\pm20\%$, and
+Gaussian noise with standard deviation up to 0.02. Rotations use bilinear
+interpolation for images and continuous risk and nearest-neighbour
+interpolation for binary labels and masks. Validation and test inputs are not
+augmented.
+
+The epoch with the best mean per-site validation PR-AUC was kept, with
+early-stopping patience 15. Seed 42 gave the best epoch at 23 of 38. The run was
+interrupted at epoch 12 and resumed without the random-number state, so data
+order after that point is not bit-identical to an uninterrupted run. Appendix~B
+gives the file name and hash of the frozen checkpoint.
+Figure~\ref{fig:training} shows the training run.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/th_training.pdf}
+\caption[Training of Candidate A]{Training of Candidate A. The vertical line marks the kept epoch. Training loss keeps falling while validation loss does not, and the validation AUROC of single sites varies between epochs. Validation is the set that chose the epoch.}
+\label{fig:training}
+\end{figure}
+
+The network output is uncalibrated. On the pixels of the planned routes its
+expected calibration error is 0.159 pooled and 0.185 as a site mean on test. The planner uses the probability in place of the risk for which its cost
+was designed.
+Figure~\ref{fig:predictions} compares predicted maps with DEM hazards.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/th_predictions.pdf}
+\caption[CNN maps on one tile per validation site]{CNN maps on one tile per validation site. The tile is the one without NoData whose hazard share is closest to the mean of its site. Top: image; middle: DEM hazards in red; bottom: predicted probability. An asterisk marks the misregistered site.}
+\label{fig:predictions}
+\end{figure}
+
+\subsection{Model Candidate Selection}
+\label{sec:selection}
+Candidate A was compared with other models on the same seven validation sites
+and the same 7,823,360 pixels. The selection score is mean per-site AUROC,
+because pooled AUROC is inflated by differences between sites: a constant score
+per site, with no image, reaches a pooled AUROC of 0.769.
+Table~\ref{tab:candidates} lists the candidates.
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\caption{CNN candidates on the seven validation sites, one seed each. Differences are against the model in the second column, with 95\% site-bootstrap intervals. ``Sites'' counts sites where the candidate is higher.}
+\label{tab:candidates}
+\begin{tabular}{p{0.33\linewidth}lcp{0.27\linewidth}c}
+\toprule
+Candidate & Versus & AUROC & Difference & Sites \\
+\midrule
+Earlier CNN & -- & 0.722 & -- & -- \\
+\textbf{A}: final recipe, ImageNet & Earlier & \textbf{0.781} & $+0.059$ [$+0.015$, $+0.120$] & 7/7 \\
+B: final recipe, MAE pretraining & Earlier & 0.756 & $+0.034$ [$+0.001$, $+0.078$] & 4/7 \\
+MOMO ViT-B/16 + UNetFormer & A & 0.736 & $-0.046$ [$-0.117$, $+0.016$] & 2/7 \\
+A + MOMO, best of three fusions & A & 0.776 & $-0.005$ [$-0.040$, $+0.029$] & 5/7 \\
+Final recipe at 1024-px input & A & 0.803 & $+0.022$ [$-0.001$, $+0.057$] & 5/7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+MOMO is one model: a ViT-B/16 encoder pretrained on Mars orbital images
+\cite{Purohit2026MOMO} with a UNetFormer decoder \cite{Wang2022UNetFormer},
+fine-tuned on our labels. A pre-registered rule kept Candidate A because
+no fusion exceeded its 0.781. Section~\ref{sec:res-momo} compares the two models
+in detail.
+
+The last row is the same architecture fed with a $1024\times1024$ image of the
+same ground area, at twice the DEM grid resolution. The output stays
+$512\times512$. Its site-mean AUROC is higher by $0.022$ with an interval that
+includes zero, while its pooled AUROC is lower (0.821 against 0.853). Its
+validation routes were better: corridor success was higher by 0.021 [0.012,
+0.027] as a site mean, at 7 of 7 sites. An exploratory test run of
+another epoch of that model (epoch 8, chosen on pooled PR-AUC and not by the
+registered rule) gave $+0.006$ [$-0.004$, $+0.019$] on 13 sites. It
+doubles the GPU inference time (26.0 against 13.6~ms on validation). The
+design rule of this experiment was drafted but not entered in the project's decision
+record before training, and the exploratory test run has no entry there. The project kept Candidate A as the
+final CNN, so the 1024-pixel model is a
+candidate that may be better on validation and was not adopted.
+
+Repeated comparison on seven sites favours idiosyncrasies of those sites, and a
+single final test interval does not show that selection uncertainty.
+
+\section{Planning Efficiency: Graph, Corridor, and Search}
+\label{sec:graph}
+
+\subsection{Risk-Guided Superpixel Partition}
+\label{sec:partition}
+Each tile is partitioned with SLIC \cite{Achanta2012SLIC} under a budget that
+follows the CNN map. Let $\kappa_b\in[0,1]$ be the mean of $q_\theta$ over block
+$b$ of a $16\times16$ grid of $32\times32$-pixel blocks. It is a cue for
+predicted risk; no DEM quantity enters. With budget scale $\beta$,
+\begin{equation*}
+  n_b=\max\!\Bigl(1,\ \operatorname{round}\bigl(\beta\,(1+3\,\kappa_b^{1.5})\bigr)\Bigr),
+  \qquad
+  B=\sum_{b=1}^{256}n_b,\qquad
+  K_0=\max\bigl(80,\lfloor0.4B\rfloor\bigr).
+\end{equation*}
+The partition is built in three steps:
+\begin{enumerate}[leftmargin=1.6em]
+    \item \textbf{Coarse pass.} Grayscale SLIC on $I$ with $K_0$ segments,
+    compactness 10, and $\sigma=1$. The budget sets how many segments exist and
+    has no influence on where they lie.
+    \item \textbf{Refinement.} In each block with $\kappa_b>0.60$, every
+    superpixel that has more than 200 pixels and its centroid in the block is
+    re-segmented by masked SLIC into
+    $\max(2,\lfloor n_b/|\mathcal{S}_b|\rfloor)$ parts (compactness 15,
+    $\sigma=0.5$), where $|\mathcal{S}_b|$ counts the superpixels touching the
+    block.
+    \item \textbf{Connectivity.} Fragments are merged into their most frequent
+    neighbour so that each superpixel is 4-connected.
+\end{enumerate}
+
+Figure~\ref{fig:partition} shows a tile where the last two steps act and one where
+they do not.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/th_partition.pdf}
+\caption[Partition at $\beta=0.5$ on two validation tiles]{Partition at $\beta=0.5$ on two validation tiles. (a) CNN map; (b) block means $\kappa_b$, with the 34 of 256 blocks above 0.60 outlined; (c) the resulting 124 regions; (d) another tile without refinement and with 100 regions.}
+\label{fig:partition}
+\end{figure}
+
+The validation sweep used $\beta\in\{0.5,1,2,3,4\}$, and $\beta=0.5$ was fixed
+before the test run. At this setting $n_b\in\{1,2\}$,
+$K_0\in[102,204]$, and refinement is always a split into two parts.
+\textbf{On 7,121 of 9,741 test tiles (73.1\%) no superpixel is refined}, and the
+partition is plain SLIC with exactly 100 regions. Intensities lie in $[0,1]$, so
+at compactness 10 the spatial term dominates and those partitions are close to a
+square grid. The adaptive mechanism therefore acts on 26.9\% of test tiles.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Superpixel budgets and node counts.}
+\label{tab:graph-budget}
+\begin{tabular}{p{0.24\textwidth}cp{0.22\textwidth}p{0.37\textwidth}}
+\toprule
+Split & $\beta$ & Mean nodes per tile & Additional record \\
+\midrule
+Validation sweep & 0.5 & 115.6 & Median 100; fixed for test \\
+Validation sweep & 1.0 & 179.8 & Median 144 \\
+Validation sweep & 2.0 & 365.6 & Median 324 \\
+Validation sweep & 3.0 & 537.0 & Median 441 \\
+Validation sweep & 4.0 & 711.4 & Median 576 \\
+Final test & 0.5 & 110.9 & Median 100, p90 136, maximum 385 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The stored graph files also contain 11-dimensional node features and
+nearest-neighbour edges from the earlier GNN work, with extra links that join
+disconnected components (108 test graphs). The evaluated planner reads only the
+partition from these files and builds its own region graph
+(Section~\ref{sec:corridor}). That graph is always connected because the regions
+tile the image.
+
+\subsection{Uniform Controls}
+\label{sec:uniform}
+Two uniform partitions test whether the partition matters. They differ in
+matching and in the split on which they were run.
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{Matched uniform SLIC (validation only):} plain SLIC with
+    the same compactness and $\sigma$, sized to within $\pm10\%$ of the adaptive
+    node count on every tile (median ratio 1.000, range 0.90--1.10). This is the
+    matched-size control for adaptivity.
+    \item \textbf{Square grid, \texttt{grid\_k1} (validation and test):} square
+    cells with side $\operatorname{round}(\sqrt{512^2/n})$ for an adaptive count
+    $n$. Rounding and partial border cells raise the count. On test the grid has
+    a median of 121 cells against 100 superpixels, a median ratio of 1.21, and
+    only 11.6\% of tiles fall within $\pm10\%$. It tests whether the result needs
+    superpixels at all, at a larger cell count.
+\end{itemize}
+On tiles without refinement the matched uniform SLIC and the adaptive partition
+are identical at $\beta=0.5$, so the comparison carries information only on
+refined tiles. Section~\ref{sec:res-adaptive} reports those separately.
+
+\subsection{Coarse Route, Corridor, and Pixel Refinement}
+\label{sec:corridor}
+Nodes of the region graph are superpixels. Edges join superpixels that share a
+boundary under 4-connectivity. Let $\mu_i$ be the rounded centroid of region
+$S_i$, moved to its nearest own pixel if it falls outside the region, and let
+$c(p)$ be the cost per unit length from Section~\ref{sec:cost}. The weight of an
+edge is the planning cost of the Bresenham line between the centroids,
+\begin{equation*}
+  w_{ij}=\sum_{(p,p')\in\mathrm{Bres}(\mu_i,\mu_j)}\ell(p,p')\,
+  \frac{c(p)+c(p')}{2},
+\end{equation*}
+with step length $\ell\in\{1,\sqrt{2}\}$. The coarse route $\pi_c$ is the
+shortest path between the regions of $s$ and $g$, found with Dijkstra's
+algorithm \cite{Dijkstra1959} without a heuristic.
+
+Let $\pi$ be the polyline from $s$ through the centroids of $\pi_c$ to $g$. The
+corridor contains every region under this polyline and the touching neighbours
+of those regions:
+\begin{equation*}
+ R_0=\{i:S_i\cap\operatorname{raster}(\pi)\neq\emptyset\},\qquad
+ R_1=R_0\cup\mathcal{N}(R_0),\qquad
+ C_1=\bigcup_{i\in R_1}S_i.
+\end{equation*}
+The seed set holds all regions under the line, because a line between two
+centroids can cross a third region. $C_1$ is a set of pixels of the tile
+$\Omega$. The DEM mask $M$ does not enter. On test, $C_1$ covers a median of
+24.6\% of the tile (p10 17.0\%, p90 33.9\%).
+Figure~\ref{fig:corridor-steps} shows the steps on one tile, and
+Figure~\ref{fig:corridor-success} compares the resulting route with the references on another.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{images/th_corridor_steps.pdf}
+\caption[Coarse-to-fine planning on a validation tile (\texttt{Volcanic\_046700})]{Coarse-to-fine planning on a validation tile (\texttt{Volcanic\_046700}). (a) Region graph with the coarse route in blue; (b) regions under the polyline; (c) these regions and their neighbours, 32\% of the tile; (d) pixel route found inside the corridor. The corridor area and the expansion count equal the stored run.}
+\label{fig:corridor-steps}
+\end{figure}
+
+With $J(\tau)$ the path cost and $\mathcal{P}_{D}(s,g)$ the 8-connected paths
+inside $D$, the two predicted-map arms are
+\begin{equation*}
+  \tau_{\mathrm{corr}}=\arg\min_{\tau\in\mathcal{P}_{C_1}(s,g)}
+  J(\tau),\qquad
+  \tau_{\mathrm{px}}=\arg\min_{\tau\in\mathcal{P}_{\Omega}(s,g)}
+  J(\tau).
+\end{equation*}
+They use the same cost field and differ only in the search domain. The search
+runs on the bounding box of the domain with outside pixels set to infinite cost,
+using \texttt{MCP\_Geometric} from scikit-image. This is Dijkstra's algorithm
+stopped at the goal; it has no heuristic. Diagonal moves are allowed wherever
+both cells are in the domain, and corner cutting is not checked.
+
+\paragraph{Feasibility and cost bound.} Since $C_1\subseteq\Omega$ and
+$\operatorname{raster}(\pi)\subseteq C_1$ is itself an 8-connected path from $s$
+to $g$,
+\begin{equation*}
+  J(\tau_{\mathrm{px}})\;\le\;J(\tau_{\mathrm{corr}})\;\le\;
+  J(\operatorname{raster}(\pi)).
+\end{equation*}
+The corridor always contains a route because all costs are finite, which agrees
+with the measured found rate of 1.000. It does not guarantee the full-map
+optimum.
+
+\paragraph{Reference planners.}
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{Straight line:} the start--goal segment, scored like a route.
+    \item \textbf{Full-map pixel search (\texttt{px}):} Dijkstra on the whole
+    tile with the same cost field. It isolates the corridor restriction.
+    \item \textbf{Full-map and corridor A*:} the goal-directed
+    reference for search effort and time, described next. Its routes cost the
+    same as those of Dijkstra on the same domain, so it does not change success.
+    \item \textbf{True-map oracle:} Dijkstra on the whole tile with the cost of
+    the DEM-derived risk $r^{*}$. The oracle minimises cost, so it is a
+    reference and not an upper bound on success.
+\end{itemize}
+
+\paragraph{Pixel A*.} A* \cite{Hart1968Astar} uses a C implementation with a
+binary heap, 8 neighbours, and double precision (\texttt{gcc -O2}). With
+$d_r,d_c$ the row and column distances to the goal and $c_{lo}$ the minimum cost
+over the searched cells,
+\begin{equation*}
+  h(p)=c_{lo}\bigl[\max(d_r,d_c)+(\sqrt{2}-1)\min(d_r,d_c)\bigr].
+\end{equation*}
+A move of length $\ell$ costs at least $\ell\,c_{lo}$ and the bracket changes by
+at most $\ell$ along it, so $h$ is admissible and consistent. The same code with
+$h=0$ is Dijkstra's algorithm, so the A* and Dijkstra times of this engine differ
+only in the heuristic. On the first route of every test tile, the A* cost agreed
+with \texttt{MCP\_Geometric} to $10^{-9}$ and the expansion count lay in the
+exact A* bracket.
+Figure~\ref{fig:expansions} shows the searched area for one route.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/th_expansions.pdf}
+\caption[Cells closed by four searches for the route of Figure~\ref{fig:corridor-steps}]{Cells closed by four searches for the route of Figure~\ref{fig:corridor-steps}. Counts are the stored counts; the shaded areas were recomputed and agree with them to 0.2\%. The corridor removes sideways search, and the heuristic removes search behind the start.}
+\label{fig:expansions}
+\end{figure}
+
+A separate diagnostic concerns the \emph{superpixel-graph} A* of the earlier GNN
+pipeline. Its first heuristic mixed pixel and normalised units, overestimated the
+cost-to-go by a median factor of 165.7, and returned the optimum on 4 of 50
+validation graphs. The corrected heuristic is admissible and returned the optimum
+on 50 of 50. The final pipeline does not use that planner.
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.80\linewidth]{images/panel_craters_success.png}
+\caption[Validation tile where the corridor route is hazard-free and the straight line spends about 4~m in hazards]{Validation tile where the corridor route is hazard-free and the straight line spends about 4~m in hazards. The partition has 124 regions, with refinement in the high-risk area on the left. (a) Image with DEM hazards; (b) CNN map; (c) partition and one-ring corridor; (d) routes. The tile was chosen as an example and its routes reproduce the stored run.}
+\label{fig:corridor-success}
+\end{figure}
+
+\subsection{Cost Settings}
+\label{sec:cost}
+The planner sees only $q_\theta$. The cost per unit length inside a pixel is
+\begin{equation*}
+  c(p)=\frac{e^{\,3m\,r(p)}\bigl(0.25+0.6\,r(p)\bigr)}{L},\qquad
+  L=512\sqrt{2},
+\end{equation*}
+where $r(p)=q_\theta(p)$ for the deterministic settings, and a pixel without a
+finite prediction gets $r(p)=1$. A move of length $\ell$ between 8-neighbours
+costs $\ell\,(c(p)+c(p'))/2$, and $J(\tau)$ sums these moves. Costs are soft: no
+pixel is impassable. Four settings were evaluated:
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{dist:} $m=0.5$, closer to the shortest route.
+    \item \textbf{base:} $m=1$, the default.
+    \item \textbf{safe:} $m=4$, which avoids predicted risk strongly.
+    \item \textbf{unc:} $m=1$ with
+    $r=\operatorname{clip}(\bar q+\kappa\sigma_q,0,1)$, $\kappa=1$, from ten
+    Monte Carlo Dropout passes (seed 0).
+\end{itemize}
+A pixel with $q=1$ costs about 68 times a pixel with $q=0$ under \texttt{base},
+15 times under \texttt{dist}, and $5.5\times10^{5}$ times under \texttt{safe}.
+
+For the uncertainty setting, with $q^{(t)}$ the output of pass $t$ and $T=10$,
+\begin{equation*}
+  \bar q(p)=\frac{1}{T}\sum_{t=1}^{T}q^{(t)}(p),\qquad
+  \sigma_q(p)=\sqrt{\frac{1}{T}\sum_{t=1}^{T}
+  \bigl(q^{(t)}(p)-\bar q(p)\bigr)^2}.
+\end{equation*}
+The standard deviation divides by $T$ (\texttt{numpy.std}). The only stochastic
+layer is the dropout of rate 0.5 after the ASPP projection; batch normalisation
+stays in evaluation mode. Because $\bar q$ differs from the deterministic
+prediction, this setting changes the mean map as well as adding an uncertainty
+penalty, and its comparison with \texttt{base} mixes the two.
+Figure~\ref{fig:settings-tile} gives an example where the settings differ.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{images/th_settings_tile.pdf}
+\caption[Cost settings on the tile of Figure~\ref{fig:corridor-steps}]{Cost settings on the tile of Figure~\ref{fig:corridor-steps}. (a) Mean and (b) standard deviation of ten MC Dropout passes; (c) corridor routes of the four settings. \texttt{safe} takes a long detour, and the other three stay close together.}
+\label{fig:settings-tile}
+\end{figure}
+
+The settings were measured on validation and fixed before the test run. All four were measured there at $\beta=1$ and only \texttt{base} at
+$\beta=0.5$.
+
+\section{Shared Evaluation Methodology}
+\label{sec:evaldesign}
+
+\subsection{Route-Pair Protocol}
+The test protocol uses 20 start--goal pairs per tile with random seed 0, which
+gives 194,820 pairs on 9,741 tiles. Validation has 76,400 pairs on 3,820 tiles.
+Both endpoints lie on valid, non-hazardous pixels ($M=1$, $H^{*}=0$), are at
+least 200 pixels apart, and lie in different superpixels. A pair is \emph{hard}
+when the straight segment between its endpoints crosses at least one hazard
+pixel and \emph{easy} otherwise; 72.6\% of test pairs and 67.4\% of validation
+pairs are hard. No test tile fell short of 20 pairs.
+
+Every arm and setting uses the same pair identifiers, so comparisons are paired
+at the query level. Pair outcomes stay clustered within tiles and sites, which
+is why the statistics resample sites.
+
+\subsection{Metrics}
+The primary metric is hazard-free route success. Routes are 8-connected pixel
+chains, rasterised with Bresenham's algorithm where a segment is given. For a
+route $\tau$ and DEM truth,
+\begin{equation*}
+S(\tau)=\mathbf{1}\!\left\{\tau\text{ is found}\;\land\;
+H^{*}(p)=0\;\;\forall p\in\tau\text{ with }M(p)=1\right\}.
+\end{equation*}
+NoData pixels on a route are not counted as hazards. A stricter variant that
+also requires every route pixel to be valid agrees to three decimals on validation. A route that is not found scores zero.
+
+Under the same pairs and cost setting,
+\begin{equation*}
+\Delta_{\mathrm{abs}}=\bar S_{\mathrm{px}}-\bar S_{\mathrm{corr}},\qquad
+\Delta_{\mathrm{map}}=\bar S_{\mathrm{oracle}}-\bar S_{\mathrm{px}}.
+\end{equation*}
+$\Delta_{\mathrm{abs}}$ is the success lost to the corridor restriction and
+$\Delta_{\mathrm{map}}$ the success lost to the predicted map. This is an
+operational split under one cost function.
+
+The tolerance score relaxes the strict rule. With pixel size $d$ and hazard
+length
+\begin{equation*}
+  H(\tau)=d\sum_{(p,p')\in\tau}\ell(p,p')\,\frac{H^{*}(p)+H^{*}(p')}{2},
+\end{equation*}
+$S_X(\tau)=\mathbf{1}\{H(\tau)\le X\}$ for $X\in\{0,5,10\}$~m. No value of $X$
+is called safe.
+
+Search effort is the number of expansions. For Dijkstra it is the number of
+cells settled no later than the goal, and for A* the number of cells closed,
+goal included. The saving of the corridor is the per-route ratio of full-map to
+corridor expansions, reported as a median.
+
+Secondary route metrics are route length, length and cost relative to the
+oracle, and hazard length on failed routes. Map quality is reported as
+per-site AUROC and PR-AUC (primary) and pooled AUROC and PR-AUC. At $p\ge0.5$
+the map metrics treat \emph{safe} as the positive class; hazard precision
+and recall are given next to them.
+
+\subsection{Statistical Protocol}
+\begin{itemize}[leftmargin=1.3em]
+    \item 95\% confidence intervals use location-level bootstrap resampling
+    with 2,000 resamples and seed 0, because pairs and tiles within a location
+    are not independent.
+    \item Paired comparisons use location-level statistics, including
+    Wilcoxon signed-rank tests across locations. With seven validation
+    locations, the minimum attainable two-sided $p$-value is
+    $2/2^7=0.0156$; for 14 test locations the corresponding floor is
+    $2/2^{14}\approx0.00012$. This site-count limitation accompanies all
+    reported $p$-values.
+    \item Pair-pooled and equal-location-weighted success are reported
+    separately because they weight the evaluation units differently.
+\end{itemize}
+Location-level resampling reflects the geographic unit to which the results
+are intended to generalize. Pair-pooled summaries weight sites according to
+their number of evaluated queries, whereas equal-location summaries give each
+site equal weight. Reporting both makes that weighting choice visible rather
+than allowing a few larger sites to dominate the headline result.
+
+For location $\ell$, let $P_{\ell}$ be its set of evaluated pairs and
+$S_{\ell k}$ the binary success on pair $k$. Pair-pooled and equal-location
+success are, respectively,
+\begin{equation*}
+  \widehat S_{\mathrm{pool}}=
+  \frac{\sum_{\ell=1}^{L}\sum_{k\in P_{\ell}}S_{\ell k}}
+       {\sum_{\ell=1}^{L}|P_{\ell}|},\qquad
+  \widehat S_{\mathrm{loc}}=\frac{1}{L}\sum_{\ell=1}^{L}
+  \frac{1}{|P_{\ell}|}\sum_{k\in P_{\ell}}S_{\ell k}.
+\end{equation*}
+For each confidence interval, $L$ locations are sampled with replacement
+2,000 times (seed 0), and the 2.5th and 97.5th percentiles of the resulting
+bootstrap estimates define the reported 95\% interval. For paired method
+deltas, the same resampled locations are used for both methods.
+
+\subsection{Test Integrity Protocol}
+The final test was run once under a frozen protocol: checkpoint hash check,
+graph-integrity and leakage checks, pair-file checks, sharded route computation,
+and one readout. Budget and settings were fixed from validation before any test
+graph existed. The later caution-zone run re-planned all 194,820 corridor routes and
+reproduced the final test exactly. The A* run added search counts and times to fixed
+routes.
+Chapter~\ref{chap:dataset} lists all five uses of the test split.
+
+One of the five \texttt{unc} shards stopped when the 16~GB machine ran out of
+memory. It had written no output and was re-run alone with the same command and
+code.
+
+Post-hoc statistics are descriptive. They were computed on 25 November 2026 from the stored
+route files and are marked \emph{post hoc} in Chapter~\ref{chap:evaluation}.
+
+\section{Development Studies}
+\label{sec:negative}
+The following studies came before the final pipeline and are not part of it.
+Unless stated otherwise they were run on validation with the earlier CNN of
+Table~\ref{tab:candidates} and budget scale 1, so their success values are not comparable with the test
+results. A lack of improvement here does not show that a method fails elsewhere.
+
+\begin{description}[leftmargin=1.8em,style=nextline]
+    \item[Node-level GNN refinement.] Six variants
+    with three seeds each were compared with the superpixel mean of the CNN map.
+    None exceeded that baseline (AUROC 0.9208), and a per-node MLP without
+    message passing tied every GNN. A planned repeat of nine runs on the newer
+    CNN was stopped by the project after one run.
+    \item[Uncertainty.] For node risk, a seed ensemble had lower
+    raw calibration error than MC Dropout (0.029 against 0.040; CNN baseline
+    0.233). On 38,200 validation pairs an added pixel-level ensemble uncertainty
+    term did not raise route success and lowered it at large weights (full-map
+    search, 0.390 falling to 0.330 as $\kappa$ rose from 0.5 to 8).
+    \item[Map-error study.] Synthetic corruptions of the true risk map were used for
+    planning on 38,200 validation pairs. At an interpolated global AUROC of
+    0.90, five corruption families gave site-mean success between 0.461 (small
+    hazards missed) and 0.727 (hazards dilated). The kind of error matters at
+    equal AUROC. AUROC near the oracle route did not predict success better than
+    global AUROC (Spearman 0.465 against 0.446, difference $+0.019$ [$-0.013$,
+    $+0.061$]).
+    \item[Corridor judge.] A GNN that ranks 11 candidate corridors, with
+    three training seeds, gained $+0.0076$ [$+0.0004$, $+0.0150$] in success on
+    38,200 validation pairs ($p=0.219$ over seven sites). The practical-gain
+    criterion set in advance was $+0.02$. Median time per pair rose from 58.8 to
+    762.1~ms. A fixed cautious setting gained $+0.011$.
+    \item[Hazard buffer.] A buffer chosen on training routes (threshold
+    0.5, radius 2~px) changed success by $+0.0003$ [$-0.0004$, $+0.0011$]. A
+    margin calibrated to cover at least half of the hazard pixels marked 68\% of
+    valid pixels and changed success by $-0.026$ [$-0.052$, $-0.008$].
+    \item[Earlier A* comparison.] With the earlier CNN and a pure-Python A*
+    the corridor closed 1.66 times [1.48, 1.94] fewer cells than full-map A*.
+    The criterion set in advance was 2.0. Section~\ref{sec:res-corridor}
+    repeats the comparison on the final system.
+\end{description}
+
+The stored graphs, physics-similarity attention, and legacy region-edge cost of
+the earlier GNN pipeline are not needed to
+reproduce the results of this thesis.
+
+\section{Implementation and Reproducibility}
+Hardware is an NVIDIA RTX 3060 Ti (8~GB) and an AMD Ryzen 5 5600X. Software is
+Python 3.12.13, PyTorch 2.5.1 with CUDA 12.1, and PyTorch Geometric 2.7.0. Every
+stage was timed separately, alone on the machine, as a median over 700 test
+tiles (50 per site) and three repeats. Section~\ref{sec:res-time} reports the
+times and break-even counts. The C engine for A* is compared only with itself;
+its times are not mixed with those of scikit-image.
+
+The runs used an uncommitted working tree. The code was committed afterwards and
+tagged \texttt{thesis-2026-11-26}, which is the state after the last run. The stored
+test routes were reproduced exactly after the last edits to the planner. Appendix~B
+gives the run records, the driver versions, the command lines, and what the tag does
+and does not show.
+
+\section{Limitations}
+\label{sec:limitations}
+\begin{enumerate}[leftmargin=1.6em]
+    \item \textbf{Single body.} Only Mars HiRISE sites are evaluated, with no
+    in-situ validation.
+    \item \textbf{Proxy labels.} Labels inherit DEM resolution, noise, facets,
+    non-detrended roughness, NoData fill, and registration error. Three
+    evaluation sites are misregistered.
+    \item \textbf{Few sites.} Seven validation and 14 test sites. Overlapping
+    tiles add no independent sites.
+    \item \textbf{Test exposure.} The test split was scored five times
+    (Chapter~\ref{chap:dataset}).
+    \item \textbf{One CNN seed, resumed once.} No estimate of seed-to-seed
+    variance exists for the final CNN, and the resume was not bit-exact.
+    \item \textbf{Validation reuse.} The CNN recipe, CNN choice, budget,
+    settings, and caution-zone thresholds all used the same seven sites.
+    \item \textbf{Uncalibrated probability.} The planner uses the probability as
+    risk.
+    \item \textbf{Soft costs.} Hazards are never forbidden, so every query
+    returns a route. A hard-constraint planner would trade success against
+    feasibility.
+    \item \textbf{Reference oracle.} The oracle depends on the cost function.
+    \item \textbf{A* engine.} The compiled A* is our own C code and the cost has
+    a wide range, so the heuristic is weak. A better heuristic or queue would
+    lower both sides of the ratio.
+    \item \textbf{Desktop timing.} No flight processor, energy, power, thermal,
+    or fault-tolerance measurement was made.
+    \item \textbf{Tile scale.} Routes stay inside one 512-pixel tile (median
+    length 366~m). Larger areas were not tested.
+    \item \textbf{No vehicle model.} Slip, steering, dynamics, localisation, and
+    closed-loop driving are not represented.
+    \item \textbf{Post-hoc statistics.} Some intervals were computed after the
+    test run from stored files and are descriptive.
+    \item \textbf{Code state.} Runs used an uncommitted working tree.
+\end{enumerate}
+
+\section{Future Work}
+\label{sec:futurework}
+\begin{itemize}[leftmargin=1.3em]
+    \item \textbf{Better maps.} Almost all of the gap to the oracle is on the
+    map side, so perception is where safety can be gained. The 1024-pixel input
+    is one option, and it needs several seeds.
+    \item \textbf{Larger areas.} The completed 1024-pixel experiment doubled the
+    input resolution over the same ground. A tile that covers more ground has
+    not been tested, and it is the setting where a corridor should help most.
+    \item \textbf{More independent sites} for selection, and a fresh test set.
+    \item \textbf{Better labels} near the threshold and at misregistered sites.
+    \item \textbf{Rover-class timing,} with power and thermal behaviour.
+    \item \textbf{Vehicle dynamics} in simulation before any operational claim.
+\end{itemize}

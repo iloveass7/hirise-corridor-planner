@@ -1,0 +1,11 @@
+E026 train sp_k1: compared 81725, success mismatch 0
+{
+  "pass": true,
+  "structure": true,
+  "unique_pair_ids": true,
+  "same_pairs_per_tile": true,
+  "full_count": true,
+  "e026_coverage": true,
+  "e026_train|base|1|k1_vs_sp_k1": true
+}
+wrote D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\judge_cands_train_check.json

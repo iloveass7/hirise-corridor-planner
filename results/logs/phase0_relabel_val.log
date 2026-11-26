@@ -1,0 +1,20 @@
+Warning 3: Cannot find gdalvrt.xsd (GDAL_DATA is not defined)
+Rule physical_v3: slope>=20.0 deg or roughness>=2.0 m | 7 DEMs -> D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\labels_physical_v3
+
+  Canyon Walls_059382          px=1.012 m  hazard= 33.0%  risk_p50=0.710
+    tiles: 663 cut, validity grid mismatches: 0
+  Craters_017719               px=1.011 m  hazard= 25.1%  risk_p50=0.539
+    tiles: 839 cut, validity grid mismatches: 0
+  Dunes_022534                 px=1.000 m  hazard=  0.8%  risk_p50=0.165
+    tiles: 518 cut, validity grid mismatches: 0
+  Gullies_012459               px=1.005 m  hazard= 19.8%  risk_p50=0.363
+    tiles: 557 cut, validity grid mismatches: 0
+  Polar_057851                 px=1.000 m  hazard=  0.9%  risk_p50=0.151
+    tiles: 291 cut, validity grid mismatches: 0
+  Valleys_042016               px=1.006 m  hazard=  4.5%  risk_p50=0.285
+    tiles: 617 cut, validity grid mismatches: 0
+  Volcanic_046700              px=2.018 m  hazard=  2.6%  risk_p50=0.195
+    tiles: 335 cut, validity grid mismatches: 0
+
+Manifest: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\tile_manifest_physical_v3_val.csv (3820 tiles, 0 validity mismatches)
+Done in 1.4 min. slope/roughness/validity untouched.

@@ -1,0 +1,21 @@
+Traceback (most recent call last):
+  File "D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\scripts\corridor_p0.py", line 514, in <module>
+    main()
+  File "D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\scripts\corridor_p0.py", line 510, in main
+    {"plan": run_plan, "aggregate": run_aggregate, "timing": run_timing}[args.mode](args)
+  File "D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\scripts\corridor_p0.py", line 219, in run_plan
+    T = load_tile(cfg, rec, stem, mapper, params, args.cnn_set)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\scripts\corridor_p0.py", line 102, in load_tile
+    d = torch.load(str(_abs(cfg["graph_dir"]) / cfg["split"] / f"{stem}.pt"), weights_only=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\borsh\anaconda3\envs\research\Lib\site-packages\torch\serialization.py", line 1319, in load
+    with _open_file_like(f, "rb") as opened_file:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\borsh\anaconda3\envs\research\Lib\site-packages\torch\serialization.py", line 659, in _open_file_like
+    return _open_file(name_or_buffer, mode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\borsh\anaconda3\envs\research\Lib\site-packages\torch\serialization.py", line 640, in __init__
+    super().__init__(open(name, mode))
+                     ^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\data\\processed\\graphs_recipe2\\val\\Canyon Walls_059382_r10240_c2048.pt'

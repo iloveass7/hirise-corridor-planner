@@ -1,0 +1,32 @@
+{
+  "set": "val",
+  "smoke": true,
+  "n_pairs": 280,
+  "n_timed": 7,
+  "all": {
+    "once_per_tile_s": 0.1845472999957564,
+    "break_even": {
+      "corridor_astar_vs_full_astar": {
+        "routes": 48,
+        "saving_s": 0.003919799997675036
+      },
+      "corridor_dij_vs_full_astar": {
+        "routes": 53,
+        "saving_s": 0.0034883999978774366
+      },
+      "corridor_dij_vs_full_dij": {
+        "routes": 14,
+        "saving_s": 0.013605599993752535
+      },
+      "corridor_mcp_vs_full_mcp": {
+        "routes": 8,
+        "saving_s": 0.026232699994579934
+      }
+    },
+    "share_timed_corridor_astar_slower_than_full_astar": 0.0,
+    "share_pairs_corridor_astar_more_expansions": 0.0,
+    "share_pairs_corridor_cost_higher": 0.175,
+    "median_cost_ratio_k1_over_full": 1.0,
+    "p90_cost_ratio_k1_over_full": 1.0127877177113636
+  }
+}

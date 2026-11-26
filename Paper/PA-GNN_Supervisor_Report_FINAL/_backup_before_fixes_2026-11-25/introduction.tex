@@ -1,0 +1,193 @@
+% !TEX root = main.tex
+\chapter{Introduction}
+\label{chap:introduction}
+
+\section{Background and Motivation}
+Autonomous rover navigation remains an operational challenge in planetary
+exploration. Mars drives are planned from Earth using rover and orbital
+observations; the communication delay prevents interactive, real-time control.
+Onboard autonomy supports local hazard avoidance, but long-range route selection
+continues to rely on human review.
+
+HiRISE imagery provides detailed views of Martian terrain, but coverage is
+limited relative to the planet's surface area. This motivates methods that
+derive route guidance from orbital imagery before a rover has visited a site,
+without requiring in-situ sensor data or prior traversals there.
+
+This thesis evaluates an image-based hazard map together with a planner that
+uses a compressed representation for efficient search. Its central question is
+where route-safety loss arises: in the learned map or in the graph and corridor
+abstraction used to plan over that map.
+
+The operational constraint is not only communication delay. Long-range route
+selection depends on interpreting orbital data at a scale where terrain
+features are visible, while local onboard autonomy addresses immediate
+obstacles during a drive. HiRISE imagery and stereo products support that
+planning process, but their coverage and geometric information are not
+available uniformly across Mars \cite{Maimone2006,McEwen2007,NASA2005MRO}.
+The intended role of this thesis is therefore to help compare candidate
+long-range routes, not to replace local sensing or rover operators.
+
+\ToDo{If the final defense uses quantitative mission context (drive distance per sol, Earth--Mars delay, HiRISE coverage, or MRO cost), verify each figure against a primary NASA/JPL source and cite it.}
+
+\section{Problem Statement}
+\subsection{Operational Problem}
+Given an orbital image tile and a start--goal pair, the system predicts a
+per-pixel hazard-probability field, constructs a compact terrain representation,
+and proposes a route. The route is evaluated against a higher-resolution,
+DEM-derived hazard map that is unavailable to the system at inference time.
+The intended role is long-range guidance from orbital data, complementing
+rather than replacing short-range onboard sensing. This work is an offline
+benchmark evaluation, not a deployed rover system.
+
+The information available to the planner is intentionally distinct from the
+evaluation reference. At inference, the route is selected from the image-derived
+hazard field and its planning representation; DEM-derived labels are reserved
+for training and scoring. Applying the same start--goal pairs to the full-map
+and corridor conditions makes it possible to attribute differences to the
+search restriction rather than to different route queries.
+
+\subsection{Why the Task Is Difficult}
+\begin{itemize}[leftmargin=1.3em]
+    \item Orbital imagery is indirect evidence of traversability; hazards can
+    be visually subtle or absent from the image signal.
+    \item DEM-derived labels are imperfect proxies, affected by finite spatial
+    resolution, registration error, and terrain-model artefacts.
+    \item Pixel-level classification metrics do not establish whether a
+    planned route intersects a hazard; safety must also be measured at route
+    level.
+    \item A predicted map can miss hazards, and no planner can avoid a hazard
+    that the map fails to represent.
+    \item Pixel-level search can be expensive for many start--goal queries on
+    one large tile.
+    \item A compressed graph may introduce abstraction loss by excluding
+    alternatives available to full-map search.
+\end{itemize}
+
+These difficulties interact. A missed hazard in the predicted map is a
+perception error; a safe alternative omitted by the corridor is an abstraction
+effect. Both can change the selected path, while neither is fully described by
+a pooled pixel score. The paired route comparisons in this thesis are designed
+to keep these sources distinguishable under a fixed cost formulation.
+
+\subsection{Scope and Operational Assumptions}
+The study uses Mars HiRISE imagery and labels generated under the
+\texttt{physical\_v3} rule described in Chapter~\ref{chap:dataset}. A pixel is
+hazardous when DEM-derived slope is at least $20^{\circ}$ \textbf{or}
+seven-pixel local roughness is at least $2.0$~m. NoData pixels are excluded from
+supervision and route scoring, not treated as safe. Labels cover only hazards
+resolvable at DEM scale. Claims are limited to map and route-planning
+experiments: no rover hardware, wheel--terrain interaction, localisation
+error, or closed-loop vehicle trial is modelled.
+
+The resulting claims concern the defined image, label, and planner protocol.
+A route that is safe with respect to these labels is not thereby certified
+safe for a physical vehicle: the evaluation cannot resolve features absent
+from the DEM or account for rover dynamics and local sensing.
+
+\section{Research Questions}
+\label{sec:research-questions}
+The six research questions are:
+\begin{table}[H]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\caption{Research questions guiding this thesis.}
+\label{tab:research-questions}
+\begin{tabular}{|p{0.08\textwidth}|p{0.20\textwidth}|p{0.59\textwidth}|}
+\hline
+RQ & Focus & Research question \\ \hline
+RQ1 & Map versus planner & How much route-safety loss comes from the predicted hazard map, and how much from replacing full-map pixel search with a coarse graph and restricted corridor? \\ \hline
+RQ2 & Corridor adequacy & Does a one-ring corridor preserve the safety of full-map pixel search on the same predicted map? \\ \hline
+RQ3 & Partition design & At matched node counts, does adaptive superpixel allocation improve route safety over a uniform partition, and does graph budget matter? \\ \hline
+RQ4 & Cost shaping & Do conservative risk scaling or uncertainty-aware costs improve hazard-free success over the baseline cost? \\ \hline
+RQ5 & Efficiency & What are the per-tile construction and per-route search costs, and when does repeated use make the corridor pipeline cheaper than full-map search? \\ \hline
+RQ6 & Perception limits & How well does the CNN identify DEM-derived hazards across locations, and how sensitive are route outcomes to map error and label quality near the decision threshold? \\ \hline
+\end{tabular}
+\end{table}
+Settings are selected on validation data. The frozen test evaluation confirms
+those settings and is not used to tune them.
+
+\section{Contributions}
+This thesis evaluates image-based hazard mapping and route planning on Mars
+HiRISE data. It does not introduce a new neural-network architecture or
+path-planning algorithm. Its four main contributions are:
+\begin{enumerate}[leftmargin=1.6em]
+    \item \textbf{Route-level separation of map and planning effects (RQ1--RQ2).}
+    Across 194,820 shared routes from 14 held-out sites, full-map planning
+    using the predicted map is hazard-free on 0.331 of routes, compared with
+    0.716 using the true DEM-derived map. Restricting search to a one-ring
+    corridor lowers success only from 0.331 to 0.329, while reducing the
+    search area to a median 24.6\% of each tile. This identifies map quality
+    as the larger limitation in the tested setting; it does not establish
+    equivalence between full-map and corridor search.
+    \item \textbf{Controlled comparison of planning choices (RQ3--RQ4).}
+    Adaptive and node-matched uniform partitions both achieve 0.329 test
+    success, and larger validation graphs do not improve success in the
+    tested range. Conservative risk scaling raises test success by 0.0128
+    ($p=0.049$), but increases median route length from 366~m to 412~m;
+    MC-dropout uncertainty provides no measurable gain ($\Delta=-0.0004$,
+    $p=0.347$). These comparisons show the trade-offs of the tested choices.
+    \item \textbf{Measurement of repeated-query planning efficiency (RQ5).}
+    Corridor refinement takes 11.6~ms per route versus 38.6~ms for full-map
+    search. After setup costs are included, the estimated break-even point is
+    four routes per tile with lean setup and eight with full-graph setup.
+    These are desktop measurements and estimates, not evidence of rover
+    onboard performance.
+    \item \textbf{Analysis of map quality and label limits (RQ6).}
+    Similar global AUROC can lead to different route outcomes when map errors
+    occur in different locations. In addition, 3.53\% of valid test pixels
+    lie just below the hazard threshold. These findings show why spatial map
+    errors and threshold-sensitive DEM labels matter when interpreting route
+    results.
+\end{enumerate}
+
+\section{Novelty and Research Positioning}
+The CNN, superpixels, graph representation, and shortest-path search are
+established techniques; the thesis does not claim a new standalone algorithm.
+Its novelty lies in four connected aspects of the evaluation:
+\begin{enumerate}[leftmargin=1.6em]
+    \item \textbf{Paired route-level attribution.} Shared start--goal routes
+    and DEM-derived truth compare predicted-map, full-map, and corridor
+    planning, separating map-related loss from the additional effect of
+    restricting search (Contribution 1).
+    \item \textbf{Controlled planner comparisons.} Matched partitions and
+    alternative risk costs test how planning choices affect route outcomes
+    rather than assuming that added complexity improves safety
+    (Contribution 2).
+    \item \textbf{Repeated-query efficiency accounting.} Setup and per-route
+    search costs are measured separately to show when corridor planning may
+    repay its construction cost (Contribution 3).
+    \item \textbf{Route-focused map and label analysis.} Spatial error
+    patterns and near-threshold DEM labels are considered alongside route
+    outcomes, clarifying limits that pixel scores alone may miss
+    (Contribution 4).
+\end{enumerate}
+These points describe the combined empirical contribution for the evaluated
+sites, labels, routes, and settings; they should not be read as claims that
+individual methods are new or that the results generalise to all rover
+systems.
+
+\subsection{Project Name and Evaluated Pipeline}
+\label{sec:project_name}
+The project was previously developed under the name \emph{Physics-Aware Graph
+Neural Navigation} (PA-GNN), which reflects earlier work on self-supervised
+pretraining, DEM-supervised mapping, superpixel graphs, graph attention, and
+uncertainty estimation. Those exploratory components are not part of the final
+evaluated system: the current pipeline uses a CNN hazard estimator, adaptive
+superpixels, coarse graph/corridor planning, and pixel-level search. It contains
+no trained GNN. The historical name is retained for repository continuity, not
+as a description of the final method.
+
+\ToDo{Confirm with the supervisor whether the title on the cover page or the alternative title \emph{A Lightweight Coarse-to-Fine Pipeline for Long-Range Mars Rover Route Planning from Orbital Hazard Maps} is preferred.}
+
+\section{Thesis Organisation}
+Chapter~\ref{chap:background} reviews concepts relevant to the evaluated
+pipeline and summarises the project's earlier GNN exploration. Chapter~
+\ref{chap:dataset} documents the data, labels, and split limitations.
+Chapter~\ref{chap:methodology} describes hazard prediction, planning,
+evaluation, development studies, limitations, and future work. The current
+draft ends with the methodology chapter; detailed results, discussion, and
+conclusion chapters remain to be integrated. The 1024$\times$1024 experiment
+is future work and is not included in the findings summarized here.

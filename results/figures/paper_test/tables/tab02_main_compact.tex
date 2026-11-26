@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Route safety vs baselines (base cost, all sites).}
+\label{tab:tab02_main_compact}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllll}
+\toprule
+method & n\_pairs & found\_rate & success & length\_ratio\_median & path\_len\_median\_m \\
+\midrule
+oracle (true map) & 194820 & 1.000 & 0.716 [0.548, 0.866] & 1.000 & 420.256 \\
+full-map pixel search & 194820 & 1.000 & 0.331 [0.175, 0.461] & 0.888 & 364.175 \\
+ours: superpixel corridor & 194820 & 1.000 & 0.329 [0.174, 0.460] & 0.892 & 365.800 \\
+uniform-grid corridor & 194820 & 1.000 & 0.329 [0.175, 0.460] & 0.893 & 366.018 \\
+straight line & 194820 & 1.000 & 0.274 [0.134, 0.398] & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,46 @@
+\begin{table}[t]
+\centering
+\caption{Hazard-free success on the test split (95 % location bootstrap CI, 2,000 resamples, seed 0).}
+\label{tab:tab01_main_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llllllllllllllll}
+\toprule
+setting & key & method & scope & n\_pairs & n\_loc & found\_rate & success\_pooled & success\_pooled\_ci\_lo & success\_pooled\_ci\_hi & success\_location\_mean & success\_location\_mean\_ci\_lo & success\_location\_mean\_ci\_hi & regret\_median & length\_ratio\_median & path\_len\_median\_m \\
+\midrule
+dist & oracle & oracle (true map) & all & 194820 & 14 & 1.000 & 0.716 & 0.548 & 0.866 & 0.748 & 0.594 & 0.876 & 0.000 & 1.000 & 420.256 \\
+dist & px & full-map pixel search & all & 194820 & 14 & 1.000 & 0.325 & 0.172 & 0.454 & 0.293 & 0.173 & 0.413 & 0.960 & 0.876 & 357.992 \\
+dist & sp\_k1 & ours: superpixel corridor & all & 194820 & 14 & 1.000 & 0.324 & 0.170 & 0.453 & 0.291 & 0.171 & 0.411 & 0.972 & 0.881 & 359.788 \\
+dist & grid\_k1 & uniform-grid corridor & all & 194820 & 14 & 1.000 & 0.324 & 0.170 & 0.453 & 0.291 & 0.172 & 0.411 & 0.974 & 0.881 & 360.166 \\
+base & oracle & oracle (true map) & all & 194820 & 14 & 1.000 & 0.716 & 0.548 & 0.866 & 0.748 & 0.594 & 0.876 & 0.000 & 1.000 & 420.256 \\
+base & px & full-map pixel search & all & 194820 & 14 & 1.000 & 0.331 & 0.175 & 0.461 & 0.298 & 0.176 & 0.418 & 0.964 & 0.888 & 364.175 \\
+base & sp\_k1 & ours: superpixel corridor & all & 194820 & 14 & 1.000 & 0.329 & 0.174 & 0.460 & 0.296 & 0.175 & 0.416 & 0.975 & 0.892 & 365.800 \\
+base & grid\_k1 & uniform-grid corridor & all & 194820 & 14 & 1.000 & 0.329 & 0.175 & 0.460 & 0.296 & 0.175 & 0.416 & 0.977 & 0.893 & 366.018 \\
+safe & oracle & oracle (true map) & all & 194820 & 14 & 1.000 & 0.716 & 0.548 & 0.866 & 0.748 & 0.594 & 0.876 & 0.000 & 1.000 & 420.256 \\
+safe & px & full-map pixel search & all & 194820 & 14 & 1.000 & 0.344 & 0.183 & 0.480 & 0.310 & 0.185 & 0.433 & 1.118 & 0.964 & 410.544 \\
+safe & sp\_k1 & ours: superpixel corridor & all & 194820 & 14 & 1.000 & 0.342 & 0.181 & 0.478 & 0.308 & 0.183 & 0.431 & 1.127 & 0.967 & 411.536 \\
+safe & grid\_k1 & uniform-grid corridor & all & 194820 & 14 & 1.000 & 0.342 & 0.181 & 0.478 & 0.308 & 0.183 & 0.431 & 1.130 & 0.967 & 411.955 \\
+unc & oracle & oracle (true map) & all & 194820 & 14 & 1.000 & 0.716 & 0.548 & 0.866 & 0.748 & 0.594 & 0.876 & 0.000 & 1.000 & 420.256 \\
+unc & px & full-map pixel search & all & 194820 & 14 & 1.000 & 0.331 & 0.175 & 0.461 & 0.298 & 0.175 & 0.418 & 0.962 & 0.889 & 364.394 \\
+unc & sp\_k1 & ours: superpixel corridor & all & 194820 & 14 & 1.000 & 0.329 & 0.174 & 0.460 & 0.296 & 0.173 & 0.416 & 0.974 & 0.893 & 365.996 \\
+unc & grid\_k1 & uniform-grid corridor & all & 194820 & 14 & 1.000 & 0.329 & 0.174 & 0.460 & 0.296 & 0.173 & 0.416 & 0.975 & 0.894 & 366.254 \\
+dist & oracle & oracle (true map) & without\_dropped & 168020 & 12 & 1.000 & 0.737 & 0.546 & 0.906 & 0.775 & 0.595 & 0.909 & 0.000 & 1.000 & 419.092 \\
+dist & px & full-map pixel search & without\_dropped & 168020 & 12 & 1.000 & 0.351 & 0.187 & 0.494 & 0.314 & 0.181 & 0.448 & 0.916 & 0.881 & 359.870 \\
+dist & sp\_k1 & ours: superpixel corridor & without\_dropped & 168020 & 12 & 1.000 & 0.349 & 0.186 & 0.492 & 0.312 & 0.179 & 0.446 & 0.928 & 0.886 & 361.713 \\
+dist & grid\_k1 & uniform-grid corridor & without\_dropped & 168020 & 12 & 1.000 & 0.349 & 0.186 & 0.492 & 0.312 & 0.179 & 0.446 & 0.930 & 0.887 & 362.150 \\
+base & oracle & oracle (true map) & without\_dropped & 168020 & 12 & 1.000 & 0.737 & 0.546 & 0.906 & 0.775 & 0.595 & 0.909 & 0.000 & 1.000 & 419.092 \\
+base & px & full-map pixel search & without\_dropped & 168020 & 12 & 1.000 & 0.358 & 0.192 & 0.502 & 0.320 & 0.185 & 0.456 & 0.916 & 0.893 & 366.116 \\
+base & sp\_k1 & ours: superpixel corridor & without\_dropped & 168020 & 12 & 1.000 & 0.356 & 0.191 & 0.499 & 0.318 & 0.185 & 0.454 & 0.926 & 0.897 & 367.811 \\
+base & grid\_k1 & uniform-grid corridor & without\_dropped & 168020 & 12 & 1.000 & 0.356 & 0.190 & 0.499 & 0.318 & 0.185 & 0.454 & 0.929 & 0.898 & 368.109 \\
+safe & oracle & oracle (true map) & without\_dropped & 168020 & 12 & 1.000 & 0.737 & 0.546 & 0.906 & 0.775 & 0.595 & 0.909 & 0.000 & 1.000 & 419.092 \\
+safe & px & full-map pixel search & without\_dropped & 168020 & 12 & 1.000 & 0.373 & 0.206 & 0.520 & 0.334 & 0.197 & 0.468 & 1.047 & 0.966 & 411.991 \\
+safe & sp\_k1 & ours: superpixel corridor & without\_dropped & 168020 & 12 & 1.000 & 0.372 & 0.205 & 0.518 & 0.333 & 0.195 & 0.467 & 1.057 & 0.970 & 412.984 \\
+safe & grid\_k1 & uniform-grid corridor & without\_dropped & 168020 & 12 & 1.000 & 0.372 & 0.205 & 0.518 & 0.333 & 0.196 & 0.467 & 1.060 & 0.970 & 413.444 \\
+unc & oracle & oracle (true map) & without\_dropped & 168020 & 12 & 1.000 & 0.737 & 0.546 & 0.906 & 0.775 & 0.595 & 0.909 & 0.000 & 1.000 & 419.092 \\
+unc & px & full-map pixel search & without\_dropped & 168020 & 12 & 1.000 & 0.358 & 0.193 & 0.503 & 0.320 & 0.185 & 0.456 & 0.913 & 0.894 & 366.334 \\
+unc & sp\_k1 & ours: superpixel corridor & without\_dropped & 168020 & 12 & 1.000 & 0.356 & 0.191 & 0.500 & 0.317 & 0.183 & 0.453 & 0.923 & 0.898 & 367.901 \\
+unc & grid\_k1 & uniform-grid corridor & without\_dropped & 168020 & 12 & 1.000 & 0.356 & 0.191 & 0.500 & 0.318 & 0.183 & 0.453 & 0.925 & 0.899 & 368.236 \\
+(any) & straight & straight line & all & 194820 & 14 & 1.000 & 0.274 & 0.134 & 0.398 & 0.244 & 0.132 & 0.354 & -- & -- & -- \\
+(any) & straight & straight line & without\_dropped & 168020 & 12 & 1.000 & 0.293 & 0.139 & 0.427 & 0.259 & 0.131 & 0.392 & -- & -- & -- \\
+\bottomrule
+\end{tabular}}
+\end{table}

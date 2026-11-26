@@ -1,0 +1,63 @@
+# configs/cnn.yaml
+# Stage 3 — CNN Semantic Risk Estimator
+# Betterment phase: 50-DEM dataset, per-terrain stratified splits.
+
+# --- Model ---
+model:
+  pretrained_imagenet: false
+  mae_checkpoint: "checkpoints/mae_best.pt"   # Reused from prior phase — CTX tiles unchanged
+
+# --- Training ---
+training:
+  optimizer: "AdamW"
+  lr: 1.0e-4                  # Reference value (differential LRs set in train_cnn.py:
+                              #   encoder 1e-5, decoder 1e-3 — document in methodology)
+  weight_decay: 1.0e-4
+  lr_schedule: "cosine"       # 5-epoch linear warmup → cosine annealing to eta_min=1e-6
+  batch_size: 8
+  max_epochs: 60              # Larger train set (19k tiles, 29 locs) needs full schedule
+  grad_clip: 1.0
+  use_amp: true
+
+# --- Early stopping ---
+early_stopping:
+  patience: 15                # Generous: ranking metrics can plateau noisily early
+  monitor: "val_pr_auc"       # PR-AUC is the correct metric for imbalanced (~20%) hazard data
+  mode: "max"
+
+# --- Loss ---
+# Focal + TV. Replaces legacy BCE + Dice + TV.
+# Diagnosis from prior phase: Dice term was inert (gradient near zero);
+# focal loss handles class imbalance principally (α) and emphasises hard
+# examples (γ). Reference: Lin et al., ICCV 2017.
+loss:
+  type: "focal_tv"
+  hazard_threshold: 0.7       # risk > 0.7 → positive pixel (locked decision)
+  focal_alpha: 0.75           # ~3× weighting on positives at 20% prevalence
+  focal_gamma: 2.0            # standard hard-example focusing
+  tv_coeff: 0.01              # gentle spatial smoothness prior
+
+# --- DataLoader ---
+dataloader:
+  num_workers: 2              # Windows: keep low to avoid hangs
+  pin_memory: true
+
+# --- Checkpointing ---
+checkpoints:
+  save_dir: "checkpoints"
+  best_name: "cnn_best.pt"           # best by configured monitor
+  periodic_every: 1                  # full ckpt every epoch — power-cut insurance
+  periodic_name: "cnn_epoch_{epoch:04d}.pt"
+
+# --- Logging ---
+logging:
+  results_dir: "results/stage3"
+  loss_curve_name: "cnn_loss_curve.png"
+  prediction_samples: 5
+  log_csv: "data/processed/cnn_train_log.csv"
+
+# --- Ablation variants (for run_ablations.py — not the headline run) ---
+ablation:
+  init_modes:
+    - "mae"        # headline
+    # imagenet, random — run later as ablation table

@@ -1,0 +1,41 @@
+D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\scripts\way2_ceiling.py:431: RuntimeWarning: invalid value encountered in divide
+  gb = (boot_means[k] - boot_means["i"]) / (boot_means["oracle"] - boot_means["i"])
+{
+  "G0": "stop_abstraction_limit",
+  "R3": "keep_centroid_routing",
+  "S": {
+    "oracle": 0.7154842931937173,
+    "i": 0.319934554973822,
+    "i_frac": 0.32479057591623034,
+    "ii": 0.34687172774869107,
+    "iii": 0.4113219895287958,
+    "v": 0.4110732984293194,
+    "i_c": 0.7010602094240838,
+    "ii_c": 0.7067670157068063,
+    "iii_c": 0.7073298429319371,
+    "v_c": 0.707238219895288
+  },
+  "gap_iii": 0.23103904698874905,
+  "gap_iii_ci": [
+    0.14833764214130526,
+    0.38144285652976273
+  ],
+  "iii_minus_ii": 0.06445026178010471,
+  "r3_share_v": -0.0008176263017469898,
+  "pairs": {
+    "total": 76400,
+    "dropped_same_superpixel": 0,
+    "kept": 76400
+  },
+  "edges": {
+    "n_tiles": 3820,
+    "mean_nodes": 197.50732984293194,
+    "mean_stored_undirected": 613.5206806282722,
+    "mean_touching_undirected": 400.4921465968586,
+    "share_stored_nontouching": 0.6094730908937303,
+    "i_path_steps": 544654,
+    "share_i_steps_nontouching": 0.6921017747046749,
+    "p_hazard_crossing_given_nontouching_step": 0.500909920521228,
+    "p_hazard_crossing_given_touching_step": 0.37412491502582024
+  }
+}

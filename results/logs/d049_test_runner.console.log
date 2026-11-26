@@ -1,0 +1,10 @@
+{"busy": false, "reasons": [], "cpu_percent_1s": 0.4, "nvidia_smi_error": null, "time": "2026-11-25T18:38:49"}
+[2026-11-25 18:38:49] D049 split=test
+RUN conda run --no-capture-output -n research python scripts/final_map_metrics.py --split test --final_test --out_prefix results/tables/final_map_test
+RUN conda run --no-capture-output -n research python scripts/route_caution_zones.py --mode plan --split test --final_test --num_shards 5 --shard_index 0 --out_prefix results/tables/fp_caution
+RUN conda run --no-capture-output -n research python scripts/route_caution_zones.py --mode plan --split test --final_test --num_shards 5 --shard_index 1 --out_prefix results/tables/fp_caution
+RUN conda run --no-capture-output -n research python scripts/route_caution_zones.py --mode plan --split test --final_test --num_shards 5 --shard_index 2 --out_prefix results/tables/fp_caution
+RUN conda run --no-capture-output -n research python scripts/route_caution_zones.py --mode plan --split test --final_test --num_shards 5 --shard_index 3 --out_prefix results/tables/fp_caution
+RUN conda run --no-capture-output -n research python scripts/route_caution_zones.py --mode plan --split test --final_test --num_shards 5 --shard_index 4 --out_prefix results/tables/fp_caution
+RUN conda run --no-capture-output -n research python scripts/route_caution_zones.py --mode aggregate --split test --final_test --num_shards 5 --out_prefix results/tables/fp_caution
+[2026-11-25 19:09:01] D049 test done

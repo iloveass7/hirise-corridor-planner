@@ -1,0 +1,4 @@
+val shard 0/1: 3820 tiles | 10 pairs/tile | device cuda | torch threads 4
+10/3820 tiles | last 3.5 s | 0.6 min | ETA 217.2 min
+20/3820 tiles | last 2.8 s | 1.0 min | ETA 197.0 min
+30/3820 tiles | last 3.4 s | 1.6 min | ETA 197.6 min

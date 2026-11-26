@@ -1,0 +1,1141 @@
+{
+  "n_pairs": 38200,
+  "n_tiles": 3820,
+  "n_shards": 2,
+  "smoke": false,
+  "d014_check": {
+    "tol": 0.0001,
+    "per_location": {
+      "Canyon Walls_059382": {
+        "ours": 0.6222387389664229,
+        "d014": 0.6222383729365117,
+        "diff": 3.6602991115852745e-07
+      },
+      "Craters_017719": {
+        "ours": 0.8859795550697157,
+        "d014": 0.8859796784165617,
+        "diff": -1.2334684595938228e-07
+      },
+      "Dunes_022534": {
+        "ours": 0.685830654053066,
+        "d014": 0.6858326929210012,
+        "diff": -2.0388679352612016e-06
+      },
+      "Gullies_012459": {
+        "ours": 0.64717056336355,
+        "d014": 0.6471709754495258,
+        "diff": -4.1208597578723527e-07
+      },
+      "Polar_057851": {
+        "ours": 0.5568088478647131,
+        "d014": 0.5568094461036552,
+        "diff": -5.982389421621548e-07
+      },
+      "Valleys_042016": {
+        "ours": 0.801451562338363,
+        "d014": 0.8014519867451666,
+        "diff": -4.244068035896831e-07
+      },
+      "Volcanic_046700": {
+        "ours": 0.8555227054365179,
+        "d014": 0.8555239342561137,
+        "diff": -1.2288195958554127e-06
+      }
+    },
+    "max_abs_diff": 2.0388679352612016e-06,
+    "pass": true,
+    "enforced": true
+  },
+  "hist_completeness": {
+    "pass": true,
+    "global": {
+      "n_px_per_map": 7823360,
+      "n_dropped_nonfinite": 0,
+      "ok": true,
+      "min_per_map": 7823360.0,
+      "max_per_map": 7823360.0
+    },
+    "corridor": {
+      "n_px_per_map": 196961162,
+      "n_dropped_nonfinite": 0,
+      "ok": true,
+      "min_per_map": 196961162.0,
+      "max_per_map": 196961162.0
+    },
+    "n_e012_px": 7823360,
+    "enforced": true
+  },
+  "shard_meta": [
+    {
+      "python": "3.12.13",
+      "torch": "2.5.1+cu121",
+      "device": "cuda",
+      "torch_threads": 2,
+      "n_tiles": 1910,
+      "n_pairs": 19100,
+      "wall_s": 12702.918195486069,
+      "args": {
+        "mode": "plan",
+        "num_shards": 2,
+        "shard_index": 0,
+        "max_tiles": null,
+        "one_per_location": false,
+        "device": "cuda",
+        "threads": 2,
+        "out_prefix": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\tables\\map_quality_b"
+      },
+      "peak_wset_gb": 1.2179183959960938,
+      "peak_commit_gb": 2.5214080810546875,
+      "cuda_device": "NVIDIA GeForce RTX 3060 Ti",
+      "cudnn_allow_tf32": true,
+      "env_threads": {
+        "OMP_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "CUDA_VISIBLE_DEVICES": null
+      }
+    },
+    {
+      "python": "3.12.13",
+      "torch": "2.5.1+cu121",
+      "device": "cuda",
+      "torch_threads": 2,
+      "n_tiles": 1910,
+      "n_pairs": 19100,
+      "wall_s": 12711.24903512001,
+      "args": {
+        "mode": "plan",
+        "num_shards": 2,
+        "shard_index": 1,
+        "max_tiles": null,
+        "one_per_location": false,
+        "device": "cuda",
+        "threads": 2,
+        "out_prefix": "D:\\Physics Aware - Graphical Neural Network for Planetary Path Planning\\pa-gnn\\results\\tables\\map_quality_b"
+      },
+      "peak_wset_gb": 1.2211799621582031,
+      "peak_commit_gb": 2.521442413330078,
+      "cuda_device": "NVIDIA GeForce RTX 3060 Ti",
+      "cudnn_allow_tf32": true,
+      "env_threads": {
+        "OMP_NUM_THREADS": "2",
+        "MKL_NUM_THREADS": "2",
+        "CUDA_VISIBLE_DEVICES": null
+      }
+    }
+  ],
+  "rules": {
+    "B1_levels": [
+      0.8,
+      0.9
+    ],
+    "B1_min_diff": 0.05,
+    "n_boot": 2000,
+    "boot_seed": 0,
+    "band_px": 8,
+    "e012_px": 2048
+  },
+  "all7": {
+    "locations": [
+      "Canyon Walls_059382",
+      "Craters_017719",
+      "Dunes_022534",
+      "Gullies_012459",
+      "Polar_057851",
+      "Valleys_042016",
+      "Volcanic_046700"
+    ],
+    "B1": {
+      "levels": {
+        "0.80": {
+          "success_at_L": {
+            "noise": NaN,
+            "blur": NaN,
+            "shift": NaN,
+            "miss_small": NaN,
+            "miss_large": NaN,
+            "erode": 0.5031581617981749,
+            "dilate": NaN
+          },
+          "families_reaching": [
+            "erode"
+          ],
+          "n_reaching": 1,
+          "max_pairwise_diff": NaN,
+          "max_pair": null,
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          }
+        },
+        "0.90": {
+          "success_at_L": {
+            "noise": 0.6605780136941612,
+            "blur": NaN,
+            "shift": 0.5759530832640345,
+            "miss_small": 0.46127541064858374,
+            "miss_large": NaN,
+            "erode": 0.6336706399851327,
+            "dilate": 0.7273508703341832
+          },
+          "families_reaching": [
+            "dilate",
+            "erode",
+            "miss_small",
+            "noise",
+            "shift"
+          ],
+          "n_reaching": 5,
+          "max_pairwise_diff": 0.2660754596855995,
+          "max_pair": [
+            "dilate",
+            "miss_small"
+          ],
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          }
+        }
+      },
+      "label": "error_type_matters",
+      "min_diff": 0.05
+    },
+    "B1_corridor_x_reported_only": {
+      "levels": {
+        "0.80": {
+          "success_at_L": {
+            "noise": NaN,
+            "blur": NaN,
+            "shift": 0.42182035382923166,
+            "miss_small": NaN,
+            "miss_large": NaN,
+            "erode": 0.46277662185633284,
+            "dilate": NaN
+          },
+          "families_reaching": [
+            "erode",
+            "shift"
+          ],
+          "n_reaching": 2,
+          "max_pairwise_diff": 0.04095626802710117,
+          "max_pair": [
+            "erode",
+            "shift"
+          ],
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          }
+        },
+        "0.90": {
+          "success_at_L": {
+            "noise": 0.6526018466287246,
+            "blur": NaN,
+            "shift": 0.5845635786188853,
+            "miss_small": 0.4638795879859203,
+            "miss_large": NaN,
+            "erode": 0.6134766588290206,
+            "dilate": NaN
+          },
+          "families_reaching": [
+            "erode",
+            "miss_small",
+            "noise",
+            "shift"
+          ],
+          "n_reaching": 4,
+          "max_pairwise_diff": 0.18872225864280423,
+          "max_pair": [
+            "noise",
+            "miss_small"
+          ],
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          }
+        }
+      },
+      "label": "error_type_matters",
+      "min_diff": 0.05
+    },
+    "B2": {
+      "rho_global": 0.44574630036476504,
+      "rho_corridor": 0.4652283548100925,
+      "delta_rho": 0.019482054445327468,
+      "ci_lo": -0.013330515181493006,
+      "ci_hi": 0.06147772897053816,
+      "rho_global_ci": [
+        0.2618105263181027,
+        0.6857592799721663
+      ],
+      "rho_corridor_ci": [
+        0.2888957522973038,
+        0.6957634906637539
+      ],
+      "n_points": 182,
+      "n_points_total": 182,
+      "n_dropped_nonfinite": 0,
+      "n_boot": 2000,
+      "n_boot_finite": 2000,
+      "seed": 0,
+      "label": "corridor_auroc_not_better"
+    },
+    "B3": {
+      "cnn_july": {
+        "x": 0.6910734143859022,
+        "y": 0.43151952620907313,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_full": {
+        "x": 0.7221432324417639,
+        "y": 0.45835665695219036,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_f0": {
+        "x": 0.6985184185213562,
+        "y": 0.4422115146220418,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_f1": {
+        "x": 0.7674785581277641,
+        "y": 0.4555574107314442,
+        "residuals": {
+          "erode": -0.005156211337144556
+        },
+        "nearest": "erode",
+        "tie": [],
+        "status": "ok"
+      },
+      "cnn_f2": {
+        "x": 0.7191526814156777,
+        "y": 0.4588650483419232,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_f3": {
+        "x": 0.7617949655967164,
+        "y": 0.4489869205950461,
+        "residuals": {
+          "erode": -0.004308904011223469
+        },
+        "nearest": "erode",
+        "tie": [],
+        "status": "ok"
+      },
+      "cnn_ens": {
+        "x": 0.766126511421858,
+        "y": 0.4601059454405621,
+        "residuals": {
+          "erode": 0.0011569130340966516
+        },
+        "nearest": "erode",
+        "tie": [],
+        "status": "ok"
+      }
+    },
+    "curves_global": {
+      "noise": [
+        [
+          0.8591520673810666,
+          0.6310680568543348
+        ],
+        [
+          0.9555603256833953,
+          0.7007167112439054
+        ],
+        [
+          0.9822908905753375,
+          0.7360918544319317
+        ],
+        [
+          0.9999693773107994,
+          0.7641431517415274
+        ]
+      ],
+      "blur": [
+        [
+          0.9361273210050021,
+          0.5262999026689312
+        ],
+        [
+          0.9551293658004222,
+          0.5886144003914965
+        ],
+        [
+          0.9746500855353775,
+          0.6474215654901178
+        ],
+        [
+          0.9999693773107994,
+          0.7641431517415274
+        ]
+      ],
+      "shift": [
+        [
+          0.8063692433365326,
+          0.41603637861766646
+        ],
+        [
+          0.8215784034232628,
+          0.4382943584918642
+        ],
+        [
+          0.8508329356360553,
+          0.4833972080711567
+        ],
+        [
+          0.9999693773107994,
+          0.7641431517415274
+        ]
+      ],
+      "miss_small": [
+        [
+          0.8411913485500342,
+          0.4494509010411828
+        ],
+        [
+          0.868688193010488,
+          0.452280805363152
+        ],
+        [
+          0.9138197661476329,
+          0.46524526590722676
+        ],
+        [
+          0.9999693773107994,
+          0.7641431517415274
+        ]
+      ],
+      "miss_large": [
+        [
+          0.9205258240019335,
+          0.7380556864669175
+        ],
+        [
+          0.9691503325547229,
+          0.7499021576094874
+        ],
+        [
+          0.9999693773107994,
+          0.7641431517415274
+        ]
+      ],
+      "erode": [
+        [
+          0.7331935795954516,
+          0.44828154100716494
+        ],
+        [
+          0.7582475072431502,
+          0.44866594879637994
+        ],
+        [
+          0.9999693773107994,
+          0.7641431517415274
+        ]
+      ],
+      "dilate": [
+        [
+          0.8811622266124957,
+          0.7087428473751706
+        ],
+        [
+          0.9321209171651434,
+          0.7590800323629615
+        ],
+        [
+          0.9999693773107994,
+          0.7641431517415274
+        ]
+      ]
+    },
+    "curves_corridor": {
+      "noise": [
+        [
+          0.8712533833730287,
+          0.6310680568543348
+        ],
+        [
+          0.9642311261344348,
+          0.7007167112439054
+        ],
+        [
+          0.9867768750360791,
+          0.7360918544319317
+        ],
+        [
+          0.9999777411732241,
+          0.7641431517415274
+        ]
+      ],
+      "blur": [
+        [
+          0.9359396450261036,
+          0.5262999026689312
+        ],
+        [
+          0.9571935733534144,
+          0.5886144003914965
+        ],
+        [
+          0.9771861695000411,
+          0.6474215654901178
+        ],
+        [
+          0.9999777411732241,
+          0.7641431517415274
+        ]
+      ],
+      "shift": [
+        [
+          0.7966164967153608,
+          0.41603637861766646
+        ],
+        [
+          0.8096369446355381,
+          0.4382943584918642
+        ],
+        [
+          0.8436774181262378,
+          0.4833972080711567
+        ],
+        [
+          0.9999777411732241,
+          0.7641431517415274
+        ]
+      ],
+      "miss_small": [
+        [
+          0.8435005962636417,
+          0.4494509010411828
+        ],
+        [
+          0.8622779168261435,
+          0.452280805363152
+        ],
+        [
+          0.9044415192362597,
+          0.46524526590722676
+        ],
+        [
+          0.9999777411732241,
+          0.7641431517415274
+        ]
+      ],
+      "miss_large": [
+        [
+          0.9551100384202659,
+          0.7380556864669175
+        ],
+        [
+          0.9824713010197385,
+          0.7499021576094874
+        ],
+        [
+          0.9999777411732241,
+          0.7641431517415274
+        ]
+      ],
+      "erode": [
+        [
+          0.7778569041144052,
+          0.44828154100716494
+        ],
+        [
+          0.7906365828811905,
+          0.44866594879637994
+        ],
+        [
+          0.9999777411732241,
+          0.7641431517415274
+        ]
+      ],
+      "dilate": [
+        [
+          0.9025538575552806,
+          0.7087428473751706
+        ],
+        [
+          0.9477504392788151,
+          0.7590800323629615
+        ],
+        [
+          0.9999777411732241,
+          0.7641431517415274
+        ]
+      ]
+    },
+    "n_nonfinite_curve_points": {
+      "global": 0,
+      "corridor": 0
+    }
+  },
+  "D037": {
+    "B1": "error_type_matters",
+    "B2": "corridor_auroc_not_better",
+    "B3": "reported_only"
+  },
+  "no_canyon_walls": {
+    "locations": [
+      "Craters_017719",
+      "Dunes_022534",
+      "Gullies_012459",
+      "Polar_057851",
+      "Valleys_042016",
+      "Volcanic_046700"
+    ],
+    "B1": {
+      "levels": {
+        "0.80": {
+          "success_at_L": {
+            "noise": NaN,
+            "blur": NaN,
+            "shift": NaN,
+            "miss_small": NaN,
+            "miss_large": NaN,
+            "erode": 0.5616778461338054,
+            "dilate": NaN
+          },
+          "families_reaching": [
+            "erode"
+          ],
+          "n_reaching": 1,
+          "max_pairwise_diff": NaN,
+          "max_pair": null,
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": true
+          }
+        },
+        "0.90": {
+          "success_at_L": {
+            "noise": 0.7480523240343325,
+            "blur": NaN,
+            "shift": 0.6295584017021418,
+            "miss_small": 0.5392113570766984,
+            "miss_large": NaN,
+            "erode": 0.7095369207250968,
+            "dilate": NaN
+          },
+          "families_reaching": [
+            "erode",
+            "miss_small",
+            "noise",
+            "shift"
+          ],
+          "n_reaching": 4,
+          "max_pairwise_diff": 0.2088409669576341,
+          "max_pair": [
+            "noise",
+            "miss_small"
+          ],
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": true
+          }
+        }
+      },
+      "label": "error_type_matters",
+      "min_diff": 0.05
+    },
+    "B1_corridor_x_reported_only": {
+      "levels": {
+        "0.80": {
+          "success_at_L": {
+            "noise": NaN,
+            "blur": NaN,
+            "shift": NaN,
+            "miss_small": NaN,
+            "miss_large": NaN,
+            "erode": 0.5214847165109101,
+            "dilate": NaN
+          },
+          "families_reaching": [
+            "erode"
+          ],
+          "n_reaching": 1,
+          "max_pairwise_diff": NaN,
+          "max_pair": null,
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": true
+          }
+        },
+        "0.90": {
+          "success_at_L": {
+            "noise": 0.7403018816786936,
+            "blur": NaN,
+            "shift": 0.6402830892868765,
+            "miss_small": 0.5550077886695644,
+            "miss_large": NaN,
+            "erode": 0.683126893150019,
+            "dilate": NaN
+          },
+          "families_reaching": [
+            "erode",
+            "miss_small",
+            "noise",
+            "shift"
+          ],
+          "n_reaching": 4,
+          "max_pairwise_diff": 0.18529409300912925,
+          "max_pair": [
+            "noise",
+            "miss_small"
+          ],
+          "duplicate_x": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": false
+          },
+          "non_monotone": {
+            "noise": false,
+            "blur": false,
+            "shift": false,
+            "miss_small": false,
+            "miss_large": false,
+            "erode": false,
+            "dilate": true
+          }
+        }
+      },
+      "label": "error_type_matters",
+      "min_diff": 0.05
+    },
+    "B2": {
+      "rho_global": 0.4001441443131584,
+      "rho_corridor": 0.4338599920464624,
+      "delta_rho": 0.033715847733303994,
+      "ci_lo": -0.010268027984082106,
+      "ci_hi": 0.07465752732373203,
+      "rho_global_ci": [
+        0.18875366863575105,
+        0.7246370861202877
+      ],
+      "rho_corridor_ci": [
+        0.2138501680512778,
+        0.7266306540226669
+      ],
+      "n_points": 156,
+      "n_points_total": 156,
+      "n_dropped_nonfinite": 0,
+      "n_boot": 2000,
+      "n_boot_finite": 2000,
+      "seed": 0,
+      "label": "corridor_auroc_not_better"
+    },
+    "B3": {
+      "cnn_july": {
+        "x": 0.7001083432319445,
+        "y": 0.5027858524726768,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_full": {
+        "x": 0.7387939813543211,
+        "y": 0.5340707000792145,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_f0": {
+        "x": 0.7108505862552114,
+        "y": 0.5152095624336088,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_f1": {
+        "x": 0.7968232590310532,
+        "y": 0.5307043597799478,
+        "residuals": {
+          "erode": -0.026276386555010522
+        },
+        "nearest": "erode",
+        "tie": [],
+        "status": "ok"
+      },
+      "cnn_f2": {
+        "x": 0.7355676065614273,
+        "y": 0.5346638233672362,
+        "residuals": {},
+        "nearest": null,
+        "tie": [],
+        "status": "no_family_brackets_x"
+      },
+      "cnn_f3": {
+        "x": 0.7844953654519239,
+        "y": 0.5230890644750148,
+        "residuals": {
+          "erode": -0.0156637724972436
+        },
+        "nearest": "erode",
+        "tie": [],
+        "status": "ok"
+      },
+      "cnn_ens": {
+        "x": 0.7881351658077332,
+        "y": 0.5358601540446577,
+        "residuals": {
+          "erode": -0.008274458050670952
+        },
+        "nearest": "erode",
+        "tie": [],
+        "status": "ok"
+      }
+    },
+    "curves_global": {
+      "noise": [
+        [
+          0.8728322837583397,
+          0.7268946334492127
+        ],
+        [
+          0.9656794116338737,
+          0.7992021761897852
+        ],
+        [
+          0.9872497001577328,
+          0.8330825280086965
+        ],
+        [
+          0.9999774046434409,
+          0.8573625860312792
+        ]
+      ],
+      "blur": [
+        [
+          0.9510831084061812,
+          0.6110502383827324
+        ],
+        [
+          0.9665784798708975,
+          0.6814377657659465
+        ],
+        [
+          0.9820098311393818,
+          0.7448173668777368
+        ],
+        [
+          0.9999774046434409,
+          0.8573625860312792
+        ]
+      ],
+      "shift": [
+        [
+          0.829727303545953,
+          0.4845713507201081
+        ],
+        [
+          0.8438933034282933,
+          0.5102876113023483
+        ],
+        [
+          0.8703184074203466,
+          0.5619272103213269
+        ],
+        [
+          0.9999774046434409,
+          0.8573625860312792
+        ]
+      ],
+      "miss_small": [
+        [
+          0.830665749684225,
+          0.5227756741408068
+        ],
+        [
+          0.8568206856015802,
+          0.5260520909226718
+        ],
+        [
+          0.9041412010749932,
+          0.5404734235986525
+        ],
+        [
+          0.9999774046434409,
+          0.8573625860312792
+        ]
+      ],
+      "miss_large": [
+        [
+          0.938172541893616,
+          0.8379629062073818
+        ],
+        [
+          0.979619547168304,
+          0.847359455370948
+        ],
+        [
+          0.9999774046434409,
+          0.8573625860312792
+        ]
+      ],
+      "erode": [
+        [
+          0.7564305208386348,
+          0.5214616972886507
+        ],
+        [
+          0.7731043406020257,
+          0.5219101730427349
+        ],
+        [
+          0.9999774046434409,
+          0.8573625860312792
+        ]
+      ],
+      "dilate": [
+        [
+          0.9180422214352065,
+          0.8124875703037119
+        ],
+        [
+          0.9575426669153858,
+          0.8581675289583973
+        ],
+        [
+          0.9999774046434409,
+          0.8573625860312792
+        ]
+      ]
+    },
+    "curves_corridor": {
+      "noise": [
+        [
+          0.8834897423356836,
+          0.7268946334492127
+        ],
+        [
+          0.9725323364077,
+          0.7992021761897852
+        ],
+        [
+          0.9904930497136495,
+          0.8330825280086965
+        ],
+        [
+          0.999984125745024,
+          0.8573625860312792
+        ]
+      ],
+      "blur": [
+        [
+          0.9519560295909729,
+          0.6110502383827324
+        ],
+        [
+          0.9689613565460591,
+          0.6814377657659465
+        ],
+        [
+          0.9842227079831352,
+          0.7448173668777368
+        ],
+        [
+          0.999984125745024,
+          0.8573625860312792
+        ]
+      ],
+      "shift": [
+        [
+          0.820843239103542,
+          0.4845713507201081
+        ],
+        [
+          0.8326551147813831,
+          0.5102876113023483
+        ],
+        [
+          0.8639102532811846,
+          0.5619272103213269
+        ],
+        [
+          0.999984125745024,
+          0.8573625860312792
+        ]
+      ],
+      "miss_small": [
+        [
+          0.8371488115098668,
+          0.5227756741408068
+        ],
+        [
+          0.8529500414670435,
+          0.5260520909226718
+        ],
+        [
+          0.8951937068716802,
+          0.5404734235986525
+        ],
+        [
+          0.999984125745024,
+          0.8573625860312792
+        ]
+      ],
+      "miss_large": [
+        [
+          0.9692955345602795,
+          0.8379629062073818
+        ],
+        [
+          0.9906351969270522,
+          0.847359455370948
+        ],
+        [
+          0.999984125745024,
+          0.8573625860312792
+        ]
+      ],
+      "erode": [
+        [
+          0.7995949320183547,
+          0.5214616972886507
+        ],
+        [
+          0.8074867350721759,
+          0.5219101730427349
+        ],
+        [
+          0.999984125745024,
+          0.8573625860312792
+        ]
+      ],
+      "dilate": [
+        [
+          0.935466126994224,
+          0.8124875703037119
+        ],
+        [
+          0.9678281503274295,
+          0.8581675289583973
+        ],
+        [
+          0.999984125745024,
+          0.8573625860312792
+        ]
+      ]
+    },
+    "n_nonfinite_curve_points": {
+      "global": 0,
+      "corridor": 0
+    },
+    "note": "6-location sensitivity (D036): reported in E031, does not enter D037"
+  }
+}

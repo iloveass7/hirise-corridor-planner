@@ -1,0 +1,52 @@
+03:54:57 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+3820/3820 val tiles | device cuda
+500/3820 tiles | 0.8 min
+1000/3820 tiles | 1.7 min
+1500/3820 tiles | 2.5 min
+2000/3820 tiles | 3.3 min
+2500/3820 tiles | 4.1 min
+3000/3820 tiles | 4.9 min
+3500/3820 tiles | 5.7 min
+7823360 px from 3820 tiles (0 dropped: non-finite slope/roughness) | 6.3 min
+{'truth': 'legacy', 'auroc': 0.8429, 'prauc': 0.5718, 'prevalence': 0.1419, 'n_px': 7823360, 'n_pos': 1110315, 'auroc_ci_lo': 0.7464, 'auroc_ci_hi': 0.8827, 'prauc_ci_lo': 0.307, 'prauc_ci_hi': 0.7109, 'prauc_minus_prevalence': 0.4299, 'ci_method': 'location bootstrap n=2000'}
+{'truth': 'v3', 'auroc': 0.8374, 'prauc': 0.5819, 'prevalence': 0.1535, 'n_px': 7823360, 'n_pos': 1201026, 'auroc_ci_lo': 0.742, 'auroc_ci_hi': 0.8717, 'prauc_ci_lo': 0.3148, 'prauc_ci_hi': 0.7112, 'prauc_minus_prevalence': 0.4284, 'ci_method': 'location bootstrap n=2000'}
+{'truth': 'slope_only', 'auroc': 0.8373, 'prauc': 0.5804, 'prevalence': 0.1532, 'n_px': 7823360, 'n_pos': 1198544, 'auroc_ci_lo': 0.7417, 'auroc_ci_hi': 0.8718, 'prauc_ci_lo': 0.3152, 'prauc_ci_hi': 0.709, 'prauc_minus_prevalence': 0.4272, 'ci_method': 'location bootstrap n=2000'}
+pooled d_auroc -0.0055 d_prauc 0.0101
+Canyon Walls_059382 d_auroc -0.0031 d_prauc 0.0218
+Craters_017719 d_auroc -0.0093 d_prauc 0.004
+Dunes_022534 d_auroc 0.0057 d_prauc 0.0025
+Gullies_012459 d_auroc 0.0024 d_prauc 0.0262
+Polar_057851 d_auroc -0.0075 d_prauc 0.0005
+Valleys_042016 d_auroc -0.01 d_prauc 0.0096
+Volcanic_046700 d_auroc -0.0046 d_prauc 0.0091
+legacy truth vs stored legacy tiles: {'tiles': 3820, 'px': 7823360, 'mismatch_px': 0}
+DECISION: {
+ "verdict": "no_retrain",
+ "governing_metric": "auroc (point differences)",
+ "role": "informative only \u2014 Step 2 runs regardless and makes the final decision",
+ "auroc": {
+  "verdict": "no_retrain",
+  "pooled_drop": 0.0055449096383037855,
+  "worst_location": "Valleys_042016",
+  "worst_location_drop": 0.009998854272141644,
+  "locations_over_tol": [],
+  "locations_nan": [],
+  "tol_pooled": 0.01,
+  "tol_loc": 0.03,
+  "tol_full": 0.03
+ },
+ "prauc_informative_only": {
+  "verdict": "no_retrain",
+  "pooled_drop": -0.010116170950334347,
+  "worst_location": "Polar_057851",
+  "worst_location_drop": -0.0004740650197391956,
+  "locations_over_tol": [],
+  "locations_nan": [],
+  "tol_pooled": 0.01,
+  "tol_loc": 0.03,
+  "tol_full": 0.03
+ },
+ "smoke": false,
+ "note": ""
+}
+done in 6.7 min

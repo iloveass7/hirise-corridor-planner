@@ -1,0 +1,16 @@
+{
+  "rule": "D030",
+  "threshold": 0.5,
+  "positive_class": "safe",
+  "ckpt": "checkpoints/cnn_native_s42_best.pt",
+  "manifest": "data/processed/tile_manifest_physical_v3_val_native2.csv",
+  "partial": false,
+  "n_tiles": 3820,
+  "n_locations": 7,
+  "d014_auroc_max_abs_diff": 0.0,
+  "reference_csv": "results/tables/cnn_native_val_per_location.csv",
+  "reference_model": "new",
+  "minutes": 2.904498835404714,
+  "torch": "2.5.1+cu121",
+  "device": "cuda"
+}

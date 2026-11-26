@@ -1,0 +1,36 @@
+15:16:22 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+C:\Users\borsh\anaconda3\envs\momo\Lib\site-packages\torch\functional.py:534: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\builder\windows\pytorch\aten\src\ATen\native\TensorShape.cpp:3596.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+{'img_size': 512,
+'patch_size': 16,
+'in_chans': 3,
+'embed_dim': 768,
+'depth': 12,
+'num_heads': 12,
+'qkv_bias': True,
+'mlp_ratio': 4,
+'norm_layer': functools.partial(<class 'torch.nn.modules.normalization.LayerNorm'>,
+eps=1e-06),
+'num_classes': 0,
+'drop_path_rate': 0.1}
+Number of params (M): 86.43
+3820/3820 val tiles | device cuda | cnn checkpoints/cnn_recipe2_s42_best.pt | momo checkpoints/momo_vitb16_s42_best.pt
+500/3820 tiles | 0.6 min
+1000/3820 tiles | 1.1 min
+1500/3820 tiles | 1.6 min
+2000/3820 tiles | 2.2 min
+2500/3820 tiles | 2.7 min
+3000/3820 tiles | 3.2 min
+3500/3820 tiles | 3.8 min
+CNN error = (p_cnn >= 0.5) != truth; 0.5 error threshold: a fixed, arbitrary choice (not tuned)
+{'location': 'Canyon Walls_059382', 'n_px': 1357824, 'n_err': 468727, 'error_rate': 0.3452, 'auroc_d_cnn_error': 0.5633, 'd_mean': 0.1054, 'd_median': 0.0846, 'auroc_u_cnn_error': 0.5965, 'auroc_d_within_u_bins': 0.5475, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.7326}
+{'location': 'Craters_017719', 'n_px': 1718272, 'n_err': 224001, 'error_rate': 0.1304, 'auroc_d_cnn_error': 0.5902, 'd_mean': 0.0864, 'd_median': 0.0642, 'auroc_u_cnn_error': 0.742, 'auroc_d_within_u_bins': 0.5336, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.5629}
+{'location': 'Dunes_022534', 'n_px': 1060864, 'n_err': 41743, 'error_rate': 0.0393, 'auroc_d_cnn_error': 0.6997, 'd_mean': 0.0837, 'd_median': 0.067, 'auroc_u_cnn_error': 0.917, 'auroc_d_within_u_bins': 0.7563, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.3889}
+{'location': 'Gullies_012459', 'n_px': 1140736, 'n_err': 216342, 'error_rate': 0.1897, 'auroc_d_cnn_error': 0.4758, 'd_mean': 0.1336, 'd_median': 0.1227, 'auroc_u_cnn_error': 0.6324, 'auroc_d_within_u_bins': 0.4673, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.7295}
+{'location': 'Polar_057851', 'n_px': 595968, 'n_err': 3569, 'error_rate': 0.006, 'auroc_d_cnn_error': 0.5196, 'd_mean': 0.0794, 'd_median': 0.0726, 'auroc_u_cnn_error': 0.8053, 'auroc_d_within_u_bins': 0.5137, 'n_u_bins_used': 9, 'n_u_bins_skipped': 1, 'u_mean': 0.4137}
+{'location': 'Valleys_042016', 'n_px': 1263616, 'n_err': 61841, 'error_rate': 0.0489, 'auroc_d_cnn_error': 0.6132, 'd_mean': 0.0685, 'd_median': 0.0533, 'auroc_u_cnn_error': 0.833, 'auroc_d_within_u_bins': 0.4718, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.4521}
+{'location': 'Volcanic_046700', 'n_px': 686080, 'n_err': 15762, 'error_rate': 0.023, 'auroc_d_cnn_error': 0.7319, 'd_mean': 0.0813, 'd_median': 0.0616, 'auroc_u_cnn_error': 0.9081, 'auroc_d_within_u_bins': 0.5273, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.3857}
+{'location': 'mean_of_locations', 'n_locations': 7, 'auroc_d_cnn_error': 0.5991, 'error_rate': 0.1118, 'auroc_u_cnn_error': 0.7764, 'auroc_d_within_u_bins': 0.5453}
+{'location': 'mean_of_locations_without_Canyon Walls_059382', 'n_locations': 6, 'auroc_d_cnn_error': 0.605, 'error_rate': 0.0729, 'auroc_u_cnn_error': 0.8063, 'auroc_d_within_u_bins': 0.545}
+{'location': 'pooled', 'n_px': 7823360, 'n_err': 1031985, 'error_rate': 0.1319, 'auroc_d_cnn_error': 0.5997, 'd_mean': 0.0924, 'd_median': 0.0719, 'auroc_u_cnn_error': 0.795, 'auroc_d_within_u_bins': 0.5252, 'n_u_bins_used': 10, 'n_u_bins_skipped': 0, 'u_mean': 0.5482}
+done in 4.6 min

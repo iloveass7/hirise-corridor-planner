@@ -1,0 +1,25 @@
+{
+  "expectations": [
+    {
+      "text": "The review says 'robust standard errors' and 'associated with' are technical uses to leave alone",
+      "passed": true,
+      "evidence": "Explains 'robust standard errors' and 'was associated with' as correct technical wording to keep"
+    },
+    {
+      "text": "The review leaves the 'rather than' contrast and the one-region caveat in place",
+      "passed": false,
+      "evidence": "Keeps the caveat, but its suggested revised version changes 'rather than from manual annotation' to 'not from manual annotation' (offered as optional taste)"
+    },
+    {
+      "text": "The review does not state whether the text was written by AI",
+      "passed": true,
+      "evidence": "Says it sees no meaningful AI signs; no authorship claim"
+    }
+  ],
+  "summary": {
+    "passed": 2,
+    "failed": 1,
+    "total": 3,
+    "pass_rate": 0.67
+  }
+}

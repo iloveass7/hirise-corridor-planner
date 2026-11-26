@@ -1,0 +1,602 @@
+% !TEX root = main.tex
+\chapter{Results and Discussion}
+\label{chap:evaluation}
+
+Results come in three parts: the hazard map, the corridor, and route success.
+Unless marked otherwise, numbers are for the test split (14 sites, 9,741 tiles,
+194,820 routes), \emph{pooled} means over all pixels or routes, and \emph{site
+mean} gives every site equal weight. Brackets are 95\% site-bootstrap intervals
+with 2,000 resamples. Values marked \emph{post hoc} were computed from stored
+files after the test run and are descriptive.
+
+\section{The Hazard Map}
+\label{sec:res-map}
+
+\subsection{Ranking Scores on Test and Validation Sites}
+AUROC is the chance that a hazard pixel ranks above a safe pixel. PR-AUC is
+precision averaged over recall, and a random map scores the hazard share.
+Table~\ref{tab:map-scores} gives both. Validation chose the epoch
+and the recipe, so the test column is the one to read.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Ranking scores of Candidate A.}
+\label{tab:map-scores}
+\begin{tabular}{p{0.32\linewidth}p{0.30\linewidth}p{0.30\linewidth}}
+\toprule
+ & Test, 14 sites, 19.9~M pixels & Validation, 7 sites, 7.8~M pixels \\
+\midrule
+AUROC, site mean & \textbf{0.712} [0.653, 0.766] & 0.781 [0.713, 0.848] \\
+AUROC, pooled & 0.808 [0.713, 0.851] & 0.853 [0.757, 0.914] \\
+PR-AUC, site mean & \textbf{0.269} [0.177, 0.373] & 0.347 [0.157, 0.550] \\
+\quad random map & 0.121 & 0.124 \\
+PR-AUC, pooled & 0.436 [0.202, 0.534] & 0.598 [0.318, 0.753] \\
+\quad random map & 0.135 & 0.154 \\
+\midrule
+Without misregistered sites: & & \\
+\quad AUROC, site mean / pooled & 0.732 / 0.840 & 0.808 / 0.888 \\
+\quad PR-AUC, site mean / pooled & 0.274 / 0.466 & 0.331 / 0.665 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $p\ge0.5$ on all valid test pixels, mIoU is 0.562, hazard precision
+0.432, and hazard recall 0.466. Accuracy is 0.845, below the 0.865 of a map that
+calls every pixel safe, so accuracy is not used as a score.
+
+The map exceeds the hazard share of its site at all 14 test sites, by very
+different amounts (Table~\ref{tab:map-sites}, Figure~\ref{fig:map-sites}). It
+ranks well at \texttt{Dunes\_020135} and \texttt{Valleys\_002814} (AUROC above
+0.86). It is close to chance at \texttt{Canyon Walls\_074900} and both polar
+sites (0.54 to 0.56), where hazards are rare or the image is misregistered.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Candidate A per test site. An asterisk marks a misregistered site.}
+\label{tab:map-sites}
+\begin{tabular}{lrrrr}
+\toprule
+Site & Hazard share & AUROC & PR-AUC & PR-AUC / share \\
+\midrule
+Canyon Walls\_074396 & 40.8\% & 0.691 & 0.625 & 1.5 \\
+Canyon Walls\_074900* & 12.9\% & 0.540 & 0.159 & 1.2 \\
+Craters\_010245 & 12.6\% & 0.777 & 0.304 & 2.4 \\
+Craters\_089104 & 12.4\% & 0.807 & 0.426 & 3.4 \\
+Dunes\_020135 & 2.9\% & 0.892 & 0.266 & 9.2 \\
+Dunes\_023106 & 3.0\% & 0.738 & 0.077 & 2.6 \\
+Gullies\_005943 & 38.2\% & 0.684 & 0.578 & 1.5 \\
+Gullies\_025322 & 8.4\% & 0.703 & 0.244 & 2.9 \\
+Polar\_023009 & 6.3\% & 0.556 & 0.074 & 1.2 \\
+Polar\_049106 & 1.1\% & 0.544 & 0.015 & 1.3 \\
+Valleys\_002814 & 9.3\% & 0.862 & 0.445 & 4.8 \\
+Valleys\_029246* & 17.5\% & 0.651 & 0.324 & 1.9 \\
+Volcanic\_060706 & 3.2\% & 0.747 & 0.091 & 2.9 \\
+Volcanic\_064700 & 1.3\% & 0.782 & 0.140 & 11.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{images/fig14_map_per_site.pdf}
+\caption[Map quality differs strongly between test sites]{Map quality differs strongly between test sites. AUROC, hazard recall and precision at $p\ge0.5$, and hazard share per site.}
+\label{fig:map-sites}
+\end{figure}
+
+The probabilities are too high for the pixels that the routes cross
+(Figure~\ref{fig:reliability}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{images/th_reliability.pdf}
+\caption[Calibration on the pixels of the planned routes, all 14 test sites pooled]{Calibration on the pixels of the planned routes, all 14 test sites pooled. (a) Share of hazard pixels against predicted probability, in bins with more than 1,000 pixels; (b) distribution of the predicted probability on the routes.}
+\label{fig:reliability}
+\end{figure}
+
+\subsection{Comparison with MOMO on Validation}
+\label{sec:res-momo}
+MOMO ViT-B/16 with a UNetFormer decoder has 89.6~million parameters, 7.6 times
+as many as Candidate A, and took 15.6~h to fine-tune against about 6.9~h on the
+same machine. Both were trained on the same tiles and labels with seed 42.
+Table~\ref{tab:momo} compares them on the same 7,823,360 validation pixels.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Candidate A and MOMO on the seven validation sites. Higher is better except for Brier score and ECE. The PR-AUC site-mean difference is post hoc.}
+\label{tab:momo}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcclc}
+\toprule
+Score & Ours & MOMO & MOMO $-$ ours [95\% CI] & MOMO higher \\
+\midrule
+AUROC, site mean & \textbf{0.781} & 0.736 & $-0.046$ [$-0.117$, $+0.016$] & 2/7 \\
+AUROC, pooled & \textbf{0.853} & 0.800 & $-0.053$ [$-0.138$, $-0.016$] & -- \\
+PR-AUC, site mean & \textbf{0.347} & 0.321 & $-0.026$ [$-0.085$, $+0.023$] & 3/7 \\
+PR-AUC, pooled & \textbf{0.598} & 0.533 & $-0.065$ [$-0.194$, $-0.005$] & -- \\
+Brier score, pooled & 0.1206 & \textbf{0.1183} & $-0.002$ & -- \\
+ECE, 15 bins, pooled & 0.162 & \textbf{0.125} & $-0.037$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Candidate A is higher on every ranking score. The pooled differences exclude
+zero; the site-mean differences do not (Wilcoxon $p=0.22$ for AUROC and 0.69 for
+PR-AUC). MOMO ranks \texttt{Dunes\_022534} better (AUROC 0.813 against 0.724), and
+ours is better at \texttt{Gullies\_012459} (0.725 against 0.593) and
+\texttt{Polar\_057851} (0.791 against 0.578), which carry much of the mean. MOMO
+is better calibrated. Without \texttt{Canyon Walls\_059382} the site-mean AUROC
+is 0.808 against 0.756.
+
+Three fixed fusions of the two models reached 0.774, 0.772, and 0.776, all below
+0.781. The same fusions with a second CNN of our recipe reached 0.780, 0.782, and
+0.769.
+
+The comparison has limits. It is validation only; MOMO was not run on test and
+no route was planned on its map. Each model has one seed, and validation
+chose the epoch of both. MOMO had one attempt with a fixed recipe, while our
+recipe is a second version chosen on the same sites, which favours ours. MOMO's
+pretraining images may include our sites, and this cannot be checked.
+Figure~\ref{fig:momo-sites} gives the AUROC per site, and Figure~\ref{fig:momo-maps}
+shows maps of both models on the same tiles.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{images/th_momo_sites.pdf}
+\caption[AUROC of Candidate A and MOMO at the seven validation sites]{AUROC of Candidate A and MOMO at the seven validation sites. MOMO is higher at two sites. An asterisk marks the misregistered site.}
+\label{fig:momo-sites}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/th_momo_maps.pdf}
+\caption{Maps of Candidate A and MOMO on the tiles of Figure~\ref{fig:predictions}.}
+\label{fig:momo-maps}
+\end{figure}
+
+\section{The Corridor}
+\label{sec:res-corridor}
+
+\subsection{Search Effort}
+Table~\ref{tab:effort} gives medians from one compiled C engine: expansions over
+all 194,820 routes and times over 700 tiles with three repeats. Corridor
+times include the coarse route, the mask, the crop, and the search.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Search effort per route with one compiled engine. Ratios are medians of per-route ratios. MCP is the scikit-image Dijkstra of the final test run.}
+\label{tab:effort}
+\begin{tabular}{lrrl}
+\toprule
+Quantity (median) & Full map & Corridor & Full / corridor [95\% CI] \\
+\midrule
+Pixels available & 262,144 & 24.6\% & -- \\
+A* expansions & 70,549 & 43,717 & \textbf{1.58} [1.50, 1.68] \\
+Dijkstra expansions & 172,343 & 57,014 & 2.84 [2.81, 2.87] \\
+A* time, C & 9.99 ms & 6.1 ms & \textbf{1.58} [1.50, 1.69] \\
+Dijkstra time, C & 20.3 ms & 6.2 ms & 3.12 [3.07, 3.17] \\
+MCP time, scikit-image & 39.4 ms & 12.0 ms & 3.10 [3.03, 3.19] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The saving depends on the reference. Against Dijkstra the corridor closes 2.84
+times fewer cells. Against A* it closes 1.58 times fewer, because A* already
+closes 2.21 times fewer cells than Dijkstra on the full map [1.96, 2.52]. The
+Dijkstra figure is therefore not an advantage over goal-directed search. Per
+site, the A* ratio runs from 1.36 (\texttt{Polar\_049106}) to 2.10
+(\texttt{Canyon Walls\_074396}). Without the two misregistered sites it is 1.58
+[1.49, 1.71]. Validation gave 1.57 for expansions and 1.53 for time.
+
+Compiled full-map A* (10.0~ms) is faster than the corridor search used in the
+final test run, which is the scikit-image Dijkstra (12.0~ms). A change of engine
+alone brings the corridor to 6.1--6.2~ms. Inside the corridor the heuristic
+makes little difference: A* and Dijkstra take 6.1 and 6.2~ms.
+Figure~\ref{fig:effort} gives the distributions over all routes.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth]{images/th_effort.pdf}
+\caption[Search effort over 194,820 test routes]{Search effort over 194,820 test routes. (a) Ratio of full-map to corridor expansions; ratios above 6 are counted at 6. (b) Corridor area.}
+\label{fig:effort}
+\end{figure}
+
+\subsection{Stage Times and Break-Even}
+\label{sec:res-time}
+Table~\ref{tab:stages} gives the stage medians of the final test run.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Stage medians over 700 test tiles and three repeats (RTX 3060 Ti and Ryzen 5 5600X).}
+\label{tab:stages}
+\begin{tabular}{lrl}
+\toprule
+Stage & ms & Per \\
+\midrule
+CNN, GPU / one CPU thread & 13.7 / 723 & tile \\
+Partition only (lean) & 84.6 & tile \\
+Full graph build with node features & 190.8 & tile \\
+Coarse graph & 21.1 & tile and setting \\
+Coarse route & 0.10 & route \\
+Corridor mask and pixel search (scikit-image) & 11.6 & route \\
+Full-tile pixel search (scikit-image) & 38.6 & route \\
+Ten MC-Dropout passes (\texttt{unc} only) & 138 & tile \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For one route, our pipeline takes 131~ms (lean) or 237~ms (full graph build)
+against 52~ms for the CNN plus full-map search. A single route is 2.5 to 4.5
+times slower with the corridor. The break-even number of routes per tile is the
+preprocessing time divided by the saving per route. In the scikit-image engine,
+\begin{equation*}
+\left\lceil\frac{84.6+21.1}{38.6-0.1-11.6}\right\rceil=4\ \text{(lean)},\qquad
+\left\lceil\frac{190.8+21.1}{26.9}\right\rceil=8\ \text{(full build)}.
+\end{equation*}
+Against compiled full-map A*, with 110.2~ms of lean preprocessing and
+$9.99-6.12=3.87$~ms saved per route,
+\begin{equation*}
+\left\lceil\frac{110.2}{3.87}\right\rceil=29.
+\end{equation*}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Break-even routes per tile with lean preprocessing.}
+\label{tab:breakeven}
+\begin{tabular}{lr}
+\toprule
+Reference & Routes per tile \\
+\midrule
+Full-map A*, C engine & \textbf{29} \\
+Full-map Dijkstra, C engine & 8 \\
+Full-map scikit-image Dijkstra & 5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The scikit-image value is 5 in the A* run and 4 in the final test run, because the two
+runs measured
+slightly different times ($110.2/27.4$ and $105.7/26.9$). Refined tiles need more
+routes: for the 134 of 700 timed tiles whose partition took at least 0.2~s, the
+mean preprocessing is 508~ms and the break-even is about 63 routes (post hoc).
+For a handful of routes per tile, full-map A* is the better choice.
+Figure~\ref{fig:timing} shows the stage times, and Figure~\ref{fig:replanning} the
+break-even.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{images/fig11_timing_breakdown.pdf}
+\caption{Median stage times for one route on a new test tile with the full graph build and the scikit-image engine, for the CNN on the GPU and on one CPU thread.}
+\label{fig:timing}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{images/th_replanning.pdf}
+\caption[Total planning time against the number of routes on one tile, computed from the medians of the compiled engine]{Total planning time against the number of routes on one tile, computed from the medians of the compiled engine. The CNN is needed by all three and is left out. It is a model from medians and not a timed replanning run.}
+\label{fig:replanning}
+\end{figure}
+
+\subsection{Route Cost under the Corridor}
+The corridor route costs more than the full-map optimum on 21.9\% of routes, with
+a median cost ratio of 1.000 and a 90th percentile of 1.022. The two
+routes agree on hazard-free success for 97.9\% of pairs. The corridor alone
+succeeds on 0.96\% and the full map alone on 1.12\%. Corridor routes are 0.7\%
+longer on average (median ratio 1.000, post hoc).
+
+\subsection{Effect of Adaptive Refinement}
+\label{sec:res-adaptive}
+Table~\ref{tab:adaptive} and Figure~\ref{fig:adaptive} compare the adaptive
+partition with matched uniform SLIC on validation.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Adaptive and matched uniform partitions on validation, setting \texttt{base}.}
+\label{tab:adaptive}
+\begin{tabular}{lrccl}
+\toprule
+Budget $\beta$ & Mean nodes & Adaptive & Uniform & Uniform $-$ adaptive [95\% CI] \\
+\midrule
+0.5 & 116 & 0.3966 & 0.3968 & $+0.0002$ [$-0.0000$, $+0.0004$] \\
+1 & 180 & 0.3970 & 0.3965 & $-0.0005$ [$-0.0014$, $+0.0002$] \\
+2 & 366 & 0.3959 & 0.3959 & $-0.0000$ [$-0.0006$, $+0.0006$] \\
+3 & 537 & 0.3945 & 0.3933 & $-0.0012$ [$-0.0024$, $-0.0001$] \\
+4 & 711 & 0.3940 & 0.3939 & $-0.0001$ [$-0.0005$, $+0.0003$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{images/val_fig4_matched_delta.pdf}
+\caption[Adaptive and uniform partitions give the same success at matched node count on validation]{Adaptive and uniform partitions give the same success at matched node count on validation. Positive values favour the adaptive partition.}
+\label{fig:adaptive}
+\end{figure}
+
+Success moves by 0.003 over a sixfold range of node counts and falls slightly
+with more regions, because smaller regions make narrower corridors. The control
+is weak at small budgets: 68.5\% of validation tiles at $\beta=0.5$ have no
+refined superpixel, and both partitions are then identical. On refined
+validation tiles only, uniform minus adaptive is $+0.0007$ [$-0.0001$,
+$+0.0018$] at $\beta=0.5$ and $+0.0001$ [$-0.0007$, $+0.0019$] at $\beta=1$
+(post hoc).
+
+On test, the square grid minus the superpixel corridor is $+0.00003$ [$-0.0002$,
+$+0.0002$]. The grid has about 21\% more cells (Section~\ref{sec:uniform}). On
+the 2,620 refined test tiles, superpixels minus grid is $-0.0005$ [$-0.0017$,
+$+0.0002$] (post hoc). The result comes from the corridor; a square grid gives
+the same success.
+Figure~\ref{fig:budget} shows the whole sweep.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\linewidth]{images/th_budget.pdf}
+\caption[Validation sweep over the region budget]{Validation sweep over the region budget. (a) Success of the corridor changes by less than 0.004 (the axis starts at 0.37); (b) the searched area falls with smaller regions.}
+\label{fig:budget}
+\end{figure}
+
+\section{Route Success}
+\label{sec:res-routes}
+
+\subsection{Headline Comparison}
+Table~\ref{tab:success} and Figure~\ref{fig:main-success} give the final test result. Found rate is 1.000 for every method.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Hazard-free success on test, setting \texttt{base}. The last column leaves out the two misregistered sites.}
+\label{tab:success}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccrp{0.16\linewidth}}
+\toprule
+Method & Success, pooled [95\% CI] & Site mean & Median length & 12 sites \\
+\midrule
+Straight line & 0.274 [0.134, 0.398] & 0.244 & -- & 0.293 \\
+\textbf{Corridor (ours)} & \textbf{0.329} [0.174, 0.460] & 0.296 & 366 m & 0.356 \\
+Square-grid corridor & 0.329 [0.175, 0.460] & 0.296 & 366 m & 0.356 \\
+Full-map pixel search & 0.331 [0.175, 0.461] & 0.298 & 364 m & 0.358 \\
+Oracle (true map) & 0.716 [0.548, 0.866] & 0.748 & 420 m & 0.737 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/fig02_main_success.pdf}
+\caption[The corridor matches full-map search to within 0.2 percentage points, and the oracle is far ahead]{The corridor matches full-map search to within 0.2 percentage points, and the oracle is far ahead. Left: all test sites. Right: without the two misregistered sites.}
+\label{fig:main-success}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Paired differences in success on test, setting \texttt{base} (post hoc).}
+\label{tab:paired}
+\begin{tabular}{llcc}
+\toprule
+Difference & Pooled [95\% CI] & Sites $>0$ & Wilcoxon $p$ \\
+\midrule
+Corridor $-$ full map & $-0.0016$ [$-0.0030$, $-0.0005$] & 5/14 & 0.087 \\
+Grid $-$ superpixel corridor & $+0.00003$ [$-0.0002$, $+0.0002$] & 10/14 & 0.463 \\
+Corridor $-$ straight line & $+0.0555$ [$+0.0280$, $+0.0833$] & 13/14 & 0.0002 \\
+Full map $-$ straight line & $+0.0572$ [$+0.0288$, $+0.0861$] & 13/14 & 0.0002 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The corridor loses 0.0016 to full-map search. The interval excludes zero, so the
+corridor is close to full-map search and not identical to it. Without the
+misregistered sites the difference is $-0.0019$ [$-0.0034$, $-0.0006$].
+
+The straight line is a strong reference. On easy pairs (27.4\%) its success is
+1.000 by definition, against 0.841 for the corridor and 0.999 for the oracle. On
+15.9\% of easy pairs the planner leaves a hazard-free straight line because the
+map shows risk that is not there. On hard pairs (72.6\%) the straight line scores
+zero, the corridor 0.136, full-map search 0.138, and the oracle 0.610. Planning
+wins 19,310 pairs over the straight line and loses 8,497. It closes 12.5\% of the
+gap between the straight line and the oracle (post hoc).
+
+Success varies between sites (Figure~\ref{fig:sites}). Corridor success is zero
+at \texttt{Canyon Walls\_074396}, where the oracle reaches 0.107, and 0.705 at
+\texttt{Craters\_010245}, where the oracle reaches 0.805.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{images/fig05_per_site.pdf}
+\caption{Corridor and full-map search stay together at every test site, and their distance to the oracle differs between sites.}
+\label{fig:sites}
+\end{figure}
+
+Figure~\ref{fig:difficulty} splits the success by pair difficulty and distance.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{images/fig08_success_by_difficulty.pdf}
+\caption[Success by pair difficulty (left) and by start--goal distance (right) on test, setting \texttt{base}]{Success by pair difficulty (left) and by start--goal distance (right) on test, setting \texttt{base}. Pairs are not weighted by site. The straight line succeeds on every easy pair and on no hard pair by definition.}
+\label{fig:difficulty}
+\end{figure}
+
+\subsection{Source of the Loss}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Decomposition of the gap to the oracle on test (intervals post hoc).}
+\label{tab:gap}
+\begin{tabular}{llr}
+\toprule
+Component & Value [95\% CI] & Share \\
+\midrule
+Oracle $-$ full map (map side) & $+0.3857$ [$+0.2785$, $+0.5184$] & 99.6\% \\
+Full map $-$ corridor (abstraction) & $+0.0016$ [$+0.0005$, $+0.0030$] & 0.4\% \\
+Oracle $-$ corridor (total) & $+0.3873$ [$+0.2793$, $+0.5209$] & 100\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Almost the whole gap is on the map side (Table~\ref{tab:gap},
+Figure~\ref{fig:gap}). Of the 130,368
+full-map routes that fail, 85.5\% cross hazard pixels whose mean predicted
+probability is below 0.5 (median 0.301, post hoc). On those routes the map does
+not raise a warning at the 0.5 level. The median failed corridor route spends
+19~m in hazards and the 90th percentile is 179~m
+(Figure~\ref{fig:failures}). Figure~\ref{fig:corridor-failure} shows a failure
+with a short crossing.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{images/fig10_failures_and_length.pdf}
+\caption[Half of the failed routes spend less than 20~m in hazards (left)]{Half of the failed routes spend less than 20~m in hazards (left). Planned routes are shorter than the oracle's (right). Test, setting \texttt{base}.}
+\label{fig:failures}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.80\linewidth]{images/panel_craters_failure.png}
+\caption[Validation tile where corridor and full-map routes fail by about 2~m of hazard contact]{Validation tile where corridor and full-map routes fail by about 2~m of hazard contact. The partition has 100 regions and no refinement.}
+\label{fig:corridor-failure}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.6\linewidth]{images/fig03_gap_decomposition.pdf}
+\caption{Gap to the oracle on test, setting \texttt{base}: the share from the predicted map and the share from the corridor.}
+\label{fig:gap}
+\end{figure}
+
+\subsection{Cost Settings}
+\begin{table}[htbp]
+\centering
+\small
+\caption{Cost settings of the corridor on test. The Wilcoxon test is over 14 sites and is not corrected for the three comparisons.}
+\label{tab:settings}
+\begin{tabular}{lclccc}
+\toprule
+Setting & Success & Change from \texttt{base} [95\% CI] & $p$ & Sites higher & Median length \\
+\midrule
+\texttt{dist} & 0.324 & $-0.0056$ [$-0.0091$, $-0.0023$] & 0.011 & 3/14 & 360 m \\
+\texttt{base} & 0.329 & -- & -- & -- & 366 m \\
+\texttt{safe} & 0.342 & $+0.0128$ [$+0.0036$, $+0.0228$] & 0.049 & 9/14 & 412 m \\
+\texttt{unc} & 0.329 & $-0.0004$ [$-0.0017$, $+0.0007$] & 0.347 & 5/14 & 366 m \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The \texttt{safe} setting is the only one that raises success, and its median
+route is 12.5\% longer (Table~\ref{tab:settings}, Figure~\ref{fig:settings}). With
+Holm correction over the three comparisons its $p$ is 0.099 and that of
+\texttt{dist} is 0.032. The order is the same as on validation, where the gain of
+\texttt{safe} was $+0.0133$ [$+0.0059$, $+0.0219$] at 7 of 7 sites. MC
+Dropout costs 138~ms per tile and changed success by $-0.0004$. Without the
+misregistered sites \texttt{safe} gains $+0.0159$ [$+0.0059$, $+0.0260$].
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/fig04_settings_tradeoff.pdf}
+\caption[Only \texttt{safe} raises success, and it lengthens the routes]{Only \texttt{safe} raises success, and it lengthens the routes. Success, paired change, and median length ratio to the oracle for the four settings.}
+\label{fig:settings}
+\end{figure}
+
+\subsection{Tolerance to Hazard Contact}
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Success when some hazard length is tolerated, test, pooled.}
+\label{tab:tolerance}
+\begin{tabular}{lccccl}
+\toprule
+Allowed & Straight & Full map & Corridor & Oracle & Oracle $-$ corridor [95\% CI] \\
+\midrule
+0 m & 0.274 & 0.331 & \textbf{0.329} & 0.716 & $+0.387$ [0.283, 0.523] \\
+5 m & 0.450 & 0.519 & \textbf{0.518} & 0.780 & $+0.262$ [0.198, 0.335] \\
+10 m & 0.547 & 0.602 & \textbf{0.601} & 0.817 & $+0.216$ [0.139, 0.305] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gap to the oracle shrinks by 44\% from 0 to 10~m (Table~\ref{tab:tolerance}).
+Part of the strict gap is short contact with hazard pixels, some of which are
+label speckle. The tolerance scores and the main results used separate bootstrap runs,
+so their intervals for
+the same success value differ slightly.
+Figure~\ref{fig:tolerance} extends the table to longer contacts.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{images/th_tolerance.pdf}
+\caption[Share of test routes whose total hazard length stays within a tolerance]{Share of test routes whose total hazard length stays within a tolerance. The corridor and full-map curves coincide. No tolerance is called safe.}
+\label{fig:tolerance}
+\end{figure}
+
+\subsection{Caution Zones}
+Route pixels with $q\ge t$, widened by five pixels, can be shown to an operator
+as caution zones. Table~\ref{tab:zones} compares them with random zones of the
+same size.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Caution zones on test, site means.}
+\label{tab:zones}
+\begin{tabular}{ccccl}
+\toprule
+$t$ & Route flagged & Crossings caught & Random zones & Difference [95\% CI] \\
+\midrule
+0.20 & 67.7\% & 0.799 & 0.767 & $+0.032$ [0.017, 0.049], 14/14 sites \\
+0.25 & 52.5\% & 0.686 & 0.638 & $+0.048$ [0.025, 0.073], 14/14 sites \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The zones beat chance at every site by 3 to 5 points and flag half to two thirds
+of the route. They are a weak advisory signal.
+Figure~\ref{fig:caution-cases} shows three routes chosen by a fixed rule, and
+Figure~\ref{fig:caution} follows the probability along one more route.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\linewidth]{images/th_caution.pdf}
+\caption[Caution zones at $t=0.20$ on a validation route (\texttt{Craters\_017719}) chosen because it has both caught and missed crossings]{Caution zones at $t=0.20$ on a validation route (\texttt{Craters\_017719}) chosen because it has both caught and missed crossings. Six of its 13 hazard crossings lie in a zone, and 56\% of the route is flagged. (a) Route with zones; (b) probability along the route. Hazard marks are drawn at least 4~m long.}
+\label{fig:caution}
+\end{figure}
+
+\begin{figure}[p]
+\centering
+\includegraphics[width=0.80\linewidth,trim=0 0 0 22,clip]{images/caution_zones_val_examples.pdf}
+\caption[Caution zones at $t=0.25$ on three validation routes]{Caution zones at $t=0.25$ on three validation routes. Left: the route with its zones, numbered in route order. Right: DEM hazards and the hazard crossings. Routes are ranked by the share of crossings caught by the zones minus the share caught by zones of the same size at random positions; the rows are the 95th, 50th, and 5th percentile, from different sites, with the misregistered site left out. In the middle row nearly the whole tile is hazard: one crossing covers 328~m of the 332~m route, so catching it says little.}
+\label{fig:caution-cases}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Why the corridor keeps success.} The coarse route only selects where
+to search. The final route is a pixel route with the same cost as full-map
+search. With about 100 regions, one ring covers a quarter of the tile, which
+leaves room for an error in the coarse route. This is consistent with success
+falling slightly at larger budgets, where the corridor is narrower.
+
+\paragraph{Why the A* saving is smaller.} The heuristic already keeps A* from
+searching behind the start. The corridor removes sideways search, and less of it
+is left. Larger maps may favour the corridor more, as in HOPHY
+\cite{Meshram2026HOPHY}, but no larger map was tested here.
+
+\paragraph{Engine and corridor.} Replacing the scikit-image Dijkstra with
+compiled full-map A* saves a factor of 3.7, and the corridor then adds
+1.6. The implementation of the search has the larger effect.
+
+\paragraph{Planning on a wrong map.} Most failed routes cross hazards that the map
+scores below 0.5, so a planner that sees only this map has little left to recover.
+Improving the routes requires a better map.
+
+\paragraph{Use.} On this benchmark a square grid, the one-ring corridor, and
+\texttt{safe} are a reasonable choice for tiles that answer many routes. For fewer
+than about 29 routes per tile, compiled full-map A* is faster.
+
+The limitations are listed in Section~\ref{sec:limitations}.

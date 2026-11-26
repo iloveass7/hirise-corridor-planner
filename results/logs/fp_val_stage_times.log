@@ -1,0 +1,46 @@
+2026-11-06 01:16:12 | runner start | SMOKE=0 AD_SCALES='0p5 2p0 3p0 4p0' UN_SCALES='0p5 1p0 2p0 3p0 4p0'
+2026-11-06 01:16:16 | preflight | 0h00m04s | 4 s | ckpt sha256 ok; machine not busy
+2026-11-06 01:49:39 | graphs ad_s1p0 | 0h33m21s | 2001 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 02:29:57 | corridor ad_s1p0_dist | 0h40m18s | 2418 s | 5 shard(s) run, 0 skipped
+2026-11-06 03:10:35 | corridor ad_s1p0_base | 0h40m38s | 2438 s | 5 shard(s) run, 0 skipped
+2026-11-06 03:52:34 | corridor ad_s1p0_safe | 0h41m59s | 2519 s | 5 shard(s) run, 0 skipped
+2026-11-06 04:35:02 | corridor ad_s1p0_unc | 0h42m28s | 2548 s | 5 shard(s) run, 0 skipped
+2026-11-06 04:59:42 | graphs ad_s0p5 | 0h24m40s | 1480 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 05:40:30 | corridor ad_s0p5_base | 0h40m47s | 2447 s | 5 shard(s) run, 0 skipped
+2026-11-06 06:27:26 | graphs ad_s2p0 | 0h46m56s | 2816 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 07:06:28 | corridor ad_s2p0_base | 0h39m02s | 2342 s | 5 shard(s) run, 0 skipped
+2026-11-06 08:07:59 | graphs ad_s3p0 | 1h01m31s | 3691 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 08:47:14 | corridor ad_s3p0_base | 0h39m14s | 2354 s | 5 shard(s) run, 0 skipped
+2026-11-06 10:01:06 | graphs ad_s4p0 | 1h13m52s | 4432 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 10:40:46 | corridor ad_s4p0_base | 0h39m39s | 2379 s | 5 shard(s) run, 0 skipped
+2026-11-06 11:16:36 | graphs un_s0p5 | 0h35m50s | 2150 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 11:57:46 | corridor un_s0p5_base | 0h41m10s | 2470 s | 5 shard(s) run, 0 skipped
+2026-11-06 12:43:57 | graphs un_s1p0 | 0h46m11s | 2771 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 13:25:00 | corridor un_s1p0_base | 0h41m03s | 2463 s | 5 shard(s) run, 0 skipped
+2026-11-06 14:35:58 | graphs un_s2p0 | 1h10m58s | 4258 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 15:15:23 | corridor un_s2p0_base | 0h39m25s | 2365 s | 5 shard(s) run, 0 skipped
+2026-11-06 16:48:12 | graphs un_s3p0 | 1h32m49s | 5569 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 17:28:38 | corridor un_s3p0_base | 0h40m26s | 2426 s | 5 shard(s) run, 0 skipped
+2026-11-06 19:23:22 | graphs un_s4p0 | 1h54m44s | 6884 s | built; counts: {'val': 3820} (expected train 19075, val 3820, test 9741) bad: 0 use_target_for_slic not False: 0 
+2026-11-06 20:05:23 | corridor un_s4p0_base | 0h42m01s | 2521 s | 5 shard(s) run, 0 skipped
+2026-11-06 20:32:52 | timing ad_s1p0_base | 0h27m29s | 1649 s | written results/tables/fp_timing_val_ad_s1p0_base_timing.json
+2026-11-06 20:58:14 | timing ad_s0p5_base | 0h25m22s | 1522 s | written results/tables/fp_timing_val_ad_s0p5_base_timing.json
+2026-11-06 21:28:44 | timing ad_s2p0_base | 0h30m30s | 1830 s | written results/tables/fp_timing_val_ad_s2p0_base_timing.json
+2026-11-06 22:02:32 | timing ad_s3p0_base | 0h33m48s | 2028 s | written results/tables/fp_timing_val_ad_s3p0_base_timing.json
+2026-11-06 22:39:52 | timing ad_s4p0_base | 0h37m19s | 2239 s | written results/tables/fp_timing_val_ad_s4p0_base_timing.json
+2026-11-06 23:07:53 | timing un_s0p5_base | 0h28m01s | 1681 s | written results/tables/fp_timing_val_un_s0p5_base_timing.json
+2026-11-06 23:37:57 | timing un_s1p0_base | 0h30m04s | 1804 s | written results/tables/fp_timing_val_un_s1p0_base_timing.json
+2026-11-07 00:14:43 | timing un_s2p0_base | 0h36m46s | 2206 s | written results/tables/fp_timing_val_un_s2p0_base_timing.json
+2026-11-07 00:57:11 | timing un_s3p0_base | 0h42m28s | 2548 s | written results/tables/fp_timing_val_un_s3p0_base_timing.json
+2026-11-07 01:45:00 | timing un_s4p0_base | 0h47m49s | 2869 s | written results/tables/fp_timing_val_un_s4p0_base_timing.json
+2026-11-07 02:10:32 | timing ad_s1p0_dist | 0h25m32s | 1532 s | written results/tables/fp_timing_val_ad_s1p0_dist_timing.json
+2026-11-07 02:38:58 | timing ad_s1p0_safe | 0h28m26s | 1706 s | written results/tables/fp_timing_val_ad_s1p0_safe_timing.json
+2026-11-07 03:07:53 | timing ad_s1p0_unc | 0h28m55s | 1735 s | written results/tables/fp_timing_val_ad_s1p0_unc_timing.json
+2026-11-07 03:08:16 | readout settings | 0h00m23s | 23 s | written results/tables/fp_readout_val_settings_{summary,per_location,cost}.csv + _readout.json
+2026-11-07 03:09:00 | readout sweep | 0h00m43s | 43 s | written results/tables/fp_readout_val_sweep_{summary,per_location,cost}.csv + _readout.json
+2026-11-07 03:09:14 | readout match_s0p5 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s0p5_{summary,per_location,cost}.csv + _readout.json
+2026-11-07 03:09:29 | readout match_s1p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s1p0_{summary,per_location,cost}.csv + _readout.json
+2026-11-07 03:09:43 | readout match_s2p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s2p0_{summary,per_location,cost}.csv + _readout.json
+2026-11-07 03:09:58 | readout match_s3p0 | 0h00m15s | 15 s | written results/tables/fp_readout_val_match_s3p0_{summary,per_location,cost}.csv + _readout.json
+2026-11-07 03:10:13 | readout match_s4p0 | 0h00m14s | 14 s | written results/tables/fp_readout_val_match_s4p0_{summary,per_location,cost}.csv + _readout.json
+2026-11-07 03:10:13 | runner done | total 25h54m01s (93241 s)

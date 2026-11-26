@@ -1,0 +1,9 @@
+hazard buffer start Fri, 30 Oct 2026 12:54:27 PM | device cuda | threads 2 | chunk 50 | sets val train | parallel 0 | prefix results/tables/hazard_buffer
+  start plan val Fri, 30 Oct 2026 12:54:27 PM
+  end plan val Fri, 30 Oct 2026 03:54:54 PM (exit 0)
+  start plan train Fri, 30 Oct 2026 03:54:54 PM
+  end plan train Fri, 30 Oct 2026 08:52:06 PM (exit 0)
+  check val Fri, 30 Oct 2026 08:52:06 PM
+  check train Fri, 30 Oct 2026 08:52:13 PM
+  aggregate Fri, 30 Oct 2026 08:52:18 PM
+hazard buffer all done Fri, 30 Oct 2026 08:52:33 PM

@@ -1,0 +1,324 @@
+05:37:22 [INFO] train_gnn — ============================================================
+05:37:22 [INFO] train_gnn — Stage 6 — Physics-Aware GATv2 + FFN Training
+05:37:22 [INFO] train_gnn — ============================================================
+05:37:22 [INFO] train_gnn — Device: cuda
+05:37:22 [INFO] train_gnn — Seed: 42
+05:37:22 [INFO] train_gnn — cudnn: deterministic=False benchmark=False
+05:37:22 [INFO] train_gnn — Graph dir: data/processed/graphs_physical_v3 | run_name: gnnres_v3_s42
+05:37:22 [INFO] train_gnn — Model type=physics_gatv2 residual_output=True edge_features=False | loss_mode=bce_binary
+05:37:22 [INFO] train_gnn — Excluded 2730 train graphs from locations ['Canyon Walls_036307', 'Canyon Walls_067718', 'Volcanic_006712']
+05:37:57 [INFO] train_gnn — Loaded 16345 graphs from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3\train
+05:37:57 [INFO] train_gnn — Excluded 0 val graphs from locations ['Canyon Walls_036307', 'Canyon Walls_067718', 'Volcanic_006712']
+05:38:06 [INFO] train_gnn — Loaded 3820 graphs from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3\val
+05:38:06 [INFO] train_gnn — Hazard rule of node labels: physical_v3
+05:38:06 [INFO] train_gnn — Train graphs: 16345 | Nodes: min=100, max=901, mean=204
+05:38:06 [INFO] train_gnn — Model parameters: 158883 (158.88 K)
+05:38:06 [INFO] train_gnn — Starting training: 100 epochs, batch_size=4, lr=1.0e-03
+05:38:06 [INFO] train_gnn — Freezing EdgeAffinityMLP and locking graph topology (Stage 2: Freeze).
+05:39:05 [INFO] train_gnn — Epoch   1/100 | Train: Loss=0.2533 MAE=0.2969 | Val: Loss=0.3132 MAE=0.2761 AUC=0.9169 | pred[0.000–0.990] \u03c3=0.3323 | CosSim L1/L2: 0.982/1.000
+05:39:05 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0218
+05:39:05 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0052
+05:39:05 [INFO] train_gnn —   \u2713 Best model saved (val_MAE=0.9169)
+05:40:03 [INFO] train_gnn — Epoch   2/100 | Train: Loss=0.2411 MAE=0.2933 | Val: Loss=0.3103 MAE=0.3041 AUC=0.9174 | pred[0.000–0.992] \u03c3=0.3337 | CosSim L1/L2: 0.989/1.000
+05:40:03 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0114
+05:40:03 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0049
+05:40:03 [INFO] train_gnn —   \u2713 Best model saved (val_MAE=0.9174)
+05:41:02 [INFO] train_gnn — Epoch   3/100 | Train: Loss=0.2370 MAE=0.2920 | Val: Loss=0.3116 MAE=0.2816 AUC=0.9188 | pred[0.001–0.998] \u03c3=0.3494 | CosSim L1/L2: 0.990/1.000
+05:41:02 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0158
+05:41:02 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0036
+05:41:02 [INFO] train_gnn —   \u2713 Best model saved (val_MAE=0.9188)
+05:41:59 [INFO] train_gnn — Epoch   4/100 | Train: Loss=0.2361 MAE=0.2917 | Val: Loss=0.3264 MAE=0.2854 AUC=0.9165 | pred[0.000–0.999] \u03c3=0.3634 | CosSim L1/L2: 0.993/1.000
+05:41:59 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0207
+05:41:59 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0063
+05:42:57 [INFO] train_gnn — Epoch   5/100 | Train: Loss=0.2356 MAE=0.2913 | Val: Loss=0.3363 MAE=0.3110 AUC=0.9150 | pred[0.000–0.999] \u03c3=0.3595 | CosSim L1/L2: 0.997/1.000
+05:42:57 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0158
+05:42:57 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0010
+05:43:55 [INFO] train_gnn — Epoch   6/100 | Train: Loss=0.2350 MAE=0.2909 | Val: Loss=0.3110 MAE=0.2871 AUC=0.9164 | pred[0.001–0.996] \u03c3=0.3365 | CosSim L1/L2: 0.994/1.000
+05:43:55 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0351
+05:43:55 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0118
+05:44:53 [INFO] train_gnn — Epoch   7/100 | Train: Loss=0.2346 MAE=0.2906 | Val: Loss=0.3192 MAE=0.2821 AUC=0.9175 | pred[0.000–0.998] \u03c3=0.3556 | CosSim L1/L2: 0.995/1.000
+05:44:53 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0314
+05:44:53 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0042
+05:45:52 [INFO] train_gnn — Epoch   8/100 | Train: Loss=0.2351 MAE=0.2910 | Val: Loss=0.3178 MAE=0.2943 AUC=0.9167 | pred[0.000–0.998] \u03c3=0.3534 | CosSim L1/L2: 0.996/1.000
+05:45:52 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0344
+05:45:52 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0134
+05:46:50 [INFO] train_gnn — Epoch   9/100 | Train: Loss=0.2341 MAE=0.2905 | Val: Loss=0.3169 MAE=0.2887 AUC=0.9169 | pred[0.000–0.998] \u03c3=0.3519 | CosSim L1/L2: 0.996/1.000
+05:46:50 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0304
+05:46:50 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0006
+05:47:49 [INFO] train_gnn — Epoch  10/100 | Train: Loss=0.2349 MAE=0.2905 | Val: Loss=0.3274 MAE=0.2871 AUC=0.9158 | pred[0.000–0.998] \u03c3=0.3618 | CosSim L1/L2: 0.997/1.000
+05:47:49 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0269
+05:47:49 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0000
+05:48:48 [INFO] train_gnn — Epoch  11/100 | Train: Loss=0.2345 MAE=0.2903 | Val: Loss=0.3101 MAE=0.2947 AUC=0.9167 | pred[0.000–0.997] \u03c3=0.3396 | CosSim L1/L2: 0.997/1.000
+05:48:48 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0355
+05:48:48 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0204
+05:49:46 [INFO] train_gnn — Epoch  12/100 | Train: Loss=0.2348 MAE=0.2904 | Val: Loss=0.3215 MAE=0.2982 AUC=0.9164 | pred[0.000–0.998] \u03c3=0.3557 | CosSim L1/L2: 0.996/1.000
+05:49:46 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0265
+05:49:46 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0019
+05:50:45 [INFO] train_gnn — Epoch  13/100 | Train: Loss=0.2342 MAE=0.2905 | Val: Loss=0.3144 MAE=0.3047 AUC=0.9162 | pred[0.000–0.998] \u03c3=0.3432 | CosSim L1/L2: 0.997/1.000
+05:50:45 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0130
+05:50:45 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0087
+05:51:44 [INFO] train_gnn — Epoch  14/100 | Train: Loss=0.2347 MAE=0.2903 | Val: Loss=0.3133 MAE=0.3031 AUC=0.9163 | pred[0.000–0.997] \u03c3=0.3407 | CosSim L1/L2: 0.995/1.000
+05:51:44 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0295
+05:51:44 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0020
+05:52:43 [INFO] train_gnn — Epoch  15/100 | Train: Loss=0.2346 MAE=0.2909 | Val: Loss=0.3133 MAE=0.3120 AUC=0.9171 | pred[0.000–0.997] \u03c3=0.3384 | CosSim L1/L2: 0.996/1.000
+05:52:43 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0263
+05:52:43 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0078
+05:53:42 [INFO] train_gnn — Epoch  16/100 | Train: Loss=0.2345 MAE=0.2906 | Val: Loss=0.3097 MAE=0.2954 AUC=0.9172 | pred[0.000–0.997] \u03c3=0.3398 | CosSim L1/L2: 0.997/1.000
+05:53:42 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0152
+05:53:42 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0025
+05:54:41 [INFO] train_gnn — Epoch  17/100 | Train: Loss=0.2342 MAE=0.2902 | Val: Loss=0.3229 MAE=0.3034 AUC=0.9165 | pred[0.000–0.998] \u03c3=0.3541 | CosSim L1/L2: 0.996/1.000
+05:54:41 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0228
+05:54:41 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0164
+05:55:40 [INFO] train_gnn — Epoch  18/100 | Train: Loss=0.2342 MAE=0.2906 | Val: Loss=0.3160 MAE=0.3045 AUC=0.9154 | pred[0.000–0.997] \u03c3=0.3414 | CosSim L1/L2: 0.997/1.000
+05:55:40 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0107
+05:55:40 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0100
+05:56:39 [INFO] train_gnn — Epoch  19/100 | Train: Loss=0.2339 MAE=0.2904 | Val: Loss=0.3224 MAE=0.3051 AUC=0.9165 | pred[0.000–0.998] \u03c3=0.3542 | CosSim L1/L2: 0.997/1.000
+05:56:39 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0126
+05:56:39 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0019
+05:57:37 [INFO] train_gnn — Epoch  20/100 | Train: Loss=0.2336 MAE=0.2900 | Val: Loss=0.3257 MAE=0.3160 AUC=0.9168 | pred[0.000–0.998] \u03c3=0.3494 | CosSim L1/L2: 0.997/1.000
+05:57:37 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0268
+05:57:37 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0032
+05:58:34 [INFO] train_gnn — Epoch  21/100 | Train: Loss=0.2342 MAE=0.2903 | Val: Loss=0.3195 MAE=0.3053 AUC=0.9174 | pred[0.000–0.998] \u03c3=0.3507 | CosSim L1/L2: 0.997/1.000
+05:58:34 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0269
+05:58:34 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0056
+05:59:32 [INFO] train_gnn — Epoch  22/100 | Train: Loss=0.2344 MAE=0.2907 | Val: Loss=0.3187 MAE=0.3103 AUC=0.9169 | pred[0.000–0.997] \u03c3=0.3455 | CosSim L1/L2: 0.997/1.000
+05:59:32 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0146
+05:59:32 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0160
+06:00:29 [INFO] train_gnn — Epoch  23/100 | Train: Loss=0.2342 MAE=0.2905 | Val: Loss=0.3195 MAE=0.2891 AUC=0.9166 | pred[0.000–0.998] \u03c3=0.3550 | CosSim L1/L2: 0.997/1.000
+06:00:29 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0220
+06:00:29 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0014
+06:01:27 [INFO] train_gnn — Epoch  24/100 | Train: Loss=0.2346 MAE=0.2900 | Val: Loss=0.3277 MAE=0.3158 AUC=0.9151 | pred[0.000–0.998] \u03c3=0.3470 | CosSim L1/L2: 0.996/1.000
+06:01:27 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0190
+06:01:27 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0024
+06:02:26 [INFO] train_gnn — Epoch  25/100 | Train: Loss=0.2341 MAE=0.2907 | Val: Loss=0.3199 MAE=0.3204 AUC=0.9172 | pred[0.000–0.997] \u03c3=0.3383 | CosSim L1/L2: 0.996/1.000
+06:02:26 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0163
+06:02:26 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0057
+06:03:24 [INFO] train_gnn — Epoch  26/100 | Train: Loss=0.2343 MAE=0.2905 | Val: Loss=0.3232 MAE=0.2839 AUC=0.9171 | pred[0.000–0.998] \u03c3=0.3608 | CosSim L1/L2: 0.996/1.000
+06:03:24 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0294
+06:03:24 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0033
+06:04:22 [INFO] train_gnn — Epoch  27/100 | Train: Loss=0.2339 MAE=0.2894 | Val: Loss=0.3186 MAE=0.3252 AUC=0.9181 | pred[0.000–0.997] \u03c3=0.3347 | CosSim L1/L2: 0.998/1.000
+06:04:22 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0277
+06:04:22 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0025
+06:05:21 [INFO] train_gnn — Epoch  28/100 | Train: Loss=0.2342 MAE=0.2903 | Val: Loss=0.3170 MAE=0.2990 AUC=0.9166 | pred[0.000–0.998] \u03c3=0.3500 | CosSim L1/L2: 0.997/1.000
+06:05:21 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0241
+06:05:21 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0058
+06:06:19 [INFO] train_gnn — Epoch  29/100 | Train: Loss=0.2344 MAE=0.2903 | Val: Loss=0.3165 MAE=0.2998 AUC=0.9174 | pred[0.000–0.998] \u03c3=0.3506 | CosSim L1/L2: 0.998/1.000
+06:06:19 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0263
+06:06:19 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0131
+06:07:18 [INFO] train_gnn — Epoch  30/100 | Train: Loss=0.2337 MAE=0.2904 | Val: Loss=0.3160 MAE=0.2895 AUC=0.9178 | pred[0.000–0.998] \u03c3=0.3544 | CosSim L1/L2: 0.998/1.000
+06:07:18 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0189
+06:07:18 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0019
+06:08:17 [INFO] train_gnn — Epoch  31/100 | Train: Loss=0.2340 MAE=0.2902 | Val: Loss=0.3236 MAE=0.3117 AUC=0.9184 | pred[0.000–0.999] \u03c3=0.3552 | CosSim L1/L2: 0.997/1.000
+06:08:17 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0065
+06:08:17 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0085
+06:09:21 [INFO] train_gnn — Epoch  32/100 | Train: Loss=0.2340 MAE=0.2906 | Val: Loss=0.3166 MAE=0.3006 AUC=0.9173 | pred[0.000–0.998] \u03c3=0.3507 | CosSim L1/L2: 0.995/1.000
+06:09:21 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0250
+06:09:21 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0055
+06:10:20 [INFO] train_gnn — Epoch  33/100 | Train: Loss=0.2335 MAE=0.2905 | Val: Loss=0.3180 MAE=0.3284 AUC=0.9160 | pred[0.000–0.996] \u03c3=0.3248 | CosSim L1/L2: 0.995/1.000
+06:10:20 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0035
+06:10:20 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0067
+06:11:20 [INFO] train_gnn — Epoch  34/100 | Train: Loss=0.2338 MAE=0.2903 | Val: Loss=0.3189 MAE=0.3126 AUC=0.9166 | pred[0.000–0.998] \u03c3=0.3438 | CosSim L1/L2: 0.998/1.000
+06:11:20 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0162
+06:11:20 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0038
+06:12:19 [INFO] train_gnn — Epoch  35/100 | Train: Loss=0.2344 MAE=0.2901 | Val: Loss=0.3248 MAE=0.3192 AUC=0.9148 | pred[0.000–0.998] \u03c3=0.3410 | CosSim L1/L2: 0.996/1.000
+06:12:19 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0160
+06:12:19 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0051
+06:13:17 [INFO] train_gnn — Epoch  36/100 | Train: Loss=0.2342 MAE=0.2906 | Val: Loss=0.3259 MAE=0.2894 AUC=0.9154 | pred[0.000–0.998] \u03c3=0.3594 | CosSim L1/L2: 0.995/1.000
+06:13:17 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0164
+06:13:17 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0004
+06:14:16 [INFO] train_gnn — Epoch  37/100 | Train: Loss=0.2338 MAE=0.2905 | Val: Loss=0.3144 MAE=0.3023 AUC=0.9167 | pred[0.000–0.997] \u03c3=0.3447 | CosSim L1/L2: 0.997/1.000
+06:14:16 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0181
+06:14:16 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0061
+06:15:14 [INFO] train_gnn — Epoch  38/100 | Train: Loss=0.2339 MAE=0.2905 | Val: Loss=0.3201 MAE=0.2852 AUC=0.9166 | pred[0.000–0.998] \u03c3=0.3559 | CosSim L1/L2: 0.998/1.000
+06:15:14 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0301
+06:15:14 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0019
+06:16:12 [INFO] train_gnn — Epoch  39/100 | Train: Loss=0.2338 MAE=0.2907 | Val: Loss=0.3186 MAE=0.3053 AUC=0.9164 | pred[0.000–0.998] \u03c3=0.3495 | CosSim L1/L2: 0.997/1.000
+06:16:12 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0192
+06:16:12 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0091
+06:17:10 [INFO] train_gnn — Epoch  40/100 | Train: Loss=0.2341 MAE=0.2902 | Val: Loss=0.3175 MAE=0.3019 AUC=0.9169 | pred[0.000–0.998] \u03c3=0.3508 | CosSim L1/L2: 0.996/1.000
+06:17:10 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0186
+06:17:10 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0017
+06:18:09 [INFO] train_gnn — Epoch  41/100 | Train: Loss=0.2347 MAE=0.2903 | Val: Loss=0.3241 MAE=0.3158 AUC=0.9163 | pred[0.000–0.998] \u03c3=0.3470 | CosSim L1/L2: 0.998/1.000
+06:18:09 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0158
+06:18:09 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0069
+06:19:07 [INFO] train_gnn — Epoch  42/100 | Train: Loss=0.2335 MAE=0.2905 | Val: Loss=0.3293 MAE=0.2771 AUC=0.9162 | pred[0.000–0.998] \u03c3=0.3633 | CosSim L1/L2: 0.995/1.000
+06:19:07 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0172
+06:19:07 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0085
+06:20:06 [INFO] train_gnn — Epoch  43/100 | Train: Loss=0.2339 MAE=0.2904 | Val: Loss=0.3189 MAE=0.3044 AUC=0.9170 | pred[0.000–0.998] \u03c3=0.3509 | CosSim L1/L2: 0.998/1.000
+06:20:06 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0133
+06:20:06 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0101
+06:21:06 [INFO] train_gnn — Epoch  44/100 | Train: Loss=0.2341 MAE=0.2904 | Val: Loss=0.3212 MAE=0.2941 AUC=0.9163 | pred[0.000–0.998] \u03c3=0.3563 | CosSim L1/L2: 0.997/1.000
+06:21:06 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0385
+06:21:06 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0111
+06:22:05 [INFO] train_gnn — Epoch  45/100 | Train: Loss=0.2338 MAE=0.2900 | Val: Loss=0.3231 MAE=0.2891 AUC=0.9158 | pred[0.000–0.998] \u03c3=0.3578 | CosSim L1/L2: 0.998/1.000
+06:22:05 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0318
+06:22:05 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0069
+06:23:04 [INFO] train_gnn — Epoch  46/100 | Train: Loss=0.2344 MAE=0.2907 | Val: Loss=0.3104 MAE=0.3062 AUC=0.9168 | pred[0.000–0.996] \u03c3=0.3350 | CosSim L1/L2: 0.997/1.000
+06:23:04 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0291
+06:23:04 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0065
+06:24:04 [INFO] train_gnn — Epoch  47/100 | Train: Loss=0.2332 MAE=0.2902 | Val: Loss=0.3127 MAE=0.3147 AUC=0.9165 | pred[0.000–0.997] \u03c3=0.3332 | CosSim L1/L2: 0.998/1.000
+06:24:04 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0205
+06:24:04 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0027
+06:25:03 [INFO] train_gnn — Epoch  48/100 | Train: Loss=0.2337 MAE=0.2902 | Val: Loss=0.3094 MAE=0.3079 AUC=0.9171 | pred[0.000–0.996] \u03c3=0.3331 | CosSim L1/L2: 0.997/1.000
+06:25:03 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0189
+06:25:03 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0177
+06:26:01 [INFO] train_gnn — Epoch  49/100 | Train: Loss=0.2337 MAE=0.2903 | Val: Loss=0.3280 MAE=0.2814 AUC=0.9166 | pred[0.000–0.999] \u03c3=0.3647 | CosSim L1/L2: 0.997/1.000
+06:26:01 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0317
+06:26:01 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0061
+06:27:04 [INFO] train_gnn — Epoch  50/100 | Train: Loss=0.2337 MAE=0.2900 | Val: Loss=0.3151 MAE=0.3141 AUC=0.9168 | pred[0.000–0.997] \u03c3=0.3368 | CosSim L1/L2: 0.997/1.000
+06:27:04 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0235
+06:27:04 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0020
+06:28:03 [INFO] train_gnn — Epoch  51/100 | Train: Loss=0.2341 MAE=0.2907 | Val: Loss=0.3136 MAE=0.2915 AUC=0.9172 | pred[0.000–0.997] \u03c3=0.3477 | CosSim L1/L2: 0.997/1.000
+06:28:03 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0123
+06:28:03 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0061
+06:29:01 [INFO] train_gnn — Epoch  52/100 | Train: Loss=0.2340 MAE=0.2900 | Val: Loss=0.3117 MAE=0.2851 AUC=0.9168 | pred[0.001–0.996] \u03c3=0.3395 | CosSim L1/L2: 0.997/1.000
+06:29:01 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0127
+06:29:01 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0052
+06:29:59 [INFO] train_gnn — Epoch  53/100 | Train: Loss=0.2339 MAE=0.2898 | Val: Loss=0.3253 MAE=0.3110 AUC=0.9156 | pred[0.000–0.998] \u03c3=0.3500 | CosSim L1/L2: 0.998/1.000
+06:29:59 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0258
+06:29:59 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0072
+06:30:58 [INFO] train_gnn — Epoch  54/100 | Train: Loss=0.2339 MAE=0.2902 | Val: Loss=0.3212 MAE=0.2958 AUC=0.9161 | pred[0.000–0.998] \u03c3=0.3554 | CosSim L1/L2: 0.997/1.000
+06:30:58 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0386
+06:30:58 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0116
+06:31:56 [INFO] train_gnn — Epoch  55/100 | Train: Loss=0.2333 MAE=0.2903 | Val: Loss=0.3244 MAE=0.3116 AUC=0.9165 | pred[0.000–0.998] \u03c3=0.3515 | CosSim L1/L2: 0.998/1.000
+06:31:56 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0055
+06:31:56 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0026
+06:32:55 [INFO] train_gnn — Epoch  56/100 | Train: Loss=0.2341 MAE=0.2902 | Val: Loss=0.3190 MAE=0.2894 AUC=0.9178 | pred[0.000–0.998] \u03c3=0.3569 | CosSim L1/L2: 0.997/1.000
+06:32:55 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0180
+06:32:55 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0001
+06:33:53 [INFO] train_gnn — Epoch  57/100 | Train: Loss=0.2344 MAE=0.2904 | Val: Loss=0.3215 MAE=0.3068 AUC=0.9173 | pred[0.000–0.998] \u03c3=0.3540 | CosSim L1/L2: 0.998/1.000
+06:33:53 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0192
+06:33:53 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0058
+06:34:52 [INFO] train_gnn — Epoch  58/100 | Train: Loss=0.2343 MAE=0.2903 | Val: Loss=0.3193 MAE=0.3139 AUC=0.9171 | pred[0.000–0.997] \u03c3=0.3444 | CosSim L1/L2: 0.995/1.000
+06:34:52 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0244
+06:34:52 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0054
+06:35:51 [INFO] train_gnn — Epoch  59/100 | Train: Loss=0.2334 MAE=0.2905 | Val: Loss=0.3189 MAE=0.3295 AUC=0.9188 | pred[0.000–0.997] \u03c3=0.3321 | CosSim L1/L2: 0.998/1.000
+06:35:51 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0189
+06:35:51 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0085
+06:36:50 [INFO] train_gnn — Epoch  60/100 | Train: Loss=0.2335 MAE=0.2902 | Val: Loss=0.3179 MAE=0.2902 AUC=0.9163 | pred[0.000–0.998] \u03c3=0.3515 | CosSim L1/L2: 0.998/1.000
+06:36:50 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0123
+06:36:50 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0152
+06:37:49 [INFO] train_gnn — Epoch  61/100 | Train: Loss=0.2338 MAE=0.2901 | Val: Loss=0.3233 MAE=0.2932 AUC=0.9167 | pred[0.000–0.999] \u03c3=0.3602 | CosSim L1/L2: 0.998/1.000
+06:37:49 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0239
+06:37:49 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0092
+06:38:49 [INFO] train_gnn — Epoch  62/100 | Train: Loss=0.2341 MAE=0.2904 | Val: Loss=0.3143 MAE=0.3006 AUC=0.9165 | pred[0.000–0.997] \u03c3=0.3440 | CosSim L1/L2: 0.998/1.000
+06:38:49 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0185
+06:38:49 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0090
+06:39:48 [INFO] train_gnn — Epoch  63/100 | Train: Loss=0.2335 MAE=0.2908 | Val: Loss=0.3196 MAE=0.3040 AUC=0.9167 | pred[0.000–0.998] \u03c3=0.3509 | CosSim L1/L2: 0.997/1.000
+06:39:48 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0188
+06:39:48 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0003
+06:40:47 [INFO] train_gnn — Epoch  64/100 | Train: Loss=0.2338 MAE=0.2901 | Val: Loss=0.3251 MAE=0.3137 AUC=0.9160 | pred[0.000–0.998] \u03c3=0.3496 | CosSim L1/L2: 0.997/1.000
+06:40:47 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0149
+06:40:47 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0044
+06:41:47 [INFO] train_gnn — Epoch  65/100 | Train: Loss=0.2338 MAE=0.2898 | Val: Loss=0.3183 MAE=0.3060 AUC=0.9174 | pred[0.000–0.998] \u03c3=0.3514 | CosSim L1/L2: 0.998/1.000
+06:41:47 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0267
+06:41:47 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0147
+06:42:46 [INFO] train_gnn — Epoch  66/100 | Train: Loss=0.2336 MAE=0.2904 | Val: Loss=0.3129 MAE=0.3067 AUC=0.9168 | pred[0.000–0.997] \u03c3=0.3407 | CosSim L1/L2: 0.998/1.000
+06:42:46 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0153
+06:42:46 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0005
+06:43:45 [INFO] train_gnn — Epoch  67/100 | Train: Loss=0.2334 MAE=0.2903 | Val: Loss=0.3205 MAE=0.2881 AUC=0.9181 | pred[0.000–0.998] \u03c3=0.3603 | CosSim L1/L2: 0.998/1.000
+06:43:45 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0293
+06:43:45 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0038
+06:44:45 [INFO] train_gnn — Epoch  68/100 | Train: Loss=0.2341 MAE=0.2904 | Val: Loss=0.3182 MAE=0.3081 AUC=0.9153 | pred[0.000–0.998] \u03c3=0.3440 | CosSim L1/L2: 0.996/1.000
+06:44:45 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0299
+06:44:45 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0025
+06:45:45 [INFO] train_gnn — Epoch  69/100 | Train: Loss=0.2338 MAE=0.2903 | Val: Loss=0.3255 MAE=0.2982 AUC=0.9167 | pred[0.000–0.999] \u03c3=0.3609 | CosSim L1/L2: 0.998/1.000
+06:45:45 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0231
+06:45:45 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0003
+06:46:46 [INFO] train_gnn — Epoch  70/100 | Train: Loss=0.2334 MAE=0.2903 | Val: Loss=0.3197 MAE=0.3154 AUC=0.9176 | pred[0.000–0.998] \u03c3=0.3457 | CosSim L1/L2: 0.998/1.000
+06:46:46 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0196
+06:46:46 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0004
+06:47:44 [INFO] train_gnn — Epoch  71/100 | Train: Loss=0.2341 MAE=0.2901 | Val: Loss=0.3254 MAE=0.3321 AUC=0.9144 | pred[0.000–0.998] \u03c3=0.3295 | CosSim L1/L2: 0.994/1.000
+06:47:44 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0292
+06:47:44 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0131
+06:48:42 [INFO] train_gnn — Epoch  72/100 | Train: Loss=0.2340 MAE=0.2903 | Val: Loss=0.3184 MAE=0.2923 AUC=0.9172 | pred[0.000–0.998] \u03c3=0.3545 | CosSim L1/L2: 0.997/1.000
+06:48:42 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0339
+06:48:42 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0007
+06:49:40 [INFO] train_gnn — Epoch  73/100 | Train: Loss=0.2341 MAE=0.2904 | Val: Loss=0.3277 MAE=0.2713 AUC=0.9159 | pred[0.001–0.998] \u03c3=0.3586 | CosSim L1/L2: 0.995/1.000
+06:49:40 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0321
+06:49:40 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0085
+06:50:38 [INFO] train_gnn — Epoch  74/100 | Train: Loss=0.2338 MAE=0.2904 | Val: Loss=0.3216 MAE=0.2838 AUC=0.9158 | pred[0.000–0.998] \u03c3=0.3545 | CosSim L1/L2: 0.995/1.000
+06:50:38 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0231
+06:50:38 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0007
+06:51:35 [INFO] train_gnn — Epoch  75/100 | Train: Loss=0.2339 MAE=0.2899 | Val: Loss=0.3130 MAE=0.3070 AUC=0.9173 | pred[0.000–0.998] \u03c3=0.3430 | CosSim L1/L2: 0.998/1.000
+06:51:35 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0320
+06:51:35 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0039
+06:52:33 [INFO] train_gnn — Epoch  76/100 | Train: Loss=0.2339 MAE=0.2902 | Val: Loss=0.3416 MAE=0.2673 AUC=0.9154 | pred[0.000–0.999] \u03c3=0.3696 | CosSim L1/L2: 0.997/1.000
+06:52:33 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0161
+06:52:33 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0010
+06:53:32 [INFO] train_gnn — Epoch  77/100 | Train: Loss=0.2339 MAE=0.2903 | Val: Loss=0.3209 MAE=0.3057 AUC=0.9163 | pred[0.000–0.998] \u03c3=0.3515 | CosSim L1/L2: 0.999/1.000
+06:53:32 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0277
+06:53:32 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0127
+06:54:30 [INFO] train_gnn — Epoch  78/100 | Train: Loss=0.2339 MAE=0.2901 | Val: Loss=0.3150 MAE=0.3143 AUC=0.9158 | pred[0.000–0.996] \u03c3=0.3334 | CosSim L1/L2: 0.998/1.000
+06:54:30 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0139
+06:54:30 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0095
+06:55:29 [INFO] train_gnn — Epoch  79/100 | Train: Loss=0.2337 MAE=0.2907 | Val: Loss=0.3144 MAE=0.2933 AUC=0.9164 | pred[0.000–0.998] \u03c3=0.3464 | CosSim L1/L2: 0.997/1.000
+06:55:29 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0308
+06:55:29 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0004
+06:56:28 [INFO] train_gnn — Epoch  80/100 | Train: Loss=0.2342 MAE=0.2905 | Val: Loss=0.3098 MAE=0.3048 AUC=0.9179 | pred[0.000–0.997] \u03c3=0.3393 | CosSim L1/L2: 0.998/1.000
+06:56:28 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0272
+06:56:28 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0037
+06:57:27 [INFO] train_gnn — Epoch  81/100 | Train: Loss=0.2339 MAE=0.2903 | Val: Loss=0.3170 MAE=0.2818 AUC=0.9176 | pred[0.000–0.998] \u03c3=0.3530 | CosSim L1/L2: 0.998/1.000
+06:57:27 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0267
+06:57:27 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0005
+06:58:27 [INFO] train_gnn — Epoch  82/100 | Train: Loss=0.2339 MAE=0.2902 | Val: Loss=0.3091 MAE=0.2957 AUC=0.9170 | pred[0.000–0.995] \u03c3=0.3335 | CosSim L1/L2: 0.998/1.000
+06:58:27 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0288
+06:58:27 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0003
+06:59:25 [INFO] train_gnn — Epoch  83/100 | Train: Loss=0.2339 MAE=0.2903 | Val: Loss=0.3150 MAE=0.2962 AUC=0.9187 | pred[0.000–0.998] \u03c3=0.3537 | CosSim L1/L2: 0.998/1.000
+06:59:25 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0171
+06:59:25 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0060
+07:00:23 [INFO] train_gnn — Epoch  84/100 | Train: Loss=0.2337 MAE=0.2902 | Val: Loss=0.3308 MAE=0.2785 AUC=0.9165 | pred[0.000–0.999] \u03c3=0.3665 | CosSim L1/L2: 0.997/1.000
+07:00:23 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0271
+07:00:23 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0069
+07:01:21 [INFO] train_gnn — Epoch  85/100 | Train: Loss=0.2339 MAE=0.2897 | Val: Loss=0.3149 MAE=0.3046 AUC=0.9168 | pred[0.000–0.997] \u03c3=0.3444 | CosSim L1/L2: 0.997/1.000
+07:01:21 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0337
+07:01:21 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0024
+07:02:19 [INFO] train_gnn — Epoch  86/100 | Train: Loss=0.2335 MAE=0.2901 | Val: Loss=0.3205 MAE=0.3228 AUC=0.9175 | pred[0.000–0.997] \u03c3=0.3376 | CosSim L1/L2: 0.996/1.000
+07:02:19 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0222
+07:02:19 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0002
+07:03:16 [INFO] train_gnn — Epoch  87/100 | Train: Loss=0.2339 MAE=0.2904 | Val: Loss=0.3171 MAE=0.2816 AUC=0.9181 | pred[0.000–0.998] \u03c3=0.3554 | CosSim L1/L2: 0.998/1.000
+07:03:16 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0330
+07:03:16 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0023
+07:04:14 [INFO] train_gnn — Epoch  88/100 | Train: Loss=0.2336 MAE=0.2902 | Val: Loss=0.3198 MAE=0.2991 AUC=0.9167 | pred[0.000–0.998] \u03c3=0.3537 | CosSim L1/L2: 0.996/1.000
+07:04:14 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0083
+07:04:14 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0005
+07:05:12 [INFO] train_gnn — Epoch  89/100 | Train: Loss=0.2337 MAE=0.2903 | Val: Loss=0.3309 MAE=0.2637 AUC=0.9159 | pred[0.001–0.998] \u03c3=0.3571 | CosSim L1/L2: 0.996/1.000
+07:05:12 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0365
+07:05:12 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0022
+07:06:10 [INFO] train_gnn — Epoch  90/100 | Train: Loss=0.2341 MAE=0.2900 | Val: Loss=0.3119 MAE=0.2963 AUC=0.9172 | pred[0.000–0.997] \u03c3=0.3446 | CosSim L1/L2: 0.996/1.000
+07:06:10 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0220
+07:06:10 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0027
+07:07:08 [INFO] train_gnn — Epoch  91/100 | Train: Loss=0.2332 MAE=0.2898 | Val: Loss=0.3216 MAE=0.3048 AUC=0.9158 | pred[0.000–0.998] \u03c3=0.3507 | CosSim L1/L2: 0.998/1.000
+07:07:08 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0090
+07:07:08 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0036
+07:08:07 [INFO] train_gnn — Epoch  92/100 | Train: Loss=0.2332 MAE=0.2907 | Val: Loss=0.3392 MAE=0.2686 AUC=0.9174 | pred[0.000–0.999] \u03c3=0.3721 | CosSim L1/L2: 0.995/1.000
+07:08:07 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0238
+07:08:07 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0201
+07:09:06 [INFO] train_gnn — Epoch  93/100 | Train: Loss=0.2339 MAE=0.2897 | Val: Loss=0.3242 MAE=0.3029 AUC=0.9171 | pred[0.000–0.999] \u03c3=0.3582 | CosSim L1/L2: 0.999/1.000
+07:09:06 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0229
+07:09:06 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0016
+07:10:04 [INFO] train_gnn — Epoch  94/100 | Train: Loss=0.2338 MAE=0.2900 | Val: Loss=0.3234 MAE=0.3039 AUC=0.9159 | pred[0.000–0.998] \u03c3=0.3531 | CosSim L1/L2: 0.998/1.000
+07:10:04 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0200
+07:10:04 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0159
+07:11:03 [INFO] train_gnn — Epoch  95/100 | Train: Loss=0.2339 MAE=0.2900 | Val: Loss=0.3223 MAE=0.2772 AUC=0.9168 | pred[0.000–0.998] \u03c3=0.3572 | CosSim L1/L2: 0.997/1.000
+07:11:03 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0316
+07:11:03 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0000
+07:12:02 [INFO] train_gnn — Epoch  96/100 | Train: Loss=0.2342 MAE=0.2903 | Val: Loss=0.3302 MAE=0.2767 AUC=0.9150 | pred[0.000–0.999] \u03c3=0.3618 | CosSim L1/L2: 0.997/1.000
+07:12:02 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0360
+07:12:02 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0171
+07:13:01 [INFO] train_gnn — Epoch  97/100 | Train: Loss=0.2342 MAE=0.2902 | Val: Loss=0.3209 MAE=0.2982 AUC=0.9163 | pred[0.000–0.998] \u03c3=0.3547 | CosSim L1/L2: 0.996/1.000
+07:13:01 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0169
+07:13:01 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0021
+07:13:59 [INFO] train_gnn — Epoch  98/100 | Train: Loss=0.2339 MAE=0.2905 | Val: Loss=0.3192 MAE=0.2900 AUC=0.9177 | pred[0.000–0.998] \u03c3=0.3585 | CosSim L1/L2: 0.997/1.000
+07:13:59 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0096
+07:13:59 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0047
+07:14:57 [INFO] train_gnn — Epoch  99/100 | Train: Loss=0.2341 MAE=0.2906 | Val: Loss=0.3198 MAE=0.3010 AUC=0.9170 | pred[0.000–0.998] \u03c3=0.3544 | CosSim L1/L2: 0.997/1.000
+07:14:57 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0082
+07:14:57 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = -0.0041
+07:15:55 [INFO] train_gnn — Epoch 100/100 | Train: Loss=0.2337 MAE=0.2902 | Val: Loss=0.3232 MAE=0.3008 AUC=0.9165 | pred[0.000–0.999] \u03c3=0.3571 | CosSim L1/L2: 0.998/1.000
+07:15:55 [INFO] train_gnn —   \u03bb (core.conv1.physics_lambda) = -0.0380
+07:15:55 [INFO] train_gnn —   \u03bb (core.conv2.physics_lambda) = 0.0028
+07:15:55 [INFO] train_gnn — Training log saved: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\gnnres_v3_s42_train_log.csv
+07:15:55 [INFO] train_gnn — ============================================================
+07:15:55 [INFO] train_gnn — Training complete. Best val_MAE: 0.9188
+07:15:55 [INFO] train_gnn — ============================================================

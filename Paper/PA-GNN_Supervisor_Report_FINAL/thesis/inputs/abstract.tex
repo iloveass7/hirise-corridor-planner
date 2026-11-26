@@ -1,0 +1,27 @@
+Long-range rover routes are planned on orbital maps, and a planner that answers
+many start--goal queries on one map should not search every pixel each time. This
+thesis evaluates a coarse-to-fine pipeline for Mars HiRISE tiles. A CNN with
+11.7~million parameters predicts a hazard probability per pixel, a superpixel
+partition of about 111 regions per $512\times512$ tile gives a coarse route, and
+an 8-connected pixel search runs only inside the regions under that route and
+their immediate neighbours. Every route is scored on hazards derived from stereo
+elevation models (slope of at least $20^{\circ}$ or local roughness of at least
+2.0~m) and compared with full-map search on the same predicted map, a square-grid
+corridor, the straight line, and an oracle that searches the true map.
+
+On 14 held-out sites the map reaches a site-mean AUROC of 0.712. Over 194,820
+routes the corridor reaches 0.329 hazard-free success against 0.331 for full-map
+search (difference $-0.0016$, 95\% interval $-0.0030$ to $-0.0005$) while covering
+a median 24.6\% of the tile. With one compiled engine it closes 2.84 times fewer
+cells than full-map Dijkstra and 1.58 times fewer than full-map A*. The
+preprocessing pays off from 8 and 29 routes per tile. Risk-guided and uniform
+partitions give the same success. The straight line reaches 0.274 and the oracle
+0.716, so the map side accounts for 0.386 of the gap to the oracle and the
+corridor for 0.0016. Two thirds of the planned routes still cross a hazard. On
+this benchmark the corridor is an efficient way to reuse a predicted map, and
+better routes need a better map.
+
+\vspace{0.5em}
+\noindent\textbf{Keywords:} Mars; rover navigation; HiRISE; terrain
+traversability; hazard mapping; route planning; coarse-to-fine search;
+superpixels; planner-level evaluation.

@@ -1,0 +1,15 @@
+14:13:01 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+14:13:02 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+3820 tiles, 3.3 min; stored x[:,5] max |Δ|: {'old': 2.510904326680219e-07, 'new': 1.6929722634895228e-07}
+map_old__part_old        pooled_auroc 0.9208  pooled_prauc 0.8365  mean_loc_auroc 0.8996  mean_loc_prauc 0.4913
+map_old__part_new        pooled_auroc 0.9150  pooled_prauc 0.8301  mean_loc_auroc 0.9018  mean_loc_prauc 0.4884
+map_new__part_old        pooled_auroc 0.9116  pooled_prauc 0.8276  mean_loc_auroc 0.8984  mean_loc_prauc 0.4304
+map_new__part_new        pooled_auroc 0.9099  pooled_prauc 0.8247  mean_loc_auroc 0.9022  mean_loc_prauc 0.4401
+alias                          old/old         old/new         new/old         new/new   (AUROC | PR-AUC)
+Canyon Walls_059382        0.749|0.528     0.735|0.521     0.724|0.477     0.715|0.469
+Craters_017719             0.956|0.955     0.951|0.950     0.967|0.968     0.963|0.964
+Dunes_022534               0.835|0.030     0.854|0.043     0.980|0.063     0.968|0.085
+Gullies_012459             0.824|0.723     0.834|0.707     0.710|0.603     0.741|0.607
+Polar_057851               0.994|0.373     0.993|0.270     0.997|0.263     0.997|0.266
+Valleys_042016             0.981|0.600     0.981|0.656     0.944|0.428     0.957|0.336
+Volcanic_046700            0.959|0.230     0.965|0.271     0.966|0.212     0.974|0.354

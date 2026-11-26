@@ -1,0 +1,27 @@
+{
+  "median_s": {
+    "py_dij_full": 0.48083109999970475,
+    "py_astar_full": 0.19019780000053288,
+    "py_astar_k1_mask": 0.0003797999997914303,
+    "py_astar_k1_search": 0.10772614999950747,
+    "py_astar_k1": 0.10812015000010433,
+    "py_dij_full_wall": 0.5103966000006039,
+    "py_astar_full_wall": 0.23758389999966312,
+    "py_astar_k1_wall": 0.15488865000043006
+  },
+  "env": {
+    "python": "3.12.13",
+    "numpy": "2.4.4",
+    "scipy": "1.17.1",
+    "skimage": "0.26.0",
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "machine": "AMD64",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "logical_cpus": 12,
+    "n_pairs": 350,
+    "repeats": 3,
+    "selection": "default_rng(0), 50 per location, first pair of each chosen tile",
+    "engine": "src.planning.astar_effort.astar_count (pure-Python heap, 8-neighbour, octile heuristic c_lo*octile); seconds = search loop only (setup excluded, ruling 9)",
+    "k1_definition": "py_astar_k1 = corridor-mask build (regions_on_points + corridor_mask, k=1) + search; coarse-graph search and graph build are separate (E026 stages)"
+  }
+}

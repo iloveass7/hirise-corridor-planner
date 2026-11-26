@@ -1,0 +1,18 @@
+{
+  "rule": "D049",
+  "split": "test",
+  "ckpt": "checkpoints/cnn_recipe2_s42_best.pt",
+  "ckpt_sha256": "f1c732b240cb338e1dce28bf534d22e5eb16d35cd9c3a0d6c2347a29c3228b42",
+  "px_per_tile": 2048,
+  "seed": 0,
+  "n_tiles": 9741,
+  "max_abs_auroc_diff_to_reference": 0.0,
+  "reference": [
+    "results/tables/fp_test_bennu_per_location.csv",
+    "auroc_e012",
+    null
+  ],
+  "minutes": 9.673872411251068,
+  "torch": "2.5.1+cu121",
+  "device": "cuda"
+}

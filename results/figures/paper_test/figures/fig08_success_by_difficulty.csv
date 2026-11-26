@@ -1,0 +1,36 @@
+method,group,bin,success
+straight line,difficulty,easy,1.0
+straight line,difficulty,hard,0.0
+straight line,straight-line distance (px),"(199.999, 249.273]",0.3326062410182714
+straight line,straight-line distance (px),"(249.273, 298.886]",0.3010882398234177
+straight line,straight-line distance (px),"(298.886, 352.571]",0.2736769159694061
+straight line,straight-line distance (px),"(352.571, 418.043]",0.2431031385531347
+straight line,straight-line distance (px),"(418.043, 689.778]",0.21791021791021792
+uniform-grid corridor,difficulty,easy,0.8404478787651449
+uniform-grid corridor,difficulty,hard,0.13657050783734506
+uniform-grid corridor,straight-line distance (px),"(199.999, 249.273]",0.3831348799014576
+uniform-grid corridor,straight-line distance (px),"(249.273, 298.886]",0.35578255736358505
+uniform-grid corridor,straight-line distance (px),"(298.886, 352.571]",0.33119449720240235
+uniform-grid corridor,straight-line distance (px),"(352.571, 418.043]",0.3052582954807914
+uniform-grid corridor,straight-line distance (px),"(418.043, 689.778]",0.2706552706552707
+ours: superpixel corridor,difficulty,easy,0.8406354326868974
+ours: superpixel corridor,difficulty,hard,0.13646450226851917
+ours: superpixel corridor,straight-line distance (px),"(199.999, 249.273]",0.38310921781974955
+ours: superpixel corridor,straight-line distance (px),"(249.273, 298.886]",0.35565422719572914
+ours: superpixel corridor,straight-line distance (px),"(298.886, 352.571]",0.3315024896052564
+ours: superpixel corridor,straight-line distance (px),"(352.571, 418.043]",0.30546359740293066
+ours: superpixel corridor,straight-line distance (px),"(418.043, 689.778]",0.2701676035009368
+full-map pixel search,difficulty,easy,0.8430173674931543
+full-map pixel search,difficulty,hard,0.13783550762533392
+full-map pixel search,straight-line distance (px),"(199.999, 249.273]",0.38436665982344487
+full-map pixel search,straight-line distance (px),"(249.273, 298.886]",0.35632154406857963
+full-map pixel search,straight-line distance (px),"(298.886, 352.571]",0.3333504440223808
+full-map pixel search,straight-line distance (px),"(352.571, 418.043]",0.30738830292298613
+full-map pixel search,straight-line distance (px),"(418.043, 689.778]",0.27270860604193936
+oracle (true map),difficulty,easy,0.9988371656851345
+oracle (true map),difficulty,hard,0.6101115178584048
+oracle (true map),straight-line distance (px),"(199.999, 249.273]",0.7416854855265859
+oracle (true map),straight-line distance (px),"(249.273, 298.886]",0.730378317334839
+oracle (true map),straight-line distance (px),"(298.886, 352.571]",0.7206508906113649
+oracle (true map),straight-line distance (px),"(352.571, 418.043]",0.7058280083147278
+oracle (true map),straight-line distance (px),"(418.043, 689.778]",0.6839403506070173

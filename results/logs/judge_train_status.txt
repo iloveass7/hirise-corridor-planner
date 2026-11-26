@@ -1,0 +1,14 @@
+judge training status 2026-10-30 12:05:34 | prefix D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\results\tables\judge | ckpt D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\checkpoints\judge
+mlp_main_s42       scored                     finished 2026-10-30 11:17:05 failures 0
+mlp_main_s123      scored                     finished 2026-10-30 11:17:53 failures 0
+mlp_main_s7        scored                     finished 2026-10-30 11:18:42 failures 0
+gnn_main_s42       scored                     finished 2026-10-30 11:47:01 failures 0
+gnn_main_s123      scored                     finished 2026-10-30 11:49:23 failures 0
+gnn_main_s7        scored                     finished 2026-10-30 11:51:44 failures 0
+gnn_nounc_s42      scored                     finished 2026-10-30 11:54:11 failures 0
+gnn_nounc_s123     scored                     finished 2026-10-30 11:56:38 failures 0
+gnn_nounc_s7       scored                     finished 2026-10-30 11:59:05 failures 0
+gnn_k3_s42         scored                     finished 2026-10-30 12:01:13 failures 0
+gnn_k3_s123        scored                     finished 2026-10-30 12:03:16 failures 0
+gnn_k3_s7          scored                     finished 2026-10-30 12:05:18 failures 0
+GNN GATE: 3/3 main seeds trained, last finished 2026-10-30 11:51:44 (D038: all 3 by the end of working day 4, else the MLP is primary)

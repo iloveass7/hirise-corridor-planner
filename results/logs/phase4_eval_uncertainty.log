@@ -1,0 +1,10 @@
+{'score': 'baseline', 'calibration': 'raw', 'auroc': 0.9208, 'ece_equal_count': 0.2325, 'brier': 0.1536, 'T_full': 0.3776, 'n_nodes': 735447}
+{'score': 'baseline', 'calibration': 'temp_loo', 'auroc': 0.9171, 'ece_equal_count': 0.1576, 'brier': 0.133, 'T_full': 0.3776, 'n_nodes': 735447}
+{'score': 'baseline', 'calibration': 'temp_full_in_sample', 'auroc': 0.9208, 'ece_equal_count': 0.1536, 'brier': 0.129, 'T_full': 0.3776, 'n_nodes': 735447}
+{'score': 'ensemble', 'calibration': 'raw', 'auroc': 0.9182, 'ece_equal_count': 0.0286, 'brier': 0.0942, 'T_full': 1.1932, 'n_nodes': 735447}
+{'score': 'ensemble', 'calibration': 'temp_loo', 'auroc': 0.913, 'ece_equal_count': 0.02, 'brier': 0.0947, 'T_full': 1.1932, 'n_nodes': 735447, 'ause': 0.0273, 'unc_auroc_wrong': 0.8029, 'unc_mean': 0.0293, 'unc_p99': 0.0992, 'unc_max': 0.1736}
+{'score': 'ensemble', 'calibration': 'temp_full_in_sample', 'auroc': 0.9182, 'ece_equal_count': 0.0191, 'brier': 0.0936, 'T_full': 1.1932, 'n_nodes': 735447}
+{'score': 'mc', 'calibration': 'raw', 'auroc': 0.9175, 'ece_equal_count': 0.04, 'brier': 0.0959, 'T_full': 1.2914, 'n_nodes': 735447}
+{'score': 'mc', 'calibration': 'temp_loo', 'auroc': 0.9121, 'ece_equal_count': 0.02, 'brier': 0.0949, 'T_full': 1.2914, 'n_nodes': 735447, 'ause': 0.032, 'unc_auroc_wrong': 0.7851, 'unc_mean': 0.0149, 'unc_p99': 0.0553, 'unc_max': 0.0938}
+{'score': 'mc', 'calibration': 'temp_full_in_sample', 'auroc': 0.9175, 'ece_equal_count': 0.0196, 'brier': 0.0939, 'T_full': 1.2914, 'n_nodes': 735447}
+scale {'ensemble_std_p99': 0.09920637770376131, 'mc_std_p99': 0.055281066619974464} | corr {'ensemble': {'spearman_rho': -0.42857142857142866, 'p': 0.3373683110858243, 'n_locations': 7}, 'mc': {'spearman_rho': -0.42857142857142866, 'p': 0.3373683110858243, 'n_locations': 7}} | 2.9 min

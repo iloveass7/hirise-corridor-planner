@@ -1,0 +1,26 @@
+17:41:54 [INFO] precompute_graphs — ======================================================================
+17:41:54 [INFO] precompute_graphs — Phase 3a — Graph Precomputation (Stage 5)
+17:41:54 [INFO] precompute_graphs — ======================================================================
+17:41:54 [INFO] precompute_graphs — GNN config loaded from D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\configs\gnn.yaml
+17:41:54 [INFO] precompute_graphs — Device: cuda
+17:41:54 [INFO] precompute_graphs — Loading CNN model...
+17:41:54 [INFO] src.models.risk_model — RiskEstimator: 11.72M parameters
+17:41:55 [INFO] precompute_graphs — CNN checkpoint loaded: epoch=7, recall=-1.0000
+17:41:55 [INFO] precompute_graphs — Manifest: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\tile_manifest_physical_v3_val.csv | label_mode: valid_only
+17:41:55 [INFO] precompute_graphs — Processing 20 tiles (split=val)
+17:41:55 [INFO] precompute_graphs — Output dir: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3_rebuildcheck
+Building graphs:   0%|          | 0/20 [00:00<?, ?it/s]Building graphs:   5%|5         | 1/20 [00:01<00:22,  1.17s/it]Building graphs:  10%|#         | 2/20 [00:01<00:14,  1.21it/s]Building graphs:  15%|#5        | 3/20 [00:02<00:10,  1.63it/s]Building graphs:  20%|##        | 4/20 [00:02<00:08,  1.94it/s]Building graphs:  25%|##5       | 5/20 [00:02<00:06,  2.16it/s]Building graphs:  30%|###       | 6/20 [00:03<00:06,  2.09it/s]Building graphs:  35%|###5      | 7/20 [00:03<00:05,  2.28it/s]Building graphs:  40%|####      | 8/20 [00:04<00:04,  2.44it/s]Building graphs:  45%|####5     | 9/20 [00:04<00:04,  2.54it/s]Building graphs:  50%|#####     | 10/20 [00:04<00:03,  2.70it/s]Building graphs:  55%|#####5    | 11/20 [00:05<00:03,  2.70it/s]Building graphs:  60%|######    | 12/20 [00:05<00:02,  2.71it/s]Building graphs:  65%|######5   | 13/20 [00:06<00:02,  2.35it/s]Building graphs:  70%|#######   | 14/20 [00:06<00:02,  2.11it/s]Building graphs:  75%|#######5  | 15/20 [00:07<00:02,  1.68it/s]Building graphs:  80%|########  | 16/20 [00:09<00:04,  1.01s/it]Building graphs:  85%|########5 | 17/20 [00:11<00:04,  1.40s/it]Building graphs:  90%|######### | 18/20 [00:13<00:03,  1.64s/it]Building graphs:  95%|#########5| 19/20 [00:14<00:01,  1.43s/it]Building graphs: 100%|##########| 20/20 [00:15<00:00,  1.11s/it]Building graphs: 100%|##########| 20/20 [00:15<00:00,  1.31it/s]
+17:42:10 [INFO] precompute_graphs — Graph stats saved: D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3_rebuildcheck\graph_stats.csv
+17:42:10 [INFO] precompute_graphs — 
+17:42:10 [INFO] precompute_graphs — ======================================================================
+17:42:10 [INFO] precompute_graphs — Graph precomputation complete:
+17:42:10 [INFO] precompute_graphs —   Written  : 20 / 20
+17:42:10 [INFO] precompute_graphs —   Skipped  : 0 (use --overwrite to redo)
+17:42:10 [INFO] precompute_graphs —   Failed   : 0
+17:42:10 [INFO] precompute_graphs —   Bridged  : 0 / 20 tiles required RAG bridging
+17:42:10 [INFO] precompute_graphs —   Time     : 0.3 minutes
+17:42:10 [INFO] precompute_graphs —   Output   : D:\Physics Aware - Graphical Neural Network for Planetary Path Planning\pa-gnn\data\processed\graphs_physical_v3_rebuildcheck
+17:42:10 [INFO] precompute_graphs —   Node count: mean=266, std=150, min=144, max=655
+17:42:10 [INFO] precompute_graphs — ======================================================================
+17:42:10 [INFO] precompute_graphs — \u2713 Graphs ready for Stage 6 GNN training.
+17:42:10 [INFO] precompute_graphs —   Next: python scripts/train_gnn.py

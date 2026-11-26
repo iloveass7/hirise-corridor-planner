@@ -1,0 +1,4 @@
+plan start Thu, 29 Oct 2026 06:57:22 PM | device cuda | threads 2 | shards 2
+plan done Thu, 29 Oct 2026 10:29:25 PM
+aggregate start Thu, 29 Oct 2026 10:29:25 PM
+aggregate done Thu, 29 Oct 2026 10:29:52 PM (exit 0)
